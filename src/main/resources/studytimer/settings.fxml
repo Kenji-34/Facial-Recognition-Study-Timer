@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<ScrollPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pannable="true" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <content>
+      <AnchorPane prefHeight="597.0" prefWidth="599.0">
+         <children>
+            <Label layoutX="244.0" layoutY="33.0" text="Settings">
+               <font>
+                  <Font name="Verdana" size="27.0" />
+               </font>
+            </Label>
+            <ChoiceBox layoutX="310.0" layoutY="119.0" prefHeight="34.0" prefWidth="187.0" />
+            <Label layoutX="115.0" layoutY="118.0" text="Language">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+            <Label layoutX="120.0" layoutY="198.0" text="Text Size">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+            <ChoiceBox layoutX="310.0" layoutY="199.0" prefHeight="34.0" prefWidth="187.0" />
+            <Label layoutX="94.0" layoutY="281.0" text="Voice Control">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+            <ChoiceBox layoutX="310.0" layoutY="281.0" prefHeight="34.0" prefWidth="187.0" />
+            <Label layoutX="77.0" layoutY="373.0" text="Colour Blindness">
+               <font>
+                  <Font size="25.0" />
+               </font>
+            </Label>
+            <ChoiceBox layoutX="310.0" layoutY="374.0" prefHeight="34.0" prefWidth="187.0" />
+            <Button layoutX="36.0" layoutY="31.0" mnemonicParsing="false" text="Back">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+   </content>
+</ScrollPane>
