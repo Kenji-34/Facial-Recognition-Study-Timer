@@ -1,29 +1,19 @@
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.ResultSet;
+
 public class UserManager {
-    private Database database;
+    private Connection connection;
 
-    public UserManager(Database database){
-        this.database = database;
-    }
-    public boolean register(String name, int age, String gender, String password){
-        if(database.findUserByName(name)!= null){
-            return false;
-        }
-
-        User user = new User(name, age, gender, password);
-        database.addUser(user);
-        return true;
+    public UserManager() {
+        connection = DatabaseConnection.getInstance();
     }
 
-    public User login(String name, String password){
-        User user = database.findUserByName(name);
-
-        if(user == null){
-            return null;
-        }
-
-        if(user.getPassword().equals(password)){
-            return user;
-        }
+    public boolean register(String name, int age, String gender, String password) {
+    return false;
+    }
+    public User login(String name, String password) {
         return null;
     }
 }
