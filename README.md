@@ -1,5 +1,3 @@
-**PLEASE READ**
-
 **CAB302 Project Setup Guide**
 
 **Important Note:** When you run the Java app without the Python server, the Study Timer
