@@ -11,8 +11,15 @@ public class logincontroller {
     @FXML private PasswordField passwordField;
 
     @FXML
-    private void handleLogin() {
-        System.out.println("Login: " + usernameField.getText());
+    private void handleLogin() throws Exception {
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+
+        if (!username.isEmpty() && !password.isEmpty()) {
+            studytimerapp.switchScene("timer.fxml");
+        } else {
+            System.out.println("Please enter username and password");
+        }
     }
 
     @FXML

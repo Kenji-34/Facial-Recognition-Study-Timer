@@ -26,6 +26,8 @@ public class StudyTimerController {
     }
 
     public void show() {
+        startPythonServer();
+
         timerLabel = new Label("00:00:00");
         timerLabel.setStyle("-fx-font-size: 48px; -fx-font-weight: bold;");
 
@@ -44,7 +46,6 @@ public class StudyTimerController {
         }));
         timer.setCycleCount(Timeline.INDEFINITE);
 
-        // Poll Python server every 2 seconds
         Timeline poller = new Timeline(new KeyFrame(Duration.seconds(2), e -> checkForHuman()));
         poller.setCycleCount(Timeline.INDEFINITE);
         poller.play();
@@ -53,6 +54,53 @@ public class StudyTimerController {
         stage.setTitle("Study Timer");
         stage.setScene(scene);
         stage.show();
+    }
+
+    private void startPythonServer() {
+
+        System.out.println("Working directory: " + System.getProperty("user.dir"));
+        System.out.println("Looking for script at: " + System.getProperty("user.dir") + "/python/server.py");
+
+        try {
+            String pythonScript = System.getProperty("user.dir") + "/python/server.py";
+            String[] pythonCommands = {
+                    "C:\\Users\\elish\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                    "python",
+                    "python3",
+                    "py"
+            };
+            Process process = null;
+            for (String cmd : pythonCommands) {
+                try {
+                    ProcessBuilder pb = new ProcessBuilder(cmd, pythonScript);
+                    pb.redirectErrorStream(true);
+                    process = pb.start();
+                    System.out.println("Started Python with: " + cmd);
+                    break;
+                } catch (Exception e) {
+                    System.out.println("Tried " + cmd + " - failed");
+                }
+            }
+            if (process != null) {
+                final Process finalProcess = process;
+                new Thread(() -> {
+                    try {
+                        java.io.InputStream is = finalProcess.getInputStream();
+                        java.io.BufferedReader reader = new java.io.BufferedReader(
+                                new java.io.InputStreamReader(is));
+                        String line;
+                        while ((line = reader.readLine()) != null) {
+                            System.out.println("[Python] " + line);
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Error reading Python output: " + e.getMessage());
+                    }
+                }).start();
+                Thread.sleep(5000);
+            }
+        } catch (Exception e) {
+            System.out.println("Could not start Python server: " + e.getMessage());
+        }
     }
 
     private void checkForHuman() {
