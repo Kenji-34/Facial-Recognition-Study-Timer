@@ -1,4 +1,4 @@
-# Study Timer 📚
+# Study Timer
 
 A smart study timer that uses **AI-powered face detection** to automatically track your study sessions. The timer starts when you sit down at your desk and pauses when you walk away — no buttons needed.
 

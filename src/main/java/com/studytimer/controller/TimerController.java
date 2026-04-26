@@ -1,21 +1,21 @@
 package com.studytimer.controller;
 
 import com.studytimer.studytimerapp;
-import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.image.PixelFormat;
+import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 import org.bytedeco.javacv.Frame;
 import org.bytedeco.javacv.OpenCVFrameGrabber;
-import org.bytedeco.opencv.opencv_core.Mat;
-import org.bytedeco.opencv.opencv_core.RectVector;
-import org.bytedeco.opencv.opencv_objdetect.HOGDescriptor;
 import org.bytedeco.javacv.OpenCVFrameConverter;
+import org.bytedeco.opencv.opencv_core.Mat;
+import org.bytedeco.opencv.global.opencv_imgproc;
 
 public class TimerController {
 
@@ -55,11 +55,9 @@ public class TimerController {
 
         OpenCVFrameConverter.ToMat converter = new OpenCVFrameConverter.ToMat();
 
-        // Face detector - no extra files needed, built into OpenCV
         org.bytedeco.opencv.opencv_objdetect.CascadeClassifier faceDetector =
                 new org.bytedeco.opencv.opencv_objdetect.CascadeClassifier();
 
-        // Extract the classifier from the jar to a temp file
         try {
             java.io.InputStream is = getClass().getResourceAsStream("/haarcascade_frontalface_default.xml");
             java.io.File temp = java.io.File.createTempFile("haarcascade", ".xml");
@@ -80,12 +78,35 @@ public class TimerController {
                     Mat mat = converter.convert(frame);
                     if (mat == null || mat.empty()) continue;
 
+                    // Convert to BGRA for JavaFX
+                    Mat bgraMat = new Mat();
+                    opencv_imgproc.cvtColor(mat, bgraMat, opencv_imgproc.COLOR_BGR2BGRA);
+
+                    int width = bgraMat.cols();
+                    int height = bgraMat.rows();
+                    int channels = bgraMat.channels();
+                    byte[] data = new byte[width * height * channels];
+                    bgraMat.data().get(data);
+
+                    WritableImage writableImage = new WritableImage(width, height);
+                    writableImage.getPixelWriter().setPixels(
+                            0, 0, width, height,
+                            PixelFormat.getByteBgraInstance(),
+                            data, 0, width * channels
+                    );
+
+                    final WritableImage finalImage = writableImage;
+
+                    // Face detection
                     org.bytedeco.opencv.opencv_core.RectVector faces =
                             new org.bytedeco.opencv.opencv_core.RectVector();
                     faceDetector.detectMultiScale(mat, faces);
                     boolean humanDetected = faces.size() > 0;
 
-                    Platform.runLater(() -> handleDetection(humanDetected));
+                    Platform.runLater(() -> {
+                        cameraView.setImage(finalImage);
+                        handleDetection(humanDetected);
+                    });
 
                 } catch (Exception e) {
                     System.out.println("Detection error: " + e.getMessage());
@@ -148,6 +169,7 @@ public class TimerController {
             System.out.println("Error stopping camera: " + e.getMessage());
         }
     }
+
     @FXML
     public void onSettings() {
         try {
