@@ -1,63 +1,72 @@
-**CAB302 Project Setup Guide**
+# Study Timer 📚
 
-**Important Note:** When you run the Java app without the Python server, the Study Timer
-window will open but it will stay on "Waiting for human..." and the timer will not work.
-This is expected. The app only fully works when the Python server is running at the same time.
-If you just want to work on the UI and Java code, Part 1 is enough. If you want to test the
-actual human detection and timer, you need to complete Part 2 as well.
+A smart study timer that uses **AI-powered face detection** to automatically track your study sessions. The timer starts when you sit down at your desk and pauses when you walk away — no buttons needed.
 
-**Part 1 - Getting the Java App Running (Required for everyone)**
+---
 
-**Step 1 - Download JavaFX**
-Go to this link: https://gluonhq.com/products/javafx/
-Scroll down until you see the download table. Change the version dropdown to 21,
-make sure the OS is Windows and architecture is x64, and the type is SDK. Click Download.
-Once downloaded, go to your Downloads folder and right click the ZIP file and click "Extract All".
-Extract it somewhere easy to find like directly to your C drive so the path is C:\javafx-sdk-21.0.11
+## How the AI Works
 
-**Step 2 - Add JavaFX to IntelliJ**
-Open the CAB302 project in IntelliJ. At the top click File, then click Project Structure. On the left side click Libraries. At the top of the middle panel click the plus button. Select Java from the dropdown. A file browser will open - navigate to wherever you extracted JavaFX and go into the lib folder inside it, for example C:\javafx-sdk-21.0.11\javafx-sdk-21.0.11\lib. Click OK. A popup will say "Choose Categories of Selected Files" - select Classes and click OK. Click Apply then OK.
-Step 3 - Set Up Run Configuration
-At the top of IntelliJ click Run, then click Edit Configurations. Click the plus button in the top left and select Application. Change the Name field from "Unnamed" to StudyTimer. Click the Main class field and type Main. Click Modify options and select Add VM options. In the VM options box that appears paste this, but change the path to match wherever you extracted JavaFX on your computer:
---module-path "C:\javafx-sdk-21.0.11\javafx-sdk-21.0.11\lib" --add-modules javafx.controls,javafx.fxml
-Click Apply then OK.
+The app uses **OpenCV's Haar Cascade Classifier**, a trained machine learning model, to detect your face through your webcam in real time.
 
-**Step 4 - Run the App**
-Make sure StudyTimer is selected in the dropdown at the top of IntelliJ next
-to the play button. Click the green play button. The Study Timer window should
-open. It will show "Waiting for human..." which is normal if you have not set up
-the Python server yet.
+- The model was trained on thousands of face images to learn what a human face looks like
+- Every frame from your webcam is scanned by the classifier
+- If a face is detected → the timer runs
+- If no face is detected for ~1 second → the timer pauses
+- This all happens automatically in a background thread so the UI stays smooth
 
-**Part 2 - Getting Human Detection Working (Optional, only needed to test the full app)**
+This is the same type of computer vision technology used in cameras, security systems, and apps like Snapchat filters.
 
-**Step 1 - Install Python**
-Go to this link: https://www.python.org/downloads/release/python-3119/
-Scroll down and click "Windows installer (64-bit)" to download it. Run the installer.
-On the first screen of the installer, make sure you tick the checkbox that says "Add
-Python to PATH" at the bottom before clicking Install Now. This is very important and the
-detection will not work without it.
+---
 
-**Step 2 - Install Required Python Packages**
-Open PowerShell by pressing the Windows key, typing PowerShell, and pressing Enter.
+## How the Timer Works
 
-Run these commands one at a time:
-pip install ultralytics
-pip install flask
-pip install opencv-python
-Wait for each one to finish before running the next.
+1. You log in and are taken to the timer screen
+2. The webcam starts automatically
+3. **Sit in front of your camera** → "Session Running" appears in green and the timer counts up
+4. **Walk away** → "Session Paused" appears and the timer stops
+5. Come back and it resumes automatically
+6. You can also manually Start/Pause using the button
+7. Click **End Session** to reset the timer back to 00:00:00
 
-**Step 3 - Run the Python Server**
-Every time you want to use the human detection feature, you
-need to start the Python server first before launching the Java app.
-Open PowerShell and run:
-cd C:\Users\YourName\IdeaProjects\CAB302-Project
-python python/server.py
-Replace YourName with your actual Windows username.
-Wait until you see a line that says "Running on http://127.0.0.1:5000" before moving on.
+---
 
-**Step 4 - Launch the Java App**
-Go back to IntelliJ and click the green play button to run the StudyTimer.
-Once the window opens, sit in front of your webcam and within a few seconds the
-status should change to "Human detected - timer running" and the timer will start counting.
-To stop everything when you are done, press Ctrl+C in the PowerShell window to
-stop the Python server, and click the red square stop button in IntelliJ to stop the Java app.
+## Setup Instructions
+
+### Requirements
+- Java 21 or higher
+- IntelliJ IDEA
+- A webcam
+
+### Steps
+
+**1. Clone the project**
+
+**2. Open in IntelliJ**
+- Open IntelliJ IDEA
+- Click **File → Open** and select the `CAB302-Project` folder
+
+**3. Load dependencies**
+- Wait for IntelliJ to detect the project
+- When prompted, click **Load Maven Project**
+- Or right-click `pom.xml` → **Maven → Reload Project**
+- ⚠️ This downloads OpenCV/JavaCV (~500MB) — it may take several minutes on first setup
+
+**4. Run the app**
+- Open `src/main/java/com/studytimer/studytimerapp.java`
+- Click the green **Run** button at the top
+- Log in with any username and password to reach the timer screen
+
+**5. Allow camera access**
+- Make sure your webcam is plugged in and not being used by another app
+- Windows may ask for camera permission — click Allow
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| "Camera failed to start" | Make sure no other app (Teams, Zoom, etc.) is using your webcam |
+| Timer doesn't start | Make sure your face is clearly visible and well-lit |
+| Maven sync takes too long | Wait it out — JavaCV is large but only downloads once |
+| App won't run after pulling | Re-run Maven Reload Project in IntelliJ |
