@@ -186,6 +186,7 @@ public class TimerController {
         timerLabel.setText(String.format("%02d:%02d:%02d", h, m, s));
     }
 
+
     public void moveUp() {
         System.out.println("MOVIN' UP!");
     }

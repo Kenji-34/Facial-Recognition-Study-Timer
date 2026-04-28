@@ -31,14 +31,14 @@ public class studytimerapp extends Application {
         Object controller = loader.getController();
 
 
-        if (controller instanceof TimerController timercontroller) {
+        if (controller instanceof TimerController KeyController) {
             System.out.println("Keyboard handler attached");
             scene.setOnKeyPressed((KeyEvent event) -> {
                 switch (event.getCode()) {
-                    case W -> timercontroller.moveUp();
-                    case S -> timercontroller.moveDown();
-                    case A -> timercontroller.moveLeft();
-                    case D -> timercontroller.moveRight();
+                    case W -> KeyController.moveUp();
+                    case S -> KeyController.moveDown();
+                    case A -> KeyController.moveLeft();
+                    case D -> KeyController.moveRight();
                 }
             });
         }
