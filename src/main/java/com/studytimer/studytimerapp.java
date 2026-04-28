@@ -5,7 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-import com.studytimer.controller.controller;
+import com.studytimer.controller.TimerController;
 
 public class studytimerapp extends Application {
 
@@ -27,11 +27,11 @@ public class studytimerapp extends Application {
 
         Scene scene = new Scene(loader.load());
 
-        // Get the controller for THIS scene
+
         Object controller = loader.getController();
 
-        // Optional: only attach key handling for specific scenes
-        if (controller instanceof controller timercontroller) {
+
+        if (controller instanceof TimerController timercontroller) {
             System.out.println("Keyboard handler attached");
             scene.setOnKeyPressed((KeyEvent event) -> {
                 switch (event.getCode()) {
@@ -44,7 +44,7 @@ public class studytimerapp extends Application {
         }
 
         primaryStage.setScene(scene);
-        scene.getRoot().requestFocus(); // IMPORTANT for key events
+        scene.getRoot().requestFocus();
     }
 
     public static void main(String[] args) {
