@@ -27,7 +27,9 @@ public class TimerController {
     private int elapsedSeconds = 0;
     private boolean isRunning = false;
 
+    //these booleans needed to allow keybinds to take control of the timer
     private boolean manualOverride = false;
+    private boolean sessionEnded = false;
 
     private OpenCVFrameGrabber grabber;
     private Thread detectionThread;
@@ -121,10 +123,14 @@ public class TimerController {
     }
 
     private void handleDetection(boolean humanInFrame) {
-        if (manualOverride) {
+        if(sessionEnded){
+            return;
+        }
+        if (manualOverride && !humanInFrame) {
             return;
         }
         if (humanInFrame) {
+            manualOverride = false;
             noDetectionFrameCount = 0;
             if (!isRunning) {
                 sessionTimer.play();
@@ -160,6 +166,10 @@ public class TimerController {
 
     @FXML
     public void onEndSession() {
+        sessionEnded = true;
+        manualOverride = false;
+        isRunning = false;
+
         sessionTimer.stop();
         isRunning = false;
         elapsedSeconds = 0;
