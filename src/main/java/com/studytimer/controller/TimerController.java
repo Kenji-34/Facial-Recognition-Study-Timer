@@ -186,20 +186,27 @@ public class TimerController {
         timerLabel.setText(String.format("%02d:%02d:%02d", h, m, s));
     }
 
-
-    public void moveUp() {
-        System.out.println("MOVIN' UP!");
+    public boolean isRunning(){
+        return isRunning;
     }
 
-    public void moveDown() {
-        System.out.println("MOVIN' DOWN!");
+    public void SettingsKey() {
+        System.out.println("Settings Selected");
+        onSettings();
     }
 
-    public void moveLeft() {
-        System.out.println("MOVIN' LEFT!");
+    public void PauseKey() {
+        System.out.println("Timer Paused");
+        sessionTimer.pause();
     }
 
-    public void moveRight() {
-        System.out.println("MOVIN' RIGHT!");
+    public void EndKey() {
+        System.out.println("Session Ended");
+        sessionTimer.stop();;
+    }
+
+    public void StartKey() {
+        System.out.println("Timer Started");
+        sessionTimer.play();
     }
 }

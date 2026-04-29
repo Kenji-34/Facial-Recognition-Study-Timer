@@ -7,6 +7,9 @@ import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import com.studytimer.controller.TimerController;
 
+import java.security.Key;
+import java.sql.Time;
+
 public class studytimerapp extends Application {
 
     public static Stage primaryStage;
@@ -35,10 +38,17 @@ public class studytimerapp extends Application {
             System.out.println("Keyboard handler attached");
             scene.setOnKeyPressed((KeyEvent event) -> {
                 switch (event.getCode()) {
-                    case W -> KeyController.moveUp();
-                    case S -> KeyController.moveDown();
-                    case A -> KeyController.moveLeft();
-                    case D -> KeyController.moveRight();
+                    case P -> KeyController.SettingsKey();
+                    case SPACE -> {
+                        if(KeyController.isRunning()){
+                            KeyController.PauseKey();
+                        }
+                        else {
+                            KeyController.StartKey();
+                        }
+                    }
+                    case ESCAPE -> KeyController.EndKey();
+                    //case SPACE -> KeyController.StartKey();
                 }
             });
         }
