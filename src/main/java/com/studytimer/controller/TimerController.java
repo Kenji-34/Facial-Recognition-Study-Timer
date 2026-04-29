@@ -27,6 +27,8 @@ public class TimerController {
     private int elapsedSeconds = 0;
     private boolean isRunning = false;
 
+    private boolean manualOverride = false;
+
     private OpenCVFrameGrabber grabber;
     private Thread detectionThread;
 
@@ -119,6 +121,9 @@ public class TimerController {
     }
 
     private void handleDetection(boolean humanInFrame) {
+        if (manualOverride) {
+            return;
+        }
         if (humanInFrame) {
             noDetectionFrameCount = 0;
             if (!isRunning) {
@@ -190,23 +195,35 @@ public class TimerController {
         return isRunning;
     }
 
+
+    public void PausePlayKey() {
+        manualOverride = true;
+
+        if (isRunning) {
+            sessionTimer.pause();
+        } else {
+            sessionTimer.play();
+        }
+    }
+
+
     public void SettingsKey() {
         System.out.println("Settings Selected");
         onSettings();
     }
 
-    public void PauseKey() {
-        System.out.println("Timer Paused");
-        sessionTimer.pause();
-    }
+//    public void PauseKey() {
+//        System.out.println("Timer Paused");
+//        sessionTimer.pause();
+//    }
 
     public void EndKey() {
         System.out.println("Session Ended");
-        sessionTimer.stop();;
+        onEndSession();
     }
 
-    public void StartKey() {
-        System.out.println("Timer Started");
-        sessionTimer.play();
-    }
+//    public void StartKey() {
+//        System.out.println("Timer Started");
+//        sessionTimer.play();
+//    }
 }

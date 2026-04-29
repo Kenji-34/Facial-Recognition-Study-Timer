@@ -39,14 +39,7 @@ public class studytimerapp extends Application {
             scene.setOnKeyPressed((KeyEvent event) -> {
                 switch (event.getCode()) {
                     case P -> KeyController.SettingsKey();
-                    case SPACE -> {
-                        if(KeyController.isRunning()){
-                            KeyController.PauseKey();
-                        }
-                        else {
-                            KeyController.StartKey();
-                        }
-                    }
+                    case SPACE -> KeyController.PausePlayKey();
                     case ESCAPE -> KeyController.EndKey();
                     //case SPACE -> KeyController.StartKey();
                 }
