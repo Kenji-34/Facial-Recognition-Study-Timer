@@ -43,6 +43,7 @@ public class resetpasswordcontroller {
             stmt.setString(2, username);
             stmt.executeUpdate();
             messageLabel.setText("Password reset successful!");
+            studytimerapp.switchScene("login-user.fxml");
         } catch (Exception e) {
             messageLabel.setText("Error resetting password.");
             e.printStackTrace();
