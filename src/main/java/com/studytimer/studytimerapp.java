@@ -44,17 +44,16 @@ public class studytimerapp extends Application {
                     case P -> KeyController.SettingsKey();
                     case SPACE -> KeyController.PausePlayKey();
                     case ESCAPE -> KeyController.EndKey();
-                    //case SPACE -> KeyController.StartKey();
                 }
             });
         }
 
         //Keybinds for Settings
-        else if (controller instanceof SettingsController KeyController) {
+        else if (controller instanceof SettingsController settingsController) {
             System.out.println("Keyboard handler attached");
             scene.setOnKeyPressed((KeyEvent event) -> {
                 switch (event.getCode()) {
-                    case ESCAPE -> KeyController.LeaveSettingsKey();
+                    case ESCAPE -> settingsController.LeaveSettingsKey();
                 }
             });
         }
