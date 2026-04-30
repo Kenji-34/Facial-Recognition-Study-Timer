@@ -51,10 +51,8 @@ public class studytimerapp extends Application {
         //Keybinds for Settings
         else if (controller instanceof SettingsController settingsController) {
             System.out.println("Keyboard handler attached");
-            scene.setOnKeyPressed((KeyEvent event) -> {
-                switch (event.getCode()) {
-                    case ESCAPE -> settingsController.LeaveSettingsKey();
-                }
+            scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+                settingsController.handleArrowKey(event);
             });
         }
 

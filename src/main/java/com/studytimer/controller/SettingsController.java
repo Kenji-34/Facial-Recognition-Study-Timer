@@ -3,6 +3,8 @@ package com.studytimer.controller;
 import com.studytimer.studytimerapp;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.KeyCode;
 
 public class SettingsController {
 
@@ -10,6 +12,49 @@ public class SettingsController {
     @FXML private ChoiceBox<String> textSizeBox;
     @FXML private ChoiceBox<String> voiceControlBox;
     @FXML private ChoiceBox<String> colourBlindnessBox;
+
+    private int focusedIndex = 0;
+    private ChoiceBox<String>[] controls;
+
+    @FXML
+    public void initialize(){
+        languageBox.getItems().addAll(
+                "English",
+                "Spanish",
+                "French"
+        );
+        textSizeBox.getItems().addAll(
+                "Small",
+                "Medium",
+                "Large"
+        );
+        voiceControlBox.getItems().addAll(
+                "On",
+                "Off"
+        );
+        colourBlindnessBox.getItems().addAll(
+                "None",
+                "Deuteranopia",
+                "Protanopia",
+                "Tritanopia"
+        );
+        //Default options
+        languageBox.getSelectionModel().selectFirst();
+        textSizeBox.getSelectionModel().select("Medium");
+        voiceControlBox.getSelectionModel().select("Off");
+        colourBlindnessBox.getSelectionModel().selectFirst();
+
+        controls = new ChoiceBox[] {
+                languageBox,
+                textSizeBox,
+                voiceControlBox,
+                colourBlindnessBox
+        };
+
+        focusedIndex = 0;
+        controls[focusedIndex].requestFocus();
+
+    }
 
     @FXML
     private void handleBack(){
@@ -25,5 +70,38 @@ public class SettingsController {
     public void LeaveSettingsKey() {
         System.out.println("Session Ended");
         handleBack();
+    }
+
+    public void handleArrowKey(KeyEvent event){
+        if (event.getTarget() instanceof ChoiceBox<?>) {
+            event.consume();
+        }
+
+        switch (event.getCode()){
+
+            case DOWN -> {
+                focusedIndex = (focusedIndex + 1) % controls.length;
+                controls[focusedIndex].requestFocus();
+                event.consume();
+            }
+
+            case UP -> {
+                focusedIndex = (focusedIndex - 1 + controls.length) % controls.length;
+                controls[focusedIndex].requestFocus();
+                event.consume();
+            }
+
+            case ENTER, SPACE -> {
+                ChoiceBox<String> box = controls[focusedIndex];
+                box.show();
+                event.consume();
+            }
+
+            case ESCAPE -> {
+                LeaveSettingsKey();
+            }
+
+            default -> {}
+        }
     }
 }
