@@ -1,0 +1,4 @@
+com\studytimer\user\UserDAO.class
+com\studytimer\database\DatabaseConnection.class
+com\studytimer\user\User.class
+com\studytimer\user\UserManager.class
