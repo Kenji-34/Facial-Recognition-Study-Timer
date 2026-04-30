@@ -13,6 +13,6 @@ public class settingscontroller {
 
     @FXML
     private void handleBack() throws Exception {
-        studytimerapp.switchScene("login-user.fxml");
+        studytimerapp.switchScene("timer.fxml");
     }
 }
