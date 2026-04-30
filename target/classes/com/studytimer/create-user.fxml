@@ -38,7 +38,7 @@
                   <Font name="Verdana" size="18.0" />
                </font>
             </Button>
-            <Button layoutX="134.0" layoutY="313.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="105.0" text="Cancel" onAction="#handleCancel">
+            <Button layoutX="134.0" layoutY="313.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="105.0" text="Back" onAction="#handleBack">
                <font>
                   <Font name="Verdana" size="18.0" />
                </font>
