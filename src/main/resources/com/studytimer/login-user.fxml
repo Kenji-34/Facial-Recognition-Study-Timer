@@ -53,6 +53,8 @@
                   <Font size="25.0" />
                </font>
             </Text>
+            <!-- Error/status message label -->
+            <Label fx:id="messageLabel" layoutX="170.0" layoutY="375.0" prefWidth="332.0" text="" style="-fx-text-fill: red; -fx-font-size: 14px;"/>
          </children>
       </Pane>
    </children>
