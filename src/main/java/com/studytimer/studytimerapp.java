@@ -3,7 +3,15 @@ package com.studytimer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
+
+// Imports needed for keyboard controls
+import com.studytimer.controller.TimerController;
+import com.studytimer.controller.SettingsController;
+
+import java.security.Key;
+import java.sql.Time;
 
 public class studytimerapp extends Application {
 
@@ -12,16 +20,47 @@ public class studytimerapp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         primaryStage = stage;
-        new com.studytimer.user.UserDAO().createTable();
         switchScene("login-user.fxml");
         stage.setTitle("Study Timer");
         stage.show();
     }
 
     public static void switchScene(String fxml) throws Exception {
-        java.io.File file = new java.io.File("src/main/resources/com/studytimer/" + fxml);
-        FXMLLoader loader = new FXMLLoader(file.toURI().toURL());
-        primaryStage.setScene(new Scene(loader.load()));
+
+        FXMLLoader loader = new FXMLLoader(
+                studytimerapp.class.getResource("/com/studytimer/" + fxml)
+        );
+
+        Scene scene = new Scene(loader.load());
+
+
+        Object controller = loader.getController();
+
+        //Keybinds for Study timer
+        if (controller instanceof TimerController KeyController) {
+            System.out.println("Keyboard handler attached");
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                switch (event.getCode()) {
+                    case P -> KeyController.SettingsKey();
+                    case SPACE -> KeyController.PausePlayKey();
+                    case ESCAPE -> KeyController.EndKey();
+                    //case SPACE -> KeyController.StartKey();
+                }
+            });
+        }
+
+        //Keybinds for Settings
+        else if (controller instanceof SettingsController KeyController) {
+            System.out.println("Keyboard handler attached");
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                switch (event.getCode()) {
+                    case ESCAPE -> KeyController.LeaveSettingsKey();
+                }
+            });
+        }
+
+        primaryStage.setScene(scene);
+        scene.getRoot().requestFocus();
     }
 
     public static void main(String[] args) {
