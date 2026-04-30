@@ -17,7 +17,7 @@ public class createusercontroller {
     }
 
     @FXML
-    private void handleCancel() throws Exception {
+    private void handleBack() throws Exception {
         studytimerapp.switchScene("login-user.fxml");
     }
 }
