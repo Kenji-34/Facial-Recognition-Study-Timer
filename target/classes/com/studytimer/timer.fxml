@@ -22,40 +22,38 @@
         <RowConstraints percentHeight="25"/>
     </rowConstraints>
 
-    <!-- Camera feed -->
     <ImageView fx:id="cameraView"
                fitWidth="290" fitHeight="190"
+               pickOnBounds="false"
                GridPane.columnIndex="0" GridPane.rowIndex="0"/>
 
-    <!-- Status label -->
     <Label fx:id="statusLabel"
            text="Session Running/Paused"
            style="-fx-font-size: 24px; -fx-text-fill: green;"
            GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-    <!-- Start/Pause button -->
     <Button text="Start/Pause Session"
             onAction="#onManualToggle"
             prefWidth="290" prefHeight="90"
+            mouseTransparent="false"
             GridPane.columnIndex="0" GridPane.rowIndex="1"/>
 
-    <!-- Timer -->
     <Label fx:id="timerLabel"
            text="00:00:00"
            style="-fx-font-size: 32px; -fx-font-weight: bold;"
            GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
-    <!-- End Session -->
     <Button text="End Session"
             onAction="#onEndSession"
             prefWidth="290" prefHeight="90"
+            mouseTransparent="false"
             style="-fx-text-fill: red; -fx-font-weight: bold; -fx-font-size: 18px;"
             GridPane.columnIndex="0" GridPane.rowIndex="2"/>
 
-    <!-- Settings -->
     <Button text="⚙ Settings"
             onAction="#onSettings"
             prefWidth="290" prefHeight="90"
+            mouseTransparent="false"
             style="-fx-font-weight: bold; -fx-font-size: 18px;"
             GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
