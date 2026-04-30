@@ -169,6 +169,20 @@ public class TimerController {
     }
 
     /**
+     * Stops the camera and detection thread cleanly.
+     * Must be called before navigating away from the timer screen,
+     * otherwise the camera stays locked and can't be reopened.
+     */
+    private void stopCamera() {
+        if (detectionThread != null) detectionThread.interrupt();
+        try {
+            if (grabber != null) grabber.stop();
+        } catch (Exception e) {
+            System.out.println("Error stopping camera: " + e.getMessage());
+        }
+    }
+
+    /**
      * Called every frame with the result of face detection.
      * Starts the timer when a face is detected, pauses after GRACE_FRAMES
      * consecutive frames with no face detected.
@@ -248,11 +262,12 @@ public class TimerController {
 
     /**
      * Called when the Settings button is clicked.
-     * Navigates to the settings screen.
+     * Stops the camera before navigating away to free up the webcam.
      */
     @FXML
     public void onSettings() {
         try {
+            stopCamera(); // Release camera before leaving the screen
             studytimerapp.switchScene("settings.fxml");
         } catch (Exception e) {
             System.out.println("Could not open settings: " + e.getMessage());
