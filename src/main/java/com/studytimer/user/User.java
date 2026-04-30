@@ -1,4 +1,4 @@
-package main.java.user;
+package com.studytimer.user;
 
 public class User {
     private int id;

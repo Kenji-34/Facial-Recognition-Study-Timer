@@ -12,15 +12,15 @@ public class studytimerapp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         primaryStage = stage;
+        new com.studytimer.user.UserDAO().createTable();
         switchScene("login-user.fxml");
         stage.setTitle("Study Timer");
         stage.show();
     }
 
     public static void switchScene(String fxml) throws Exception {
-        FXMLLoader loader = new FXMLLoader(
-                studytimerapp.class.getResource("/com/studytimer/" + fxml)
-        );
+        java.io.File file = new java.io.File("src/main/resources/com/studytimer/" + fxml);
+        FXMLLoader loader = new FXMLLoader(file.toURI().toURL());
         primaryStage.setScene(new Scene(loader.load()));
     }
 

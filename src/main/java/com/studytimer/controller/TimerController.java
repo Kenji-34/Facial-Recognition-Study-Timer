@@ -39,10 +39,10 @@ public class TimerController {
     // Whether the timer is currently counting up
     private boolean isRunning = false;
 
-    // True when the user manually pauses - prevents face detection from auto-resuming
+    // True when the com.studytimer.user manually pauses - prevents face detection from auto-resuming
     private boolean manuallyPaused = false;
 
-    // True when the user ends the session - prevents face detection from auto-starting
+    // True when the com.studytimer.user ends the session - prevents face detection from auto-starting
     private boolean sessionEnded = false;
 
     // JavaCV webcam grabber - captures frames from the default camera (index 0)
@@ -186,7 +186,7 @@ public class TimerController {
      * Called every frame with the result of face detection.
      * Starts the timer when a face is detected, pauses after GRACE_FRAMES
      * consecutive frames with no face detected.
-     * Does nothing if the user has manually paused or ended the session.
+     * Does nothing if the com.studytimer.user has manually paused or ended the session.
      */
     private void handleDetection(boolean humanInFrame) {
         // Respect manual pause and session ended states
