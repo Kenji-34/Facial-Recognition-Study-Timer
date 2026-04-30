@@ -40,10 +40,10 @@ public class TimerController {
     private boolean isRunning = false;
 
     // True when the user manually pauses - prevents face detection from auto-resuming
-    private boolean manuallyPaused = false;
+    private volatile boolean manuallyPaused = false;
 
     // True when the user ends the session - prevents face detection from auto-starting
-    private boolean sessionEnded = false;
+    private volatile boolean sessionEnded = false;
 
     // JavaCV webcam grabber - captures frames from the default camera (index 0)
     private OpenCVFrameGrabber grabber;
@@ -59,6 +59,8 @@ public class TimerController {
     // 90 frames ≈ 3 seconds at 30fps - gives a grace period before pausing
     private static final int GRACE_FRAMES = 90;
 
+    //A flag to  signal the detection loop to stop
+    private volatile boolean camerActive = false;
     /**
      * Called automatically by JavaFX when the timer screen loads.
      * Sets up the session timer and starts the webcam.
@@ -73,6 +75,12 @@ public class TimerController {
         sessionTimer.setCycleCount(Timeline.INDEFINITE); // Run forever until stopped
 
         startCamera(); // Begin webcam capture and face detection
+
+        timerLabel.sceneProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue == null){
+                stopCamera();
+            }
+        });
     }
 
     /**
@@ -155,11 +163,13 @@ public class TimerController {
                     // Update the UI on the JavaFX thread (required for thread safety)
                     Platform.runLater(() -> {
                         cameraView.setImage(finalImage);      // Show live camera feed
-                        handleDetection(humanDetected);        // Start/pause timer based on detection
+                        if (!manuallyPaused && !sessionEnded){
+                            handleDetection(humanDetected);}       // Start/pause timer based on detection if the session isn't manually paused or ended
                     });
 
                 } catch (Exception e) {
-                    System.out.println("Detection error: " + e.getMessage());
+                    if (camerActive) {
+                    System.out.println("Detection error: " + e.getMessage());}
                 }
             }
         });
@@ -204,6 +214,30 @@ public class TimerController {
         }
     }
 
+    //Stops the camera detection when leaving the timer screen
+    private void stopCamera() {
+        camerActive = false;
+
+        if (detectionThread != null) {
+            detectionThread.interrupt();
+            try {
+                detectionThread.join(60);
+            }
+            catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+
+        if (grabber != null) {
+            try {
+                grabber.stop();
+                grabber.release();
+                grabber = null;
+            } catch (Exception e) {
+                System.out.println("Failed to stop grabber: " + e.getMessage());
+            }
+        }
+    }
     /**
      * Called when the Start/Pause button is clicked.
      * Manually toggles the timer on or off, overriding face detection.
@@ -215,6 +249,7 @@ public class TimerController {
             sessionTimer.pause();
             isRunning = false;
             manuallyPaused = true;
+            noDetectionFrameCount = 0;  //resets frame counter
             statusLabel.setText("Session Paused");
             statusLabel.setTextFill(Color.ORANGE);
         } else {
@@ -253,6 +288,8 @@ public class TimerController {
     @FXML
     public void onSettings() {
         try {
+            sessionTimer.stop();
+            stopCamera();
             studytimerapp.switchScene("settings.fxml");
         } catch (Exception e) {
             System.out.println("Could not open settings: " + e.getMessage());
