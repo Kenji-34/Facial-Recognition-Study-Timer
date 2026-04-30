@@ -205,7 +205,6 @@ public class TimerController {
         return isRunning;
     }
 
-
     public void PausePlayKey() {
         manualOverride = true;
 
@@ -215,7 +214,6 @@ public class TimerController {
             sessionTimer.play();
         }
     }
-
 
     public void SettingsKey() {
         System.out.println("Settings Selected");
