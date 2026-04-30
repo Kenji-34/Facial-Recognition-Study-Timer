@@ -4,7 +4,7 @@ import com.studytimer.studytimerapp;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 
-public class settingscontroller {
+public class SettingsController {
 
     @FXML private ChoiceBox<String> languageBox;
     @FXML private ChoiceBox<String> textSizeBox;
@@ -12,8 +12,18 @@ public class settingscontroller {
     @FXML private ChoiceBox<String> colourBlindnessBox;
 
     @FXML
-    private void handleBack() throws Exception {
+    private void handleBack(){
         //back button now takes user back to timer instead of login
-        studytimerapp.switchScene("timer.fxml");
+        try {
+            studytimerapp.switchScene("timer.fxml");
+        } catch (Exception event) {
+            System.err.println("Failed to switch back to timer scene");
+        }
+
+    }
+
+    public void LeaveSettingsKey() {
+        System.out.println("Session Ended");
+        handleBack();
     }
 }

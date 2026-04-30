@@ -5,7 +5,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
+
+// Imports needed for keyboard controls
 import com.studytimer.controller.TimerController;
+import com.studytimer.controller.SettingsController;
 
 import java.security.Key;
 import java.sql.Time;
@@ -33,7 +36,7 @@ public class studytimerapp extends Application {
 
         Object controller = loader.getController();
 
-
+        //Keybinds for Study timer
         if (controller instanceof TimerController KeyController) {
             System.out.println("Keyboard handler attached");
             scene.setOnKeyPressed((KeyEvent event) -> {
@@ -42,6 +45,16 @@ public class studytimerapp extends Application {
                     case SPACE -> KeyController.PausePlayKey();
                     case ESCAPE -> KeyController.EndKey();
                     //case SPACE -> KeyController.StartKey();
+                }
+            });
+        }
+
+        //Keybinds for Settings
+        else if (controller instanceof SettingsController KeyController) {
+            System.out.println("Keyboard handler attached");
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                switch (event.getCode()) {
+                    case ESCAPE -> KeyController.LeaveSettingsKey();
                 }
             });
         }

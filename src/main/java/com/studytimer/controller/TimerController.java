@@ -166,6 +166,7 @@ public class TimerController {
 
     @FXML
     public void onEndSession() {
+        //Needed for keybinds to work
         sessionEnded = true;
         manualOverride = false;
         isRunning = false;
@@ -220,15 +221,15 @@ public class TimerController {
         onSettings();
     }
 
-//    public void PauseKey() {
-//        System.out.println("Timer Paused");
-//        sessionTimer.pause();
-//    }
-
     public void EndKey() {
         System.out.println("Session Ended");
         onEndSession();
     }
+
+    //    public void PauseKey() {
+//        System.out.println("Timer Paused");
+//        sessionTimer.pause();
+//    }
 
 //    public void StartKey() {
 //        System.out.println("Timer Started");

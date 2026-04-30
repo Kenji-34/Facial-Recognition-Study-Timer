@@ -8,7 +8,7 @@
 <?import javafx.scene.text.Font?>
 
 <ScrollPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pannable="true" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.studytimer.controller.settingscontroller">
+            fx:controller="com.studytimer.controller.SettingsController">
    <content>
       <AnchorPane prefHeight="597.0" prefWidth="599.0">
          <children>
