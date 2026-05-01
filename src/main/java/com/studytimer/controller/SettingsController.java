@@ -13,6 +13,11 @@ public class SettingsController {
     @FXML private ChoiceBox<String> voiceControlBox;
     @FXML private ChoiceBox<String> colourBlindnessBox;
 
+    private String userLanguage = "";
+    private String userTextSize = "";
+    private String userVoiceControl = "";
+    private String userColourBlindness = "";
+
     private int focusedIndex = 0;
     private ChoiceBox<String>[] controls;
 
@@ -38,11 +43,43 @@ public class SettingsController {
                 "Protanopia",
                 "Tritanopia"
         );
-        //Default options
-        languageBox.getSelectionModel().selectFirst();
-        textSizeBox.getSelectionModel().select("Medium");
-        voiceControlBox.getSelectionModel().select("Off");
-        colourBlindnessBox.getSelectionModel().selectFirst();
+
+        //Loading user settings
+        languageBox.getSelectionModel().select(studytimerapp.getLanguage());
+        textSizeBox.getSelectionModel().select(studytimerapp.getTextSize());
+        voiceControlBox.getSelectionModel().select(studytimerapp.getVoiceControl());
+        colourBlindnessBox.getSelectionModel().select(studytimerapp.getColourBlindness());
+
+        //Set local string to match values;
+        userLanguage = languageBox.getValue();
+        userTextSize = textSizeBox.getValue();
+        userVoiceControl = voiceControlBox.getValue();
+        userColourBlindness = colourBlindnessBox.getValue();
+
+        //Updating user settings
+        languageBox.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldSetting, newSetting) -> {
+                    studytimerapp.setLanguage(newSetting);
+                }
+        );
+        textSizeBox.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldSetting, newSetting) -> {
+                    studytimerapp.setLanguage((newSetting));
+                }
+        );
+        voiceControlBox.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldSetting, newSetting) ->{
+                    studytimerapp.setVoiceControl(newSetting);
+                }
+        );
+        colourBlindnessBox.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldSetting, newSetting) ->{
+                    studytimerapp.setColourBlindness(newSetting);
+                    studytimerapp.colourBlindnessFilter(newSetting);
+                }
+        );
+
+
 
         controls = new ChoiceBox[] {
                 languageBox,

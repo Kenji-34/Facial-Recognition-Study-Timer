@@ -67,14 +67,41 @@ public class TimerController {
      */
     @FXML
     public void initialize() {
+        //If timer was already running, restore.
+        elapsedSeconds = studytimerapp.getElapsedSeconds();
+        updateTimerLabel();
+
         // Create a timer that fires every 1 second
         sessionTimer = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
             elapsedSeconds++;
+            studytimerapp.setElapsedSeconds(elapsedSeconds);
             updateTimerLabel(); // Update the display each second
         }));
         sessionTimer.setCycleCount(Timeline.INDEFINITE); // Run forever until stopped
 
+        //If session ended don't begin anew
+        if (studytimerapp.getSessionWasEnded()) {
+            sessionEnded = true;
+            statusLabel.setText("Session Ended");
+            statusLabel.setTextFill(studytimerapp.getRedColour());
+        }
+
+        //Check if manually overriden
+        manualOverride = studytimerapp.getManualOverride();
+        isRunning = studytimerapp.getWasRunning();
+
         startCamera(); // Begin webcam capture and face detection
+
+        //Resume if timer was running before going to settings.
+        if (studytimerapp.getWasRunning() && !studytimerapp.getSessionWasEnded()){
+            sessionTimer.play();
+            isRunning = true;
+            statusLabel.setText("SessionRunning");
+            statusLabel.setTextFill(studytimerapp.getGreenColour());
+        } else if ( manualOverride && !studytimerapp.getSessionWasEnded()){
+            statusLabel.setText("Session Paused");
+            statusLabel.setTextFill(studytimerapp.getOrangeColour());
+        }
     }
 
     /**
@@ -207,7 +234,7 @@ public class TimerController {
                 sessionTimer.play();
                 isRunning = true;
                 statusLabel.setText("Session Running");
-                statusLabel.setTextFill(Color.GREEN);
+                statusLabel.setTextFill(studytimerapp.getGreenColour());
             }
         } else {
             // No face detected - increment the grace period counter
@@ -219,7 +246,7 @@ public class TimerController {
                 sessionTimer.pause();
                 isRunning = false;
                 statusLabel.setText("Session Paused");
-                statusLabel.setTextFill(Color.ORANGE);
+                statusLabel.setTextFill(studytimerapp.getOrangeColour());
             }
         }
     }
@@ -237,7 +264,7 @@ public class TimerController {
             manualOverride = true;
             sessionEnded = false;
             statusLabel.setText("Session Paused");
-            statusLabel.setTextFill(Color.ORANGE);
+            statusLabel.setTextFill(studytimerapp.getOrangeColour());
         } else {
             // Resume the timer and clear all flags
             sessionTimer.play();
@@ -245,7 +272,7 @@ public class TimerController {
             manualOverride = false;
             sessionEnded = false;
             statusLabel.setText("Session Running");
-            statusLabel.setTextFill(Color.GREEN);
+            statusLabel.setTextFill(studytimerapp.getGreenColour());
         }
     }
 
@@ -263,9 +290,12 @@ public class TimerController {
 
         sessionTimer.stop();
         elapsedSeconds = 0;
+        studytimerapp.setElapsedSeconds(elapsedSeconds);
+        studytimerapp.setWasRunning(isRunning);
+        studytimerapp.setSessionWasEnded(sessionEnded);
         updateTimerLabel();
         statusLabel.setText("Session Ended");
-        statusLabel.setTextFill(Color.RED);
+        statusLabel.setTextFill(studytimerapp.getRedColour());
         // Note: camera keeps running so the live feed stays visible
     }
 
@@ -276,6 +306,11 @@ public class TimerController {
     @FXML
     public void onSettings() {
         try {
+            studytimerapp.setWasRunning(isRunning);
+            studytimerapp.setElapsedSeconds(elapsedSeconds);
+            studytimerapp.setSessionWasEnded(sessionEnded);
+            studytimerapp.setManualOverride(manualOverride);
+            sessionTimer.pause();
             stopCamera(); // Release camera before leaving the screen
             studytimerapp.switchScene("settings.fxml");
         } catch (Exception e) {
@@ -311,14 +346,14 @@ public class TimerController {
             sessionTimer.pause();
             isRunning = false;
             statusLabel.setText("Session Paused");
-            statusLabel.setTextFill(Color.ORANGE);
+            statusLabel.setTextFill(studytimerapp.getOrangeColour());
         } else {
             sessionTimer.play();
             isRunning = true;
             manualOverride = false;
             sessionEnded = false;
             statusLabel.setText("Session Running");
-            statusLabel.setTextFill(Color.GREEN);
+            statusLabel.setTextFill(studytimerapp.getGreenColour());
         }
     }
 

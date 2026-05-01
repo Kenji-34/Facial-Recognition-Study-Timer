@@ -3,6 +3,7 @@ package com.studytimer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.paint.Color;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
@@ -10,10 +11,81 @@ import javafx.stage.Stage;
 import com.studytimer.controller.TimerController;
 import com.studytimer.controller.SettingsController;
 
-import java.security.Key;
-import java.sql.Time;
-
 public class studytimerapp extends Application {
+    //Default settings fix formatting maybe
+    private static String language = "English";
+    private static String textSize = "Medium";
+    private static String voiceControl = "Off";
+    private static String colourBlindness = "None";
+
+    //private static int
+    private static int elapsedSeconds = 0;
+    private static boolean wasRunning = false;
+    private static boolean wasSessionEnded = false;
+    private static boolean manualOverride = false;
+
+    //Text size bank -
+    //Colour bank for different settings
+    private static Color redColour = Color.RED;
+    private static Color greenColour = Color.GREEN;
+    private static Color orangeColour = Color.ORANGE;
+
+    //Get set settings
+    public static String getLanguage() { return language; }
+    public static String getTextSize() { return textSize; }
+    public static String getVoiceControl() { return voiceControl; }
+    public static String getColourBlindness() { return colourBlindness; }
+
+    public static void setLanguage(String value) { language = value; }
+    public static void setTextSize(String value) { textSize = value; }
+    public static void setVoiceControl(String value) { voiceControl = value; }
+    public static void setColourBlindness(String value) { colourBlindness = value; }
+
+    //Timer
+    public static int getElapsedSeconds() { return elapsedSeconds; }
+    public static boolean getWasRunning() { return wasRunning; }
+    public static boolean getSessionWasEnded() { return wasSessionEnded; }
+
+    public static void setElapsedSeconds(int seconds) {
+        if (seconds >= 0)
+            elapsedSeconds = seconds;
+    }
+    public static void setWasRunning(boolean state) { wasRunning = state; }
+
+    public static void setSessionWasEnded(boolean state) { wasSessionEnded = state; }
+
+    public static boolean getManualOverride() { return manualOverride; }
+    public static void setManualOverride(boolean state) { manualOverride = state; }
+
+    public static Color getRedColour() { return redColour; }
+    public static Color getGreenColour() { return greenColour; }
+    public static Color getOrangeColour() { return orangeColour; }
+
+    public static void colourBlindnessFilter(String setting) {
+        switch (setting) {
+            case "Deuteranopia" -> {
+                redColour = Color.RED;
+                greenColour = Color.GREEN;
+                orangeColour = Color.PURPLE;
+            }
+            case "Protanopia" -> {
+                redColour = Color.RED;
+                greenColour = Color.GREEN;
+                orangeColour = Color.BLUE;
+            }
+            case "Tritanopia" -> {
+                redColour = Color.RED;
+                greenColour = Color.GREEN;
+                orangeColour = Color.BLUE;
+            }
+            default -> {
+                // "None" - reset to defaults
+                redColour = Color.RED;
+                greenColour = Color.GREEN;
+                orangeColour = Color.ORANGE;
+            }
+        }
+    }
 
     public static Stage primaryStage;
 
@@ -32,7 +104,6 @@ public class studytimerapp extends Application {
         );
 
         Scene scene = new Scene(loader.load());
-
 
         Object controller = loader.getController();
 
