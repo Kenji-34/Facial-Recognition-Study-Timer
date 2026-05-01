@@ -14,6 +14,17 @@ import com.studytimer.controller.SettingsController;
 import java.security.Key;
 import java.sql.Time;
 
+/**
+ * Main application entry point for the Study Timer application.
+ *
+ * <p>
+ * This class is responsible for starting the JavaFX application,
+ * manages scene transitions, and routing keyboard input to the active scene controller.
+ * The main application does not implement logic directly, this behaviour is handled by
+ * individual controllers.
+ * </p>
+ */
+
 public class studytimerapp extends Application {
 
     public static Stage primaryStage;
