@@ -1,6 +1,6 @@
 package com.studytimer;
 
-import com.studytimer.controller.logincontroller;
+import com.studytimer.controller.*;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -8,8 +8,6 @@ import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 // Imports needed for keyboard controls
-import com.studytimer.controller.TimerController;
-import com.studytimer.controller.SettingsController;
 
 import java.security.Key;
 import java.sql.Time;
@@ -78,6 +76,28 @@ public class studytimerapp extends Application {
                         } catch (Exception e) {
                             e.printStackTrace();
                         }
+                    }
+                }
+            });
+        }
+
+        else if (controller instanceof createusercontroller createUserController){
+            System.out.println("Keyboard handler attached");
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                switch (event.getCode()) {
+                    case ENTER -> {
+                        createUserController.createUserBind();
+                    }
+                }
+            });
+        }
+
+        else if (controller instanceof resetpasswordcontroller resetPasswordController){
+            System.out.println("Keyboard handler attached");
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                switch (event.getCode()) {
+                    case ENTER -> {
+                        resetPasswordController.resetPasswordBind();
                     }
                 }
             });
