@@ -17,8 +17,6 @@ public class UserDAO {
                 CREATE TABLE IF NOT EXISTS users (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     name VARCHAR NOT NULL UNIQUE,
-                    age INTEGER NOT NULL,
-                    gender VARCHAR,
                     password VARCHAR NOT NULL
                 );
                 """;
@@ -30,12 +28,10 @@ public class UserDAO {
     }
 
     public void insert(User user) {
-        String sql = "INSERT INTO users (name, age, gender, password) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO users (name, password) VALUES (?, ?)";
         try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
             stmt.setString(1, user.getName());
-            stmt.setInt(2, user.getAge());
-            stmt.setString(3, user.getGender());
-            stmt.setString(4, user.getPassword());
+            stmt.setString(2, user.getPassword());
             stmt.executeUpdate();
         } catch (SQLException e) {
             System.err.println(e.getMessage());
@@ -43,13 +39,11 @@ public class UserDAO {
     }
 
     public void update(User user) {
-        String sql = "UPDATE users SET name = ?, age = ?, gender = ?, password = ? WHERE id = ?";
+        String sql = "UPDATE users SET name = ?, password = ? WHERE id = ?";
         try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
             stmt.setString(1, user.getName());
-            stmt.setInt(2, user.getAge());
-            stmt.setString(3, user.getGender());
-            stmt.setString(4, user.getPassword());
-            stmt.setInt(5, user.getId());
+            stmt.setString(2, user.getPassword());
+            stmt.setInt(3, user.getId());
             stmt.executeUpdate();
         } catch (SQLException e) {
             System.err.println(e.getMessage());
@@ -112,8 +106,6 @@ public class UserDAO {
         return new User(
                 rs.getInt("id"),
                 rs.getString("name"),
-                rs.getInt("age"),
-                rs.getString("gender"),
                 rs.getString("password")
         );
     }

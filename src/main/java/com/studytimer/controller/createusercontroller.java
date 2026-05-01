@@ -33,7 +33,7 @@ public class createusercontroller {
             return;
         }
 
-        User newUser = new User(0, username, 0, null, password);
+        User newUser = new User(username, password);
         userDAO.insert(newUser);
 
         try {
