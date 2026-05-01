@@ -1,5 +1,6 @@
 package com.studytimer;
 
+import com.studytimer.controller.logincontroller;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -53,6 +54,21 @@ public class studytimerapp extends Application {
             System.out.println("Keyboard handler attached");
             scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
                 settingsController.handleArrowKey(event);
+            });
+        }
+
+        else if (controller instanceof logincontroller LoginController){
+            System.out.println("Keyboard handler attached");
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                switch (event.getCode()) {
+                    case ENTER-> {
+                        try {
+                            LoginController.loginBind();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
             });
         }
 
