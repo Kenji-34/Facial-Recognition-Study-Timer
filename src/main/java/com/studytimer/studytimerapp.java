@@ -26,25 +26,26 @@ import java.sql.Time;
  */
 
 public class studytimerapp extends Application {
-    //Default settings fix formatting maybe
+    /**
+     * Default settings
+     */
     private static String language = "English";
     private static String textSize = "Medium";
     private static String voiceControl = "Off";
     private static String colourBlindness = "None";
 
-    //private static int
     private static int elapsedSeconds = 0;
     private static boolean wasRunning = false;
     private static boolean wasSessionEnded = false;
     private static boolean manualOverride = false;
 
-    // Text size bank - default size
+    /* Text size bank - default size
     private static int statusLabelSize = 32;
     private static int startPauseButtonSize = 26;
     private static int timerLabelSize = 35;
     private static int endSessionButtonSize = 30;
     private static int settingsButtonSize = 30;
-
+*/
     //Colour bank for different settings
     private static Color redColour = Color.RED;
     private static Color greenColour = Color.GREEN;
@@ -76,7 +77,7 @@ public class studytimerapp extends Application {
 
     public static boolean getManualOverride() { return manualOverride; }
     public static void setManualOverride(boolean state) { manualOverride = state; }
-
+/*
     public static double getStatusLabelSize() { return statusLabelSize; }
     public static double getStartPauseButtonSize() { return startPauseButtonSize; }
     public static double getTimerLabelSize() { return timerLabelSize; }
@@ -84,7 +85,7 @@ public class studytimerapp extends Application {
     public static double getSettingsButtonSize() { return settingsButtonSize; }
 
     // Updates the text size bank based on the current text size setting think of a better name
-    /*public static void textSizeFilter(String setting) {
+    public static void textSizeFilter(String setting) {
         switch (setting) {
             case "Small" -> {
                 statusLabelSize = 12;

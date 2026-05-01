@@ -322,13 +322,13 @@ public class TimerController {
         }
     }
 
-    private void textSizeFilter() {
+   /* private void textSizeFilter() {
         statusLabel.setFont(Font.font(studytimerapp.getStatusLabelSize()));
         timerLabel.setFont(Font.font(studytimerapp.getTimerLabelSize()));
         manualToggleButton.setFont(Font.font( studytimerapp.getStartPauseButtonSize()));
         endSessionButton.setFont(Font.font(studytimerapp.getEndSessionButtonSize()));
         settingsButton.setFont(Font.font(studytimerapp.getSettingsButtonSize()));
-    }
+    }*/
 
     /**
      * Updates the timer label to show elapsed time in HH:MM:SS format.
