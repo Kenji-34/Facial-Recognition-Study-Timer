@@ -1,0 +1,4 @@
+main\java\database\DatabaseConnection.class
+main\java\user\UserDAO.class
+main\java\user\User.class
+main\java\user\UserManager.class
