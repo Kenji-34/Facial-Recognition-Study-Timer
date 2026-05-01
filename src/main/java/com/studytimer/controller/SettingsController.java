@@ -6,6 +6,24 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.KeyCode;
 
+/**
+ * Controller for the Settings screen of the Study Timer application.
+ * <p>
+ * This controller manages application accessibility and configuration options,
+ * options include a language, text size, voice control, and color blindness modes.
+ * The settings screen is also designed to be fully operable using solely the keyboard
+ * </p>
+ *
+ * <p>
+ * Keyboard navigation controls:
+ * <ul>
+ *     <li>UP / DOWN arrow keys move focus between settings</li>
+ *     <li>ENTER or SPACE opens the focused ChoiceBox</li>
+ *     <li>ESCAPE exits the Settings screen</li>
+ * </ul>
+ * </p>
+ */
+
 public class SettingsController {
 
     @FXML private ChoiceBox<String> languageBox;

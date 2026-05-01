@@ -1,5 +1,6 @@
 package com.studytimer;
 
+import com.studytimer.controller.*;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -9,8 +10,20 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 // Imports needed for keyboard controls
-import com.studytimer.controller.TimerController;
-import com.studytimer.controller.SettingsController;
+
+import java.security.Key;
+import java.sql.Time;
+
+/**
+ * Main application entry point for the Study Timer application.
+ *
+ * <p>
+ * This class is responsible for starting the JavaFX application,
+ * manages scene transitions, and routing keyboard input to the active scene controller.
+ * The main application does not implement logic directly, this behaviour is handled by
+ * individual controllers.
+ * </p>
+ */
 
 public class studytimerapp extends Application {
     //Default settings fix formatting maybe
@@ -164,6 +177,43 @@ public class studytimerapp extends Application {
             System.out.println("Keyboard handler attached");
             scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
                 settingsController.handleArrowKey(event);
+            });
+        }
+
+        else if (controller instanceof logincontroller LoginController){
+            System.out.println("Keyboard handler attached");
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                switch (event.getCode()) {
+                    case ENTER-> {
+                        try {
+                            LoginController.loginBind();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+            });
+        }
+
+        else if (controller instanceof createusercontroller createUserController){
+            System.out.println("Keyboard handler attached");
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                switch (event.getCode()) {
+                    case ENTER -> {
+                        createUserController.createUserBind();
+                    }
+                }
+            });
+        }
+
+        else if (controller instanceof resetpasswordcontroller resetPasswordController){
+            System.out.println("Keyboard handler attached");
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                switch (event.getCode()) {
+                    case ENTER -> {
+                        resetPasswordController.resetPasswordBind();
+                    }
+                }
             });
         }
 

@@ -13,6 +13,7 @@ public class logincontroller {
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
     @FXML private Label messageLabel;
+    private boolean loginAccepted = false;
 
     private UserDAO userDAO = new UserDAO();
 
@@ -22,6 +23,7 @@ public class logincontroller {
         String password = passwordField.getText().trim();
 
         if (username.isEmpty() || password.isEmpty()) {
+            loginAccepted = false;
             messageLabel.setText("Please enter username and password.");
             return;
         }
@@ -29,8 +31,10 @@ public class logincontroller {
         User user = userDAO.getByName(username);
 
         if (user != null && user.getPassword().equals(password)) {
+            loginAccepted = true;
             studytimerapp.switchScene("timer.fxml");
         } else {
+            loginAccepted = false;
             messageLabel.setText("Invalid username or password.");
         }
     }
@@ -43,5 +47,9 @@ public class logincontroller {
     @FXML
     private void handleReset() throws Exception {
         studytimerapp.switchScene("reset-password.fxml");
+    }
+
+    public void loginBind() throws Exception {
+        handleLogin();
     }
 }

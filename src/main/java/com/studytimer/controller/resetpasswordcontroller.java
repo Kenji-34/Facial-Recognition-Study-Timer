@@ -54,4 +54,8 @@ public class resetpasswordcontroller {
     private void handleBack() throws Exception {
         studytimerapp.switchScene("login-user.fxml");
     }
+
+    public void resetPasswordBind(){
+        handleSend();
+    }
 }
