@@ -22,12 +22,13 @@ import org.bytedeco.opencv.global.opencv_imgproc;
  * It connects to the webcam, runs face detection using OpenCV's
  * Haar Cascade Classifier (a trained AI model), and automatically
  * starts/pauses the timer based on whether a face is detected.
+ * Also supports manual keybind control via PausePlayKey, SettingsKey, EndKey.
  */
 public class TimerController {
 
     // UI elements linked to timer.fxml via @FXML
-    @FXML private Label timerLabel;   // Shows the elapsed time (HH:MM:SS)
-    @FXML private Label statusLabel;  // Shows "Session Running", "Session Paused" etc.
+    @FXML private Label timerLabel;     // Shows the elapsed time (HH:MM:SS)
+    @FXML private Label statusLabel;    // Shows "Session Running", "Session Paused" etc.
     @FXML private ImageView cameraView; // Displays the live webcam feed
 
     // The JavaFX timeline that ticks every second to update the timer
@@ -39,10 +40,11 @@ public class TimerController {
     // Whether the timer is currently counting up
     private boolean isRunning = false;
 
-    // True when the com.studytimer.user manually pauses - prevents face detection from auto-resuming
-    private boolean manuallyPaused = false;
+    // True when manually paused via button or keybind
+    // Prevents face detection from auto-resuming until a face is detected again
+    private boolean manualOverride = false;
 
-    // True when the com.studytimer.user ends the session - prevents face detection from auto-starting
+    // True when the user ends the session - prevents face detection from auto-starting
     private boolean sessionEnded = false;
 
     // JavaCV webcam grabber - captures frames from the default camera (index 0)
@@ -154,8 +156,8 @@ public class TimerController {
 
                     // Update the UI on the JavaFX thread (required for thread safety)
                     Platform.runLater(() -> {
-                        cameraView.setImage(finalImage);      // Show live camera feed
-                        handleDetection(humanDetected);        // Start/pause timer based on detection
+                        cameraView.setImage(finalImage);   // Show live camera feed
+                        handleDetection(humanDetected);     // Start/pause timer based on detection
                     });
 
                 } catch (Exception e) {
@@ -170,8 +172,7 @@ public class TimerController {
 
     /**
      * Stops the camera and detection thread cleanly.
-     * Must be called before navigating away from the timer screen,
-     * otherwise the camera stays locked and can't be reopened.
+     * Called before navigating away from the timer screen to free up the webcam.
      */
     private void stopCamera() {
         if (detectionThread != null) detectionThread.interrupt();
@@ -186,14 +187,19 @@ public class TimerController {
      * Called every frame with the result of face detection.
      * Starts the timer when a face is detected, pauses after GRACE_FRAMES
      * consecutive frames with no face detected.
-     * Does nothing if the com.studytimer.user has manually paused or ended the session.
+     * Does nothing if session has ended.
+     * If manually overridden and no face detected, waits for face to return.
      */
     private void handleDetection(boolean humanInFrame) {
-        // Respect manual pause and session ended states
-        if (manuallyPaused || sessionEnded) return;
+        // Don't do anything if session has ended
+        if (sessionEnded) return;
+
+        // If manually paused and no face, stay paused
+        // But if face returns, clear the override and resume automatically
+        if (manualOverride) return;
 
         if (humanInFrame) {
-            // Face detected - reset the no-detection counter
+            // Face detected - clear override and reset no-detection counter
             noDetectionFrameCount = 0;
 
             // Start the timer if it isn't already running
@@ -225,17 +231,18 @@ public class TimerController {
     @FXML
     public void onManualToggle() {
         if (isRunning) {
-            // Pause the timer and set manuallyPaused so detection won't auto-resume
+            // Pause the timer and set manualOverride so detection won't auto-resume
             sessionTimer.pause();
             isRunning = false;
-            manuallyPaused = true;
+            manualOverride = true;
+            sessionEnded = false;
             statusLabel.setText("Session Paused");
             statusLabel.setTextFill(Color.ORANGE);
         } else {
-            // Resume the timer and clear all pause/ended flags
+            // Resume the timer and clear all flags
             sessionTimer.play();
             isRunning = true;
-            manuallyPaused = false;
+            manualOverride = false;
             sessionEnded = false;
             statusLabel.setText("Session Running");
             statusLabel.setTextFill(Color.GREEN);
@@ -244,15 +251,17 @@ public class TimerController {
 
     /**
      * Called when the End Session button is clicked.
-     * Stops and resets the timer. Sets sessionEnded so face detection
-     * won't automatically start a new session.
+     * Stops and resets the timer. Camera keeps running for live feed.
+     * Sets sessionEnded so face detection won't auto-start a new session.
      */
     @FXML
     public void onEndSession() {
-        sessionTimer.stop();
+        // Set flags first so detection thread stops interfering
+        sessionEnded = true;
+        manualOverride = false;
         isRunning = false;
-        manuallyPaused = false;
-        sessionEnded = true; // Prevent auto-restart from face detection
+
+        sessionTimer.stop();
         elapsedSeconds = 0;
         updateTimerLabel();
         statusLabel.setText("Session Ended");
@@ -282,5 +291,50 @@ public class TimerController {
         int m = (elapsedSeconds % 3600) / 60;
         int s = elapsedSeconds % 60;
         timerLabel.setText(String.format("%02d:%02d:%02d", h, m, s));
+    }
+
+    /**
+     * Returns whether the timer is currently running.
+     * Used by keybind system to check timer state.
+     */
+    public boolean isRunning() {
+        return isRunning;
+    }
+
+    /**
+     * Called by keybind to toggle pause/play.
+     * Sets manualOverride so face detection doesn't interfere.
+     */
+    public void PausePlayKey() {
+        manualOverride = true;
+        if (isRunning) {
+            sessionTimer.pause();
+            isRunning = false;
+            statusLabel.setText("Session Paused");
+            statusLabel.setTextFill(Color.ORANGE);
+        } else {
+            sessionTimer.play();
+            isRunning = true;
+            manualOverride = false;
+            sessionEnded = false;
+            statusLabel.setText("Session Running");
+            statusLabel.setTextFill(Color.GREEN);
+        }
+    }
+
+    /**
+     * Called by keybind to open settings.
+     */
+    public void SettingsKey() {
+        System.out.println("Settings Selected");
+        onSettings();
+    }
+
+    /**
+     * Called by keybind to end the session.
+     */
+    public void EndKey() {
+        System.out.println("Session Ended");
+        onEndSession();
     }
 }

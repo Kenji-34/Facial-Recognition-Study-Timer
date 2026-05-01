@@ -48,4 +48,8 @@ public class createusercontroller {
     private void handleBack() throws Exception {
         studytimerapp.switchScene("login-user.fxml");
     }
+
+    public void createUserBind(){
+        handleSignUp();
+    }
 }

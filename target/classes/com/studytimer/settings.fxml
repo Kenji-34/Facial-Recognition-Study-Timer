@@ -4,9 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<ScrollPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pannable="true" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytimer.controller.settingscontroller">
-   <content>
-      <AnchorPane prefHeight="597.0" prefWidth="599.0">
+      <AnchorPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytimer.controller.SettingsController" prefHeight="597.0" prefWidth="599.0">
          <children>
             <Label layoutX="244.0" layoutY="33.0" text="Settings">
                <font>
@@ -44,5 +42,3 @@
             </Button>
          </children>
       </AnchorPane>
-   </content>
-</ScrollPane>
