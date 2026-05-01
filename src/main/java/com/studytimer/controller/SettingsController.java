@@ -83,7 +83,7 @@ public class SettingsController {
         textSizeBox.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldSetting, newSetting) -> {
                     studytimerapp.setTextSize((newSetting)); //think one of these is redundant need to check
-                    studytimerapp.textSizeFilter(newSetting);
+                    //studytimerapp.textSizeFilter(newSetting);
                 }
         );
         voiceControlBox.getSelectionModel().selectedItemProperty().addListener(
