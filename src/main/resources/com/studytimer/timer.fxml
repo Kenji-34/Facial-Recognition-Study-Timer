@@ -6,7 +6,9 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+
 
 <GridPane prefHeight="400" prefWidth="600" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytimer.controller.TimerController">
 
@@ -15,33 +17,44 @@
         <ColumnConstraints percentWidth="50" />
     </columnConstraints>
     <rowConstraints>
-        <RowConstraints percentHeight="50" />
-        <RowConstraints percentHeight="25" />
-        <RowConstraints percentHeight="25" />
+        <RowConstraints maxHeight="212.19998168945312" minHeight="15.399993896484375" percentHeight="50.0" prefHeight="15.399993896484375" />
+        <RowConstraints maxHeight="315.6000061035156" minHeight="109.60000610351562" percentHeight="25.0" prefHeight="315.6000061035156" />
+        <RowConstraints percentHeight="25.0" />
     </rowConstraints>
 
     <!-- Camera feed -->
     <ImageView fx:id="cameraView" fitHeight="190" fitWidth="290" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-    <!-- Status label -->
-    <Label fx:id="statusLabel" prefHeight="202.0" prefWidth="300.0" text="Session Running/Paused" textAlignment="CENTER" textFill="#01ac01" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0">
-        <font>
-            <Font name="Arial Bold" size="32.0" />
-        </font></Label>
-
-    <!-- Start/Pause button -->
+          <!-- Start/Pause button -->
     <Button onAction="#onManualToggle" prefHeight="90" prefWidth="290" text="Start/Pause Session" GridPane.columnIndex="0" GridPane.rowIndex="1">
         <font>
             <Font name="System Bold" size="26.0" />
-        </font></Button>
-
-    <!-- Timer -->
-    <Label fx:id="timerLabel" alignment="CENTER" prefHeight="94.0" prefWidth="300.0" style="-fx-font-size: 35px; -fx-font-weight: bold;" text="00:00:00" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        </font>
+   </Button>
 
     <!-- End Session -->
     <Button onAction="#onEndSession" prefHeight="90" prefWidth="290" style="-fx-text-fill: red; -fx-font-weight: bold; -fx-font-size: 30px;" text="End Session" GridPane.columnIndex="0" GridPane.rowIndex="2" />
 
     <!-- Settings -->
-    <Button onAction="#onSettings" prefHeight="90" prefWidth="290" style="-fx-font-weight: bold; -fx-font-size: 30px;" text="⚙ Settings" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+    <Button onAction="#onSettings" prefHeight="90" prefWidth="290" style="-fx-font-weight: bold; -fx-font-size: 30px;" text="⚙ Settings" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+   <VBox alignment="BOTTOM_CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1">
+      <children>
+      
+          <!-- Status label -->
+          <Label fx:id="statusLabel" alignment="CENTER" prefHeight="102.0" prefWidth="300.0" text="Session Running/Paused" textAlignment="CENTER" textFill="#01ac01" wrapText="true">
+              <font>
+                  <Font name="Arial Bold" size="32.0" />
+              </font>
+         </Label>
+      
+          <!-- Timer -->
+          <Label fx:id="timerLabel" alignment="CENTER" prefHeight="94.0" prefWidth="300.0" style="-fx-font-size: 35px; -fx-font-weight: bold;" text="00:00:00" textAlignment="CENTER" />
+      </children>
+   </VBox>
+   <Button mnemonicParsing="false" prefHeight="90.0" prefWidth="290.0" text="Log Out" GridPane.columnIndex="1" GridPane.rowIndex="2" onAction="#handleLogout">
+      <font>
+         <Font name="System Bold" size="32.0" />
+      </font>
+   </Button>
 
 </GridPane>

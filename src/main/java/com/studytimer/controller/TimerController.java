@@ -31,6 +31,16 @@ public class TimerController {
     @FXML private Label statusLabel;    // Shows "Session Running", "Session Paused" etc.
     @FXML private ImageView cameraView; // Displays the live webcam feed
 
+    @FXML private void handleLogout() throws Exception {
+        sessionEnded = true;
+        manualOverride = false;
+        isRunning = false;
+
+        sessionTimer.stop();
+        elapsedSeconds = 0;
+        updateTimerLabel();
+        studytimerapp.switchScene("login-user.fxml");
+    }
     // The JavaFX timeline that ticks every second to update the timer
     private Timeline sessionTimer;
 
@@ -337,4 +347,6 @@ public class TimerController {
         System.out.println("Session Ended");
         onEndSession();
     }
+
 }
+
