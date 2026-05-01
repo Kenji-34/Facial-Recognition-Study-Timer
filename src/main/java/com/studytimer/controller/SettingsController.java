@@ -64,7 +64,8 @@ public class SettingsController {
         );
         textSizeBox.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldSetting, newSetting) -> {
-                    studytimerapp.setLanguage((newSetting));
+                    studytimerapp.setTextSize((newSetting)); //think one of these is redundant need to check
+                    studytimerapp.textSizeFilter(newSetting);
                 }
         );
         voiceControlBox.getSelectionModel().selectedItemProperty().addListener(
@@ -75,7 +76,7 @@ public class SettingsController {
         colourBlindnessBox.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldSetting, newSetting) ->{
                     studytimerapp.setColourBlindness(newSetting);
-                    studytimerapp.colourBlindnessFilter(newSetting);
+                    studytimerapp.colourBlindnessFilter(newSetting); //one of these is probably redundant
                 }
         );
 

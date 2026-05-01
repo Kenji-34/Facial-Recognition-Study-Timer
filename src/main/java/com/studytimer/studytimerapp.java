@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 // Imports needed for keyboard controls
@@ -24,7 +25,13 @@ public class studytimerapp extends Application {
     private static boolean wasSessionEnded = false;
     private static boolean manualOverride = false;
 
-    //Text size bank -
+    // Text size bank - default size
+    private static int statusLabelSize = 32;
+    private static int startPauseButtonSize = 26;
+    private static int timerLabelSize = 35;
+    private static int endSessionButtonSize = 30;
+    private static int settingsButtonSize = 30;
+
     //Colour bank for different settings
     private static Color redColour = Color.RED;
     private static Color greenColour = Color.GREEN;
@@ -57,6 +64,39 @@ public class studytimerapp extends Application {
     public static boolean getManualOverride() { return manualOverride; }
     public static void setManualOverride(boolean state) { manualOverride = state; }
 
+    public static double getStatusLabelSize() { return statusLabelSize; }
+    public static double getStartPauseButtonSize() { return startPauseButtonSize; }
+    public static double getTimerLabelSize() { return timerLabelSize; }
+    public static double getEndSessionButtonSize() { return endSessionButtonSize; }
+    public static double getSettingsButtonSize() { return settingsButtonSize; }
+
+    // Updates the text size bank based on the current text size setting think of a better name
+    /*public static void textSizeFilter(String setting) {
+        switch (setting) {
+            case "Small" -> {
+                statusLabelSize = 12;
+                startPauseButtonSize = 6;
+                timerLabelSize = 15;
+                endSessionButtonSize = 10;
+                settingsButtonSize = 10;
+            }
+            case "Large" -> {
+                statusLabelSize = 52;
+                startPauseButtonSize = 46;
+                timerLabelSize = 55;
+                endSessionButtonSize = 50;
+                settingsButtonSize = 50;
+            }
+            default -> {
+                statusLabelSize = 32;
+                startPauseButtonSize = 26;
+                timerLabelSize = 35;
+                endSessionButtonSize = 30;
+                settingsButtonSize = 30;
+            }
+        }
+    }
+*/
     public static Color getRedColour() { return redColour; }
     public static Color getGreenColour() { return greenColour; }
     public static Color getOrangeColour() { return orangeColour; }

@@ -5,11 +5,12 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelFormat;
 import javafx.scene.image.WritableImage;
-import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 import javafx.util.Duration;
 import org.bytedeco.javacv.Frame;
 import org.bytedeco.javacv.OpenCVFrameGrabber;
@@ -27,9 +28,12 @@ import org.bytedeco.opencv.global.opencv_imgproc;
 public class TimerController {
 
     // UI elements linked to timer.fxml via @FXML
-    @FXML private Label timerLabel;     // Shows the elapsed time (HH:MM:SS)
-    @FXML private Label statusLabel;    // Shows "Session Running", "Session Paused" etc.
-    @FXML private ImageView cameraView; // Displays the live webcam feed
+    @FXML private Label timerLabel;             // Shows the elapsed time (HH:MM:SS)
+    @FXML private Label statusLabel;            // Shows "Session Running", "Session Paused" etc.
+    @FXML private ImageView cameraView;         // Displays the live webcam feed
+    @FXML private Button manualToggleButton;    //Toggles start/pause timer
+    @FXML private Button endSessionButton;
+    @FXML private Button settingsButton;
 
     // The JavaFX timeline that ticks every second to update the timer
     private Timeline sessionTimer;
@@ -316,6 +320,14 @@ public class TimerController {
         } catch (Exception e) {
             System.out.println("Could not open settings: " + e.getMessage());
         }
+    }
+
+    private void textSizeFilter() {
+        statusLabel.setFont(Font.font(studytimerapp.getStatusLabelSize()));
+        timerLabel.setFont(Font.font(studytimerapp.getTimerLabelSize()));
+        manualToggleButton.setFont(Font.font( studytimerapp.getStartPauseButtonSize()));
+        endSessionButton.setFont(Font.font(studytimerapp.getEndSessionButtonSize()));
+        settingsButton.setFont(Font.font(studytimerapp.getSettingsButtonSize()));
     }
 
     /**
