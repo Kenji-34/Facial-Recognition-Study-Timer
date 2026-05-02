@@ -8,8 +8,19 @@ import java.util.List;
 
 public class UserDAO {
 
+    private Connection connection;
+
+    public UserDAO() {
+        this.connection = DatabaseConnection.getInstance();
+    }
+
+    //This constructor is used for testing with an in memory database
+    public UserDAO(Connection connection) {
+        this.connection = connection;
+    }
+
     private Connection getConnection() {
-        return DatabaseConnection.getInstance();
+        return connection;
     }
 
     public void createTable() {
@@ -100,6 +111,23 @@ public class UserDAO {
             System.err.println(e.getMessage());
         }
         return null;
+    }
+
+    public boolean resetPassword(String name, String newPassword) {
+        User user = getByName(name);
+        if (user == null) {
+            return false;
+        }
+        String sql = "UPDATE users SET password = ? WHERE name = ?";
+        try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
+            stmt.setString(1, newPassword);
+            stmt.setString(2, name);
+            stmt.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+            return false;
+        }
     }
 
     private User mapRowToUser(ResultSet rs) throws SQLException {
