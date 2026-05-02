@@ -82,12 +82,21 @@ public class TimerController {
      * Uses OpenCV's Haar Cascade Classifier to detect faces in each frame.
      */
     private void startCamera() {
-        // Try to open the default webcam (device 0)
-        try {
-            grabber = new OpenCVFrameGrabber(0);
-            grabber.start();
-        } catch (Exception e) {
-            System.out.println("Camera failed to start: " + e.getMessage());
+        // Try camera indexes 0, 1, 2 until one works
+        for (int i = 0; i <= 2; i++) {
+            try {
+                grabber = new OpenCVFrameGrabber(i);
+                grabber.start();
+                System.out.println("Camera started on index: " + i);
+                break;
+            } catch (Exception e) {
+                System.out.println("Camera index " + i + " failed: " + e.getMessage());
+                grabber = null;
+            }
+        }
+
+        if (grabber == null) {
+            System.out.println("No camera found on any index!");
             return;
         }
 
@@ -160,6 +169,9 @@ public class TimerController {
                         handleDetection(humanDetected);     // Start/pause timer based on detection
                     });
 
+                    // Limit to ~30fps to prevent flooding the JavaFX thread
+                    Thread.sleep(33);
+
                 } catch (Exception e) {
                     System.out.println("Detection error: " + e.getMessage());
                 }
@@ -188,18 +200,18 @@ public class TimerController {
      * Starts the timer when a face is detected, pauses after GRACE_FRAMES
      * consecutive frames with no face detected.
      * Does nothing if session has ended.
-     * If manually overridden and no face detected, waits for face to return.
+     * If manually overridden, waits for manual resume.
      */
     private void handleDetection(boolean humanInFrame) {
         // Don't do anything if session has ended
         if (sessionEnded) return;
 
-        // If manually paused and no face, stay paused
-        // But if face returns, clear the override and resume automatically
+        // If manually paused, stay paused regardless of face detection
         if (manualOverride) return;
 
         if (humanInFrame) {
-            // Face detected - clear override and reset no-detection counter
+            // Face detected - reset no-detection counter
+            // manualOverride is only cleared when user manually resumes
             noDetectionFrameCount = 0;
 
             // Start the timer if it isn't already running
