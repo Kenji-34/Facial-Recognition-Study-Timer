@@ -172,6 +172,10 @@ public class TimerController {
                     // Limit to ~30fps to prevent flooding the JavaFX thread
                     Thread.sleep(33);
 
+                } catch (InterruptedException e) {
+                    // Thread was interrupted cleanly by stopCamera() - just exit
+                    Thread.currentThread().interrupt();
+                    break;
                 } catch (Exception e) {
                     System.out.println("Detection error: " + e.getMessage());
                 }
