@@ -3,22 +3,16 @@ package com.studytimer.user;
 public class User {
     private int id;
     private String name;
-    private int age;
-    private String gender;
     private String password;
 
-    public User(String name, int age, String gender, String password) {
+    public User(String name, String password) {
         this.name = name;
-        this.age = age;
-        this.gender = gender;
         this.password = password;
     }
 
-    public User(int id, String name, int age, String gender, String password) {
+    public User(int id, String name, String password) {
         this.id = id;
         this.name = name;
-        this.age = age;
-        this.gender = gender;
         this.password = password;
     }
 
@@ -26,27 +20,15 @@ public class User {
         return id;
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 
-    public int getAge(){
-        return age;
-    }
-
-    public String getGender(){
-        return gender;
-    }
-
-    public String getPassword(){
+    public String getPassword() {
         return password;
     }
 
-    public void setName(String name){
+    public void setName(String name) {
         this.name = name;
-    }
-
-    public void setAge(int age){
-        this.age = age;
     }
 }

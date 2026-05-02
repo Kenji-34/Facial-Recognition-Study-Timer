@@ -7,7 +7,7 @@ public class UserManager {
         this.userDAO = userDAO;
     }
 
-    public boolean register(String name, int age, String gender, String password) {
+    public boolean register(String name, String password) {
         if (name == null || name.isBlank()) {
             return false;
         }
@@ -16,15 +16,11 @@ public class UserManager {
             return false;
         }
 
-        User existingUser = userDAO.getByName(name);
-
-        if (existingUser != null) {
+        if (userDAO.getByName(name) != null) {
             return false;
         }
 
-        User newUser = new User(name, age, gender, password);
-        userDAO.insert(newUser);
-
+        userDAO.insert(new User(name, password));
         return true;
     }
 

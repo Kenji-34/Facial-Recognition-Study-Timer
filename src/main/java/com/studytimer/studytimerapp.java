@@ -1,6 +1,7 @@
 package com.studytimer;
 
 import com.studytimer.controller.*;
+import com.studytimer.user.UserDAO;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -30,6 +31,11 @@ public class studytimerapp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         primaryStage = stage;
+
+        // Initialize database
+        UserDAO userDAO = new UserDAO();
+        userDAO.createTable();
+
         switchScene("login-user.fxml");
         stage.setTitle("Study Timer");
         stage.show();
