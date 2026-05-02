@@ -39,6 +39,9 @@
     <Button fx:id="endSessionButton" onAction="#onEndSession" prefHeight="90" prefWidth="290" style="-fx-text-fill: red; -fx-font-weight: bold; -fx-font-size: 30px;" text="End Session" GridPane.columnIndex="0" GridPane.rowIndex="2" />
 
     <!-- Settings -->
-    <Button fx:id="settingsButton" onAction="#onSettings" prefHeight="90" prefWidth="290" style="-fx-font-weight: bold; -fx-font-size: 30px;" text="⚙ Settings" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+    <Button fx:id="settingsButton" onAction="#onSettings" prefHeight="90" prefWidth="290" style="-fx-font-weight: bold; -fx-font-size: 30px;" text="⚙ Settings" GridPane.columnIndex="1" GridPane.rowIndex="2">
+      <font>
+         <Font size="36.0" />
+      </font></Button>
 
 </GridPane>

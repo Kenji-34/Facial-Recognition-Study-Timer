@@ -31,11 +31,6 @@ public class SettingsController {
     @FXML private ChoiceBox<String> voiceControlBox;
     @FXML private ChoiceBox<String> colourBlindnessBox;
 
-    private String userLanguage = "";
-    private String userTextSize = "";
-    private String userVoiceControl = "";
-    private String userColourBlindness = "";
-
     private int focusedIndex = 0;
     private ChoiceBox<String>[] controls;
 
@@ -61,44 +56,35 @@ public class SettingsController {
                 "Protanopia",
                 "Tritanopia"
         );
+        // Load saved settings from current user AppState
+        languageBox.getSelectionModel().select(studytimerapp.getCurrentUser().getLanguage());
+        textSizeBox.getSelectionModel().select(studytimerapp.getCurrentUser().getTextSize());
+        voiceControlBox.getSelectionModel().select(studytimerapp.getCurrentUser().getVoiceControl());
+        colourBlindnessBox.getSelectionModel().select(studytimerapp.getCurrentUser().getColourBlindness());
 
-        //Loading user settings
-        languageBox.getSelectionModel().select(studytimerapp.getLanguage());
-        textSizeBox.getSelectionModel().select(studytimerapp.getTextSize());
-        voiceControlBox.getSelectionModel().select(studytimerapp.getVoiceControl());
-        colourBlindnessBox.getSelectionModel().select(studytimerapp.getColourBlindness());
-
-        //Set local string to match values;
-        userLanguage = languageBox.getValue();
-        userTextSize = textSizeBox.getValue();
-        userVoiceControl = voiceControlBox.getValue();
-        userColourBlindness = colourBlindnessBox.getValue();
-
-        //Updating user settings
+        //Update current user's AppState and save to database
         languageBox.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldSetting, newSetting) -> {
-                    studytimerapp.setLanguage(newSetting);
-                }
-        );
+                    studytimerapp.getCurrentUser().setLanguage(newSetting);
+                });
+
         textSizeBox.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldSetting, newSetting) -> {
-                    studytimerapp.setTextSize((newSetting)); //think one of these is redundant need to check
-                    //studytimerapp.textSizeFilter(newSetting);
+                    studytimerapp.getCurrentUser().setTextSize(newSetting);
+                    studytimerapp.getCurrentUser().applyTextSize(newSetting);
                 }
         );
         voiceControlBox.getSelectionModel().selectedItemProperty().addListener(
-                (observable, oldSetting, newSetting) ->{
-                    studytimerapp.setVoiceControl(newSetting);
+                (observable, oldSetting, newSetting) -> {
+                    studytimerapp.getCurrentUser().setVoiceControl(newSetting);
                 }
         );
         colourBlindnessBox.getSelectionModel().selectedItemProperty().addListener(
-                (observable, oldSetting, newSetting) ->{
-                    studytimerapp.setColourBlindness(newSetting);
-                    studytimerapp.colourBlindnessFilter(newSetting); //one of these is probably redundant
+                (observable, oldSetting, newSetting) -> {
+                    studytimerapp.getCurrentUser().setColourBlindness(newSetting);
+                    studytimerapp.getCurrentUser().applyColourBlindness(newSetting);
                 }
         );
-
-
 
         controls = new ChoiceBox[] {
                 languageBox,
