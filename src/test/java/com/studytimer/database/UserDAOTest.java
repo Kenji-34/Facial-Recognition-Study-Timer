@@ -1,0 +1,45 @@
+package com.studytimer.user;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class UserDAOTest {
+
+    private UserDAO userDAO;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        Connection connection = DriverManager.getConnection("jdbc:sqlite::memory:");
+        userDAO = new UserDAO(connection);
+        userDAO.createTable();
+    }
+
+    @Test
+    void resetPasswordShouldSucceedWithValidUsername() {
+        userDAO.insert(new User("resetuser", "oldpassword"));
+        boolean result = userDAO.resetPassword("resetuser", "newpassword");
+        assertTrue(result, "Password reset should succeed for existing user");
+
+        User updated = userDAO.getByName("resetuser");
+        assertEquals("newpassword", updated.getPassword(), "Password should be updated in database");
+    }
+
+    @Test
+    void resetPasswordShouldFailWithInvalidUsername() {
+        boolean result = userDAO.resetPassword("nonexistentuser", "newpassword");
+        assertFalse(result, "Password reset should fail for non-existent user");
+    }
+
+    @Test
+    void resetPasswordShouldNotAffectOtherUsers() {
+        userDAO.insert(new User("user1", "password1"));
+        userDAO.insert(new User("user2", "password2"));
+        userDAO.resetPassword("user1", "newpassword1");
+
+        User user2 = userDAO.getByName("user2");
+        assertEquals("password2", user2.getPassword(), "Other users should not be affected");
+    }
+}
