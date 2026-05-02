@@ -1,0 +1,3 @@
+com\studytimer\user\UserDAOTest.class
+com\studytimer\user\UserManagerTest.class
+com\studytimer\database\DatabaseConnectionTest.class
