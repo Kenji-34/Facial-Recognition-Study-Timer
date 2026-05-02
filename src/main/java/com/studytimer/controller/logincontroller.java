@@ -32,6 +32,7 @@ public class logincontroller {
 
         if (user != null && user.getPassword().equals(password)) {
             loginAccepted = true;
+            studytimerapp.login(username);
             studytimerapp.switchScene("timer.fxml");
         } else {
             loginAccepted = false;

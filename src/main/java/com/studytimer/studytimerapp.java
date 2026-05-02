@@ -2,6 +2,7 @@ package com.studytimer;
 
 import com.studytimer.controller.*;
 import com.studytimer.user.UserDAO;
+import com.studytimer.user.UserSettingsDAO;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -25,6 +26,12 @@ import java.sql.Time;
  */
 
 public class studytimerapp extends Application {
+    private static AppState currentUser;
+
+    public static AppState getCurrentUser() { return currentUser; }
+    public static void login(String username) {
+        currentUser = new AppState(username);
+    }
 
     public static Stage primaryStage;
 
@@ -35,6 +42,9 @@ public class studytimerapp extends Application {
         // Initialize database
         UserDAO userDAO = new UserDAO();
         userDAO.createTable();
+
+        UserSettingsDAO userSettingsDAO = new UserSettingsDAO();
+        userSettingsDAO.createTable();
 
         switchScene("login-user.fxml");
         stage.setTitle("Study Timer");

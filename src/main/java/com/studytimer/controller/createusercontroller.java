@@ -7,6 +7,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import com.studytimer.user.User;
 import com.studytimer.user.UserDAO;
+import com.studytimer.user.UserSettingsDAO;
 
 public class createusercontroller {
 
@@ -35,6 +36,10 @@ public class createusercontroller {
 
         User newUser = new User(username, password);
         userDAO.insert(newUser);
+
+        // Insert default settings row for the new user
+        UserSettingsDAO userSettingsDAO = new UserSettingsDAO();
+        userSettingsDAO.insertDefault(username);
 
         try {
             studytimerapp.switchScene("login-user.fxml");

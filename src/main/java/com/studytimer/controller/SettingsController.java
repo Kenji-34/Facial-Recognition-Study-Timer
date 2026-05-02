@@ -56,11 +56,35 @@ public class SettingsController {
                 "Protanopia",
                 "Tritanopia"
         );
-        //Default options
-        languageBox.getSelectionModel().selectFirst();
-        textSizeBox.getSelectionModel().select("Medium");
-        voiceControlBox.getSelectionModel().select("Off");
-        colourBlindnessBox.getSelectionModel().selectFirst();
+        // Load saved settings from current user AppState
+        languageBox.getSelectionModel().select(studytimerapp.getCurrentUser().getLanguage());
+        textSizeBox.getSelectionModel().select(studytimerapp.getCurrentUser().getTextSize());
+        voiceControlBox.getSelectionModel().select(studytimerapp.getCurrentUser().getVoiceControl());
+        colourBlindnessBox.getSelectionModel().select(studytimerapp.getCurrentUser().getColourBlindness());
+
+        //Update current user's AppState and save to database
+        languageBox.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldSetting, newSetting) -> {
+                    studytimerapp.getCurrentUser().setLanguage(newSetting);
+                });
+
+        textSizeBox.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldSetting, newSetting) -> {
+                    studytimerapp.getCurrentUser().setTextSize(newSetting);
+                    studytimerapp.getCurrentUser().applyTextSize(newSetting);
+                }
+        );
+        voiceControlBox.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldSetting, newSetting) -> {
+                    studytimerapp.getCurrentUser().setVoiceControl(newSetting);
+                }
+        );
+        colourBlindnessBox.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldSetting, newSetting) -> {
+                    studytimerapp.getCurrentUser().setColourBlindness(newSetting);
+                    studytimerapp.getCurrentUser().applyColourBlindness(newSetting);
+                }
+        );
 
         controls = new ChoiceBox[] {
                 languageBox,
