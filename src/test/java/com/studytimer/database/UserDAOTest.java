@@ -1,5 +1,6 @@
 package com.studytimer.user;
 
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.sql.Connection;
@@ -41,5 +42,34 @@ public class UserDAOTest {
 
         User user2 = userDAO.getByName("user2");
         assertEquals("password2", user2.getPassword(), "Other users should not be affected");
+    }
+
+    @Test
+    void insertShouldSaveUserToDatabase() {
+        userDAO.insert(new User("user1", "password1"));
+        User user = userDAO.getByName("user1");
+
+        assertNotNull(user);
+        assertEquals("user1", user.getName());
+        assertEquals("password1", user.getPassword());
+    }
+
+    @Test
+    void getAllShouldReturnAllInsertedUsers() {
+        userDAO.insert(new User("userA", "passA"));
+        userDAO.insert(new User("userB", "passB"));
+
+        assertEquals(2, userDAO.getAll().size());
+    }
+
+    @Test
+    void deleteShouldRemoveUserFromDatabase() {
+        userDAO.insert(new User("deleteuser", "password123"));
+
+        User user = userDAO.getByName("deleteuser");
+        userDAO.delete(user.getId());
+        User deletedUser = userDAO.getByName("deleteuser");
+
+        assertNull(deletedUser);
     }
 }
