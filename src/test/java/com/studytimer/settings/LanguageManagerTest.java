@@ -1,5 +1,6 @@
 package com.studytimer.settings;
 
+import com.studytimer.LanguageManager;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -104,5 +105,42 @@ class LanguageManagerTest {
                 LanguageManager.getText("sessionRunning", "French"));
         assertEquals("Session Running",
                 LanguageManager.getText("sessionRunning", "English"));
+    }
+
+    //Ensures valid implementations for languages listed
+    @Test
+    void languageSettingMustBeValidChoiceBoxOption() {
+        // These are the exact options shown in the choicebox
+        String[] validOptions = {"English", "French", "Spanish"};
+
+        for (String language : validOptions) {
+            String result = LanguageManager.getText("sessionRunning", language);
+
+            // Result should not be null
+            assertNotNull(result,
+                    language + " should not return null");
+
+            // Result should not be empty
+            assertFalse(result.isEmpty(),
+                    language + " should not return empty string");
+
+            // Result should not return the key name, language is unrecognised
+            assertNotEquals("sessionRunning", result,
+                    language + " should be a recognised language with translations implemented");
+        }
+    }
+    @Test
+    void invalidLanguageNotInChoiceBoxShouldFallBackToEnglish() {
+        /* These should never appear in the choicebox but testing what
+        happens if they somehow do.
+        Real languages, empty string, null value, white space
+        */
+        String[] invalidOptions = {"German", "Italian", "", null, " "};
+
+        for (String language : invalidOptions) {
+            String result = LanguageManager.getText("sessionRunning", language);
+            assertEquals("Session Running", result,
+                    "Invalid language '" + language + "' should fall back to English");
+        }
     }
 }
