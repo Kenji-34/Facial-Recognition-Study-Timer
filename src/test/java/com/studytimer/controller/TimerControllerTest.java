@@ -1,5 +1,6 @@
-package com.studytimer;
+package com.studytimer.controller;
 
+import com.studytimer.TimerLogic;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
