@@ -276,20 +276,20 @@ public class TimerController {
     public void onManualToggle() {
         if (isRunning) {
             // Pause the timer and set manualOverride so detection won't auto-resume
-            sessionTimer.pause();
+            if (sessionTimer != null) sessionTimer.pause();
             isRunning = false;
             manualOverride = true;
             sessionEnded = false;
-            statusLabel.setText("Session Paused");
-            statusLabel.setTextFill(studytimerapp.getCurrentUser().getOrangeColour());
+            if (statusLabel != null) statusLabel.setText("Session Paused");
+            if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getOrangeColour());
         } else {
             // Resume the timer and clear all flags
-            sessionTimer.play();
+            if (sessionTimer != null) sessionTimer.play();
             isRunning = true;
             manualOverride = false;
             sessionEnded = false;
-            statusLabel.setText("Session Running");
-            statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
+            if (statusLabel != null) statusLabel.setText("Session Running");
+            if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
         }
     }
 
@@ -305,15 +305,17 @@ public class TimerController {
         manualOverride = false;
         isRunning = false;
 
-        sessionTimer.stop();
+        if (sessionTimer != null) sessionTimer.stop();
         elapsedSeconds = 0;
-        studytimerapp.getCurrentUser().setElapsedSeconds(0);
-        studytimerapp.getCurrentUser().setWasRunning(false);
-        studytimerapp.getCurrentUser().setSessionWasEnded(true);
-        studytimerapp.getCurrentUser().setManualOverride(false);
-        updateTimerLabel();
-        statusLabel.setText("Session Ended");
-        statusLabel.setTextFill(studytimerapp.getCurrentUser().getRedColour());
+        if (studytimerapp.getCurrentUser() != null) {
+            studytimerapp.getCurrentUser().setElapsedSeconds(0);
+            studytimerapp.getCurrentUser().setWasRunning(false);
+            studytimerapp.getCurrentUser().setSessionWasEnded(true);
+            studytimerapp.getCurrentUser().setManualOverride(false);
+        }
+        if (timerLabel != null) updateTimerLabel();
+        if (statusLabel != null) statusLabel.setText("Session Ended");
+        if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getRedColour());
         // Note: camera keeps running so the live feed stays visible
     }
 
@@ -370,17 +372,17 @@ public class TimerController {
     public void PausePlayKey() {
         manualOverride = true;
         if (isRunning) {
-            sessionTimer.pause();
+            if (sessionTimer != null) sessionTimer.pause();
             isRunning = false;
-            statusLabel.setText("Session Paused");
-            statusLabel.setTextFill(studytimerapp.getCurrentUser().getOrangeColour());
+            if (statusLabel != null) statusLabel.setText("Session Paused");
+            if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getOrangeColour());
         } else {
-            sessionTimer.play();
+            if (sessionTimer != null) sessionTimer.play();
             isRunning = true;
             manualOverride = false;
             sessionEnded = false;
-            statusLabel.setText("Session Running");
-            statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
+            if (statusLabel != null) statusLabel.setText("Session Running");
+            if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
         }
     }
 
