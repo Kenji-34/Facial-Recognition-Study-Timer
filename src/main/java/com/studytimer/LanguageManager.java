@@ -1,40 +1,42 @@
 package com.studytimer;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class LanguageManager {
 
+private static final Map<String, Map<String, String>> translations = new HashMap<>();
+    static {
+        addTranslation("sessionRunning", "Session Running", "Session en cours");
+        addTranslation("sessionPaused",  "Session Paused",  "Session en pause");
+        addTranslation("sessionEnded",   "Session Ended",   "Session terminée");
+        addTranslation("startPause",     "Start/Pause Session", "Démarrer/Pause");
+        addTranslation("endSession",     "End Session",     "Fin de session");
+        addTranslation("settings",       "⚙ Settings",      "⚙ Paramètres");
+    }
+
+    private static void addTranslation(String key, String english, String french) {
+        Map<String, String> languages = new HashMap<>();
+        languages.put("English", english);
+        languages.put("French", french);
+        translations.put(key, languages);
+    }
+
     public static String getText(String key, String language) {
-        switch (language) {
-            case "French" -> {
-                return getFrenchText(key);
-            }
-            default -> {
-                return getEnglishText(key);
-            }
+        // Unknown key - return key name so nothing breaks
+        if (!translations.containsKey(key)) {
+            return key;
         }
-    }
-//english bank
-    private static String getEnglishText(String key) {
-        switch (key) {
-            case "sessionRunning" -> { return "Session Running"; }
-            case "sessionPaused"  -> { return "Session Paused"; }
-            case "sessionEnded"   -> { return "Session Ended"; }
-            case "startPause"     -> { return "Start/Pause Session"; }
-            case "endSession"     -> { return "End Session"; }
-            case "settings"       -> { return "⚙Settings"; }
-            default               -> { return key; }
+
+        Map<String, String> languages = translations.get(key);
+
+        // if there isn't a language default back to English
+        if (!languages.containsKey(language)) {
+            return languages.get("English");
         }
+
+        return languages.get(language);
     }
-//french bank
-    private static String getFrenchText(String key) {
-        switch (key) {
-            case "sessionRunning" -> { return "Session en cours"; }
-            case "sessionPaused"  -> { return "Session en pause"; }
-            case "sessionEnded"   -> { return "Session terminée"; }
-            case "startPause"     -> { return "Démarrer/Pause"; }
-            case "endSession"     -> { return "Fin de session"; }
-            case "settings"       -> { return "⚙Paramètres"; }
-            default               -> { return key; }
-        }
-    }
+
 }
 
