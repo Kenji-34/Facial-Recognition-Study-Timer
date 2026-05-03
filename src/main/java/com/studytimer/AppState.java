@@ -7,7 +7,7 @@ import javafx.scene.paint.Color;
 public class AppState {
 
     private String username;
-    private UserSettingsDAO settingsDAO = new UserSettingsDAO();
+    private UserSettingsDAO settingsDAO;
 
     // Settings
     private String language;
@@ -35,9 +35,14 @@ public class AppState {
 
     // Loads settings on login
     public AppState(String username) {
+        this(username, new UserSettingsDAO());
+    }
+    public AppState(String username, UserSettingsDAO settingsDAO) {
         this.username = username;
+        this.settingsDAO = settingsDAO;
         loadSettingsFromDatabase();
     }
+
     private void loadSettingsFromDatabase() {
         UserSettings settings = settingsDAO.getByUsername(username);
         language = settings.getLanguage();
