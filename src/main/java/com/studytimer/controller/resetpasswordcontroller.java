@@ -7,6 +7,10 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import com.studytimer.user.UserDAO;
 
+/**
+ * Controller for the Reset Password screen in the StudyTimer application.
+ */
+
 public class resetpasswordcontroller {
 
     @FXML private TextField usernameField;
