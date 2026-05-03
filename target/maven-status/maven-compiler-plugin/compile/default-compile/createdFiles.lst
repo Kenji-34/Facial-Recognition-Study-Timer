@@ -1,3 +1,4 @@
+com\studytimer\TimerLogic.class
 com\studytimer\user\UserSettingsDAO.class
 com\studytimer\user\UserSettings.class
 com\studytimer\AppState.class
