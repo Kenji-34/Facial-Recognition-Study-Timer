@@ -20,7 +20,7 @@ public class LanguageManager {
             case "sessionEnded"   -> { return "Session Ended"; }
             case "startPause"     -> { return "Start/Pause Session"; }
             case "endSession"     -> { return "End Session"; }
-            case "settings"       -> { return "Settings"; }
+            case "settings"       -> { return "⚙Settings"; }
             default               -> { return key; }
         }
     }
@@ -32,7 +32,7 @@ public class LanguageManager {
             case "sessionEnded"   -> { return "Session terminée"; }
             case "startPause"     -> { return "Démarrer/Pause"; }
             case "endSession"     -> { return "Fin de session"; }
-            case "settings"       -> { return "Paramètres"; }
+            case "settings"       -> { return "⚙Paramètres"; }
             default               -> { return key; }
         }
     }
