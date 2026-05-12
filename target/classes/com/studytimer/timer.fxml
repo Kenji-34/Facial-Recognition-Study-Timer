@@ -25,91 +25,97 @@
 
     <!-- Camera feed -->
     <ImageView fx:id="cameraView" fitHeight="190" fitWidth="290" GridPane.columnIndex="0" />
-   <VBox alignment="TOP_CENTER" prefHeight="361.0" prefWidth="960.0" GridPane.columnIndex="1">
-      <children>
-      
-                <!-- Status label -->
-          <Label fx:id="statusLabel" alignment="CENTER" contentDisplay="TOP" prefHeight="225.0" prefWidth="958.0" text="Session Running/Paused" textAlignment="CENTER" textFill="#01ac01" wrapText="true">
-              <font>
-                  <Font name="Arial Bold" size="32.0" />
-              </font>
-         </Label>
-      
-          <!-- Timer -->
-          <Label fx:id="timerLabel" alignment="CENTER" prefHeight="163.0" prefWidth="959.0" style="-fx-font-size: 35px; -fx-font-weight: bold;" text="00:00:00" textAlignment="CENTER" />
-         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Timer" textAlignment="CENTER" wrappingWidth="958.13671875">
-            <font>
-               <Font size="55.0" />
-            </font>
-         </Text>
-      </children>
-   </VBox>
-   <HBox prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="1">
-      <children>
-      
-                <!-- Start/Pause button -->
-          <Button fx:id="manualToggleButton" onAction="#onManualToggle" prefHeight="271.0" prefWidth="489.0" text="Start/Pause Session">
-              <font>
-                  <Font name="System Bold" size="26.0" />
-              </font>
-         </Button>
-      
-          <!-- End Session -->
-          <Button fx:id="endSessionButton" onAction="#onEndSession" prefHeight="278.0" prefWidth="469.0" style="-fx-text-fill: red; -fx-font-weight: bold; -fx-font-size: 30px;" text="End Session" />
-      </children>
-   </HBox>
+
+    <VBox alignment="TOP_CENTER" prefHeight="361.0" prefWidth="960.0" GridPane.columnIndex="1">
+        <children>
+            <!-- Status label -->
+            <Label fx:id="statusLabel" alignment="CENTER" contentDisplay="TOP" prefHeight="225.0" prefWidth="958.0" text="Session Running/Paused" textAlignment="CENTER" textFill="#01ac01" wrapText="true">
+                <font>
+                    <Font name="Arial Bold" size="32.0" />
+                </font>
+            </Label>
+
+            <!-- Timer -->
+            <Label fx:id="timerLabel" alignment="CENTER" prefHeight="163.0" prefWidth="959.0" style="-fx-font-size: 35px; -fx-font-weight: bold;" text="00:00:00" textAlignment="CENTER" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Timer" textAlignment="CENTER" wrappingWidth="958.13671875">
+                <font>
+                    <Font size="55.0" />
+                </font>
+            </Text>
+        </children>
+    </VBox>
+
+    <HBox prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="1">
+        <children>
+            <!-- Start/Pause button -->
+            <Button fx:id="manualToggleButton" onAction="#onManualToggle" prefHeight="271.0" prefWidth="489.0" text="Start/Pause Session">
+                <font>
+                    <Font name="System Bold" size="26.0" />
+                </font>
+            </Button>
+
+            <!-- End Session -->
+            <Button fx:id="endSessionButton" onAction="#onEndSession" prefHeight="278.0" prefWidth="469.0" style="-fx-text-fill: red; -fx-font-weight: bold; -fx-font-size: 30px;" text="End Session" />
+        </children>
+    </HBox>
 
     <!-- Settings -->
     <Button fx:id="settingsButton" onAction="#onSettings" prefHeight="265.0" prefWidth="959.0" style="-fx-font-weight: bold; -fx-font-size: 30px;" text="⚙ Settings" GridPane.rowIndex="2">
-      <font>
-         <Font size="36.0" />
-      </font></Button>
-   <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
-      <children>
-         <Button mnemonicParsing="false" prefHeight="82.0" prefWidth="959.0" text="Set">
-            <font>
-               <Font name="System Bold" size="38.0" />
-            </font>
-         </Button>
-         <Button mnemonicParsing="false" prefHeight="95.0" prefWidth="958.0" text="Log Out">
-            <font>
-               <Font name="System Bold" size="58.0" />
-            </font>
-         </Button>
-      </children>
-   </VBox>
-   <VBox prefHeight="243.0" prefWidth="892.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-      <children>
-         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="00:00" textAlignment="CENTER" wrappingWidth="959.737060546875">
-            <font>
-               <Font size="80.0" />
-            </font>
-         </Text>
-         <HBox prefHeight="100.0" prefWidth="200.0">
-            <children>
-               <Button alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" text="Hours 🔺" textAlignment="CENTER">
-                  <font>
-                     <Font size="44.0" />
-                  </font>
-               </Button>
-               <Button alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="94.0" prefWidth="227.0" text="Hour 🔻" textAlignment="CENTER">
-                  <font>
-                     <Font size="44.0" />
-                  </font>
-               </Button>
-               <Button alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="94.0" prefWidth="245.0" text="Minute 🔻" textAlignment="CENTER">
-                  <font>
-                     <Font size="40.0" />
-                  </font>
-               </Button>
-               <Button alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="94.0" prefWidth="255.0" text="Minute 🔺" textAlignment="CENTER">
-                  <font>
-                     <Font size="40.0" />
-                  </font>
-               </Button>
-            </children>
-         </HBox>
-      </children>
-   </VBox>
+        <font>
+            <Font size="36.0" />
+        </font>
+    </Button>
+
+    <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+        <children>
+            <!-- Set countdown button -->
+            <Button fx:id="setTimerButton" onAction="#onSetTimer" mnemonicParsing="false" prefHeight="82.0" prefWidth="959.0" text="Set">
+                <font>
+                    <Font name="System Bold" size="38.0" />
+                </font>
+            </Button>
+            <!-- Log Out button -->
+            <Button mnemonicParsing="false" prefHeight="95.0" prefWidth="958.0" text="Log Out">
+                <font>
+                    <Font name="System Bold" size="58.0" />
+                </font>
+            </Button>
+        </children>
+    </VBox>
+
+    <VBox prefHeight="243.0" prefWidth="892.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+        <children>
+            <!-- Countdown display -->
+            <Text fx:id="countdownDisplay" strokeType="OUTSIDE" strokeWidth="0.0" text="00:00" textAlignment="CENTER" wrappingWidth="959.737060546875">
+                <font>
+                    <Font size="80.0" />
+                </font>
+            </Text>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+                <children>
+                    <Button fx:id="hoursUpButton" onAction="#onHoursUp" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" text="Hours 🔺" textAlignment="CENTER">
+                        <font>
+                            <Font size="44.0" />
+                        </font>
+                    </Button>
+                    <Button fx:id="hoursDownButton" onAction="#onHoursDown" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="94.0" prefWidth="227.0" text="Hour 🔻" textAlignment="CENTER">
+                        <font>
+                            <Font size="44.0" />
+                        </font>
+                    </Button>
+                    <Button fx:id="minutesDownButton" onAction="#onMinutesDown" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="94.0" prefWidth="245.0" text="Minute 🔻" textAlignment="CENTER">
+                        <font>
+                            <Font size="40.0" />
+                        </font>
+                    </Button>
+                    <Button fx:id="minutesUpButton" onAction="#onMinutesUp" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="94.0" prefWidth="255.0" text="Minute 🔺" textAlignment="CENTER">
+                        <font>
+                            <Font size="40.0" />
+                        </font>
+                    </Button>
+                </children>
+            </HBox>
+        </children>
+    </VBox>
 
 </GridPane>
