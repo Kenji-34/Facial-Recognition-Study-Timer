@@ -3,6 +3,7 @@ package com.studytimer;
 import com.studytimer.controller.*;
 import com.studytimer.user.UserDAO;
 import com.studytimer.user.UserSettingsDAO;
+import com.studytimer.speech.TextToSpeechGui;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -51,6 +52,19 @@ public class studytimerapp extends Application {
         stage.show();
     }
 
+    // Testing TTS Page use esc key on timer page to access
+    public static void switchToTTS() throws Exception {
+        TextToSpeechGui ttsGui = new TextToSpeechGui();
+        Scene scene = ttsGui.createScene();
+        scene.getStylesheets().add(
+                studytimerapp.class.getResource("/com/studytimer/speak.png").toExternalForm()
+        );
+        scene.getStylesheets().add(
+                studytimerapp.class.getResource("/com/studytimer/style.css").toExternalForm()
+        );
+        primaryStage.setScene(scene);
+    }
+
     public static void switchScene(String fxml) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
@@ -88,7 +102,8 @@ public class studytimerapp extends Application {
                 switch (event.getCode()) {
                     case ENTER-> {
                         try {
-                            LoginController.loginBind();
+//                            LoginController.loginBind();
+                            studytimerapp.switchToTTS();
                         } catch (Exception e) {
                             e.printStackTrace();
                         }
