@@ -11,7 +11,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelFormat;
 import javafx.scene.image.WritableImage;
 import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 import org.bytedeco.javacv.Frame;
@@ -36,12 +35,10 @@ public class TimerController {
     @FXML private Button manualToggleButton;
     @FXML private Button endSessionButton;
     @FXML private Button settingsButton;
-    @FXML private Text countdownDisplay;
     @FXML private Button hoursUpButton;
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
     @FXML private Button minutesDownButton;
-    @FXML private Button setTimerButton;
 
     // Countdown state
     private int countdownHours = 0;
@@ -239,7 +236,7 @@ public class TimerController {
     private void handleDetection(boolean humanInFrame) {
         if (sessionEnded) return;
         if (manualOverride) return;
-        if (!sessionStarted) return; // wait for user to explicitly start first
+        if (!sessionStarted) return;
 
         if (humanInFrame) {
             noDetectionFrameCount = 0;
@@ -277,7 +274,7 @@ public class TimerController {
             isRunning = true;
             manualOverride = false;
             sessionEnded = false;
-            sessionStarted = true; // user has explicitly started
+            sessionStarted = true;
             if (statusLabel != null) statusLabel.setText("Session Running");
             if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
         }
@@ -292,7 +289,9 @@ public class TimerController {
         manualOverride = false;
         isRunning = false;
         countdownMode = false;
-        sessionStarted = false; // reset so next session requires explicit start
+        sessionStarted = false;
+        countdownHours = 0;
+        countdownMinutes = 0;   
 
         if (sessionTimer != null) sessionTimer.stop();
         elapsedSeconds = 0;
@@ -326,36 +325,51 @@ public class TimerController {
     }
 
     /**
-     * Countdown button handlers.
+     * Countdown button handlers — update timerLabel directly on each press.
      */
     @FXML
     public void onHoursUp() {
         countdownHours = Math.min(23, countdownHours + 1);
-        updateCountdownDisplay();
+        onSetTimer();
     }
 
     @FXML
     public void onHoursDown() {
-        countdownHours = Math.max(0, countdownHours - 1);
-        updateCountdownDisplay();
+        if (countdownHours > 0) {
+            countdownHours--;
+        } else if (countdownMinutes > 0) {
+            countdownMinutes = 0;
+        }
+        onSetTimer();
     }
 
     @FXML
     public void onMinutesUp() {
-        countdownMinutes = Math.min(59, countdownMinutes + 1);
-        updateCountdownDisplay();
+        countdownMinutes++;
+        if (countdownMinutes >= 60) {
+            countdownMinutes = 0;
+            countdownHours = Math.min(23, countdownHours + 1);
+        }
+        onSetTimer();
     }
 
     @FXML
     public void onMinutesDown() {
-        countdownMinutes = Math.max(0, countdownMinutes - 1);
-        updateCountdownDisplay();
+        countdownMinutes--;
+        if (countdownMinutes < 0) {
+            if (countdownHours > 0) {
+                    countdownMinutes = 59;
+                    countdownHours --;
+            } else {
+                countdownMinutes = 0;
+            }
+        }
+        onSetTimer();
     }
 
     /**
-     * Called when Set button is clicked — sets the countdown timer.
+     * Sets the countdown timer and updates the main timerLabel directly.
      */
-    @FXML
     public void onSetTimer() {
         int totalSeconds = (countdownHours * 3600) + (countdownMinutes * 60);
         if (totalSeconds > 0) {
@@ -363,19 +377,14 @@ public class TimerController {
             elapsedSeconds = totalSeconds;
             sessionEnded = false;
             manualOverride = false;
-            sessionStarted = true; // setting a countdown counts as starting
+            sessionStarted = false;
             updateTimerLabel();
             statusLabel.setText("Countdown Set: " + String.format("%02d:%02d", countdownHours, countdownMinutes));
             statusLabel.setTextFill(Color.BLUE);
-        }
-    }
-
-    /**
-     * Updates the countdown display (HH:MM) when buttons are pressed.
-     */
-    private void updateCountdownDisplay() {
-        if (countdownDisplay != null) {
-            countdownDisplay.setText(String.format("%02d:%02d", countdownHours, countdownMinutes));
+        } else {
+            countdownMode = false;
+            elapsedSeconds = 0;
+            updateTimerLabel();
         }
     }
 

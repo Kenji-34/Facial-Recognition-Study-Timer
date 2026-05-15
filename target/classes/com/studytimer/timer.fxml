@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<GridPane prefHeight="720.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytimer.controller.TimerController">
+<GridPane prefHeight="720.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytimer.controller.TimerController">
 
     <columnConstraints>
         <ColumnConstraints percentWidth="37.0" />
@@ -24,7 +18,7 @@
     </rowConstraints>
 
     <!-- Camera feed -->
-    <ImageView fx:id="cameraView" fitHeight="190" fitWidth="290" GridPane.columnIndex="0" />
+    <ImageView fx:id="cameraView" fitHeight="307.0" fitWidth="567.0" GridPane.columnIndex="0" />
 
     <VBox alignment="TOP_CENTER" prefHeight="361.0" prefWidth="960.0" GridPane.columnIndex="1">
         <children>
@@ -36,12 +30,11 @@
             </Label>
 
             <!-- Timer -->
-            <Label fx:id="timerLabel" alignment="CENTER" prefHeight="163.0" prefWidth="959.0" style="-fx-font-size: 35px; -fx-font-weight: bold;" text="00:00:00" textAlignment="CENTER" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Timer" textAlignment="CENTER" wrappingWidth="958.13671875">
+            <Label fx:id="timerLabel" alignment="CENTER" prefHeight="427.0" prefWidth="959.0" style="-fx-font-size: 90; -fx-font-weight: bold;" text="00:00:00" textAlignment="CENTER">
                 <font>
-                    <Font size="55.0" />
+                    <Font size="90.0" />
                 </font>
-            </Text>
+            </Label>
         </children>
     </VBox>
 
@@ -68,12 +61,6 @@
 
     <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
         <children>
-            <!-- Set countdown button -->
-            <Button fx:id="setTimerButton" onAction="#onSetTimer" mnemonicParsing="false" prefHeight="82.0" prefWidth="959.0" text="Set">
-                <font>
-                    <Font name="System Bold" size="38.0" />
-                </font>
-            </Button>
             <!-- Log Out button -->
             <Button mnemonicParsing="false" prefHeight="95.0" prefWidth="958.0" text="Log Out">
                 <font>
@@ -85,30 +72,24 @@
 
     <VBox prefHeight="243.0" prefWidth="892.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
         <children>
-            <!-- Countdown display -->
-            <Text fx:id="countdownDisplay" strokeType="OUTSIDE" strokeWidth="0.0" text="00:00" textAlignment="CENTER" wrappingWidth="959.737060546875">
-                <font>
-                    <Font size="80.0" />
-                </font>
-            </Text>
             <HBox prefHeight="100.0" prefWidth="200.0">
                 <children>
-                    <Button fx:id="hoursUpButton" onAction="#onHoursUp" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" text="Hours 🔺" textAlignment="CENTER">
+                    <Button fx:id="hoursUpButton" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onHoursUp" text="Hours 🔺" textAlignment="CENTER">
                         <font>
                             <Font size="44.0" />
                         </font>
                     </Button>
-                    <Button fx:id="hoursDownButton" onAction="#onHoursDown" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="94.0" prefWidth="227.0" text="Hour 🔻" textAlignment="CENTER">
+                    <Button fx:id="hoursDownButton" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onHoursDown" prefHeight="94.0" prefWidth="227.0" text="Hour 🔻" textAlignment="CENTER">
                         <font>
                             <Font size="44.0" />
                         </font>
                     </Button>
-                    <Button fx:id="minutesDownButton" onAction="#onMinutesDown" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="94.0" prefWidth="245.0" text="Minute 🔻" textAlignment="CENTER">
+                    <Button fx:id="minutesUpButton" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onMinutesUp" prefHeight="94.0" prefWidth="255.0" text="Minute 🔺" textAlignment="CENTER">
                         <font>
                             <Font size="40.0" />
                         </font>
                     </Button>
-                    <Button fx:id="minutesUpButton" onAction="#onMinutesUp" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="94.0" prefWidth="255.0" text="Minute 🔺" textAlignment="CENTER">
+                    <Button fx:id="minutesDownButton" alignment="CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onMinutesDown" prefHeight="94.0" prefWidth="245.0" text="Minute 🔻" textAlignment="CENTER">
                         <font>
                             <Font size="40.0" />
                         </font>
