@@ -1,15 +1,15 @@
 package com.studytimer.controller;
 
 import com.studytimer.studytimerapp;
-import com.studytimer.database.DatabaseConnection;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import com.studytimer.user.User;
 import com.studytimer.user.UserDAO;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
+
+/**
+ * Controller for the Reset Password screen in the StudyTimer application.
+ */
 
 public class resetpasswordcontroller {
 
@@ -29,24 +29,17 @@ public class resetpasswordcontroller {
             return;
         }
 
-        User user = userDAO.getByName(username);
+        boolean success = userDAO.resetPassword(username, newPassword);
 
-        if (user == null) {
-            messageLabel.setText("Username not found.");
-            return;
-        }
-
-        String sql = "UPDATE users SET password = ? WHERE name = ?";
-        try (Connection conn = DatabaseConnection.getInstance();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, newPassword);
-            stmt.setString(2, username);
-            stmt.executeUpdate();
+        if (success) {
             messageLabel.setText("Password reset successful!");
-            studytimerapp.switchScene("login-user.fxml");
-        } catch (Exception e) {
-            messageLabel.setText("Error resetting password.");
-            e.printStackTrace();
+            try {
+                studytimerapp.switchScene("login-user.fxml");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            messageLabel.setText("Username not found.");
         }
     }
 
