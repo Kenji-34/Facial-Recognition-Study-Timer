@@ -1,6 +1,6 @@
 package com.studytimer.speech;
 
-import com.example.texttospeechgui.TextToSpeechController;
+import com.studytimer.speech.TextToSpeechController;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -21,19 +21,19 @@ public class TextToSpeechGui {
     private TextArea textArea;
     private ComboBox<String> voices, rates, volumes;
 
-    // Building the GUI for the TTS
+    // build gui for TTS
     public Scene createScene() {
         VBox box = new VBox();
         box.getStyleClass().add("body");
 
-        // Label
+    // Label
         Label textToSpeechLabel = new Label("Text-To-Speech");
         textToSpeechLabel.getStyleClass().add("text-to-speech-label");
         textToSpeechLabel.setMaxWidth(Double.MAX_VALUE);
         textToSpeechLabel.setAlignment(Pos.CENTER);
         box.getChildren().add(textToSpeechLabel);
 
-        // Text box
+    //TextBox
         textArea = new TextArea();
         textArea.setWrapText(true);
         textArea.getStyleClass().add("text-area");
@@ -55,9 +55,10 @@ public class TextToSpeechGui {
             public void handle(ActionEvent actionEvent) {
                 String msg = textArea.getText();
                 String voice = voices.getValue();
+                String rate = rates.getValue();
                 String volume = volumes.getValue();
 
-                TextToSpeechController.speak(msg, voice, volume);
+                TextToSpeechController.speak(msg, voice, rate, volume);
             }
         });
 
@@ -76,6 +77,16 @@ public class TextToSpeechGui {
         button.getStyleClass().add("speak-btn");
         button.setMaxWidth(Double.MAX_VALUE);
         button.setAlignment(Pos.CENTER);
+
+        // adds the speak.png to the button
+        ImageView imageView = new ImageView(
+                new Image(
+                        Objects.requireNonNull(getClass().getResourceAsStream("/com/studytimer/speak.png"))
+                )
+        );
+        imageView.setFitHeight(50);
+        imageView.setFitWidth(50);
+        button.setGraphic(imageView);
         return button;
     }
 
@@ -94,10 +105,12 @@ public class TextToSpeechGui {
         volumeLabel.getStyleClass().add("setting-label");
 
         gridPane.add(voiceLabel, 0, 0);
+        gridPane.add(rateLabel, 1, 0);
         gridPane.add(volumeLabel, 2 , 0);
 
         // center labels
         GridPane.setHalignment(voiceLabel, HPos.CENTER);
+        GridPane.setHalignment(rateLabel, HPos.CENTER);
         GridPane.setHalignment(volumeLabel, HPos.CENTER);
 
         voices = new ComboBox<>();
@@ -107,6 +120,13 @@ public class TextToSpeechGui {
         voices.setValue(voices.getItems().get(0));
         voices.getStyleClass().add("setting-combo-box");
 
+        rates = new ComboBox<>();
+        rates.getItems().addAll(
+                TextToSpeechController.getSpeedRates()
+        );
+        rates.setValue(rates.getItems().get(0));
+        rates.getStyleClass().add("setting-combo-box");
+
         volumes = new ComboBox<>();
         volumes.getItems().addAll(
                 TextToSpeechController.getVolumeLevels()
@@ -115,6 +135,7 @@ public class TextToSpeechGui {
         volumes.getStyleClass().add("setting-combo-box");
 
         gridPane.add(voices, 0, 1);
+        gridPane.add(rates, 1, 1);
         gridPane.add(volumes, 2 , 1);
 
         gridPane.setAlignment(Pos.CENTER);

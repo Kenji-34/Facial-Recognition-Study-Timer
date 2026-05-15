@@ -1,4 +1,4 @@
-package com.example.texttospeechgui;
+package com.studytimer.speech;
 
 import com.sun.speech.freetts.Voice;
 import com.sun.speech.freetts.VoiceManager;
@@ -20,6 +20,17 @@ public class TextToSpeechController {
         return voices;
     }
 
+    // Changes the speed that the voice speaks at (lower = slower, higher = faster)
+    public static ArrayList<String> getSpeedRates() {
+        ArrayList<String> speedRates = new ArrayList<>();
+        speedRates.add("140");
+        speedRates.add("170");
+        speedRates.add("200");
+        speedRates.add("100");
+        speedRates.add("60");
+        return speedRates;
+    }
+
     public static ArrayList<String> getVolumeLevels() {
         ArrayList<String> volumeLevels = new ArrayList<>();
         for(int i = 0; i <= 10; i++){
@@ -28,7 +39,7 @@ public class TextToSpeechController {
         return volumeLevels;
     }
 
-    public static void speak(String message, String voiceType, String volume) {
+    public static void speak(String message, String voiceType, String rate, String volume) {
         Voice voice = voiceManager.getVoice(voiceType);
         if (voice == null) {
             System.err.println("Cannot find voice: kevin16");
@@ -37,6 +48,9 @@ public class TextToSpeechController {
 
         // allocate the resources for the voice
         voice.allocate();
+
+        // set the speed at which the text will be spoken (words per minute)
+        voice.setRate(Integer.parseInt(rate));
 
         // set the volume (0-10)
         voice.setVolume(Integer.parseInt(volume));
@@ -48,14 +62,3 @@ public class TextToSpeechController {
         voice.deallocate();
     }
 }
-
-
-
-
-
-
-
-
-
-
-

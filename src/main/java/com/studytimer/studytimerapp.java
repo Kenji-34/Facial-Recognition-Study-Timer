@@ -102,7 +102,7 @@ public class studytimerapp extends Application {
                 switch (event.getCode()) {
                     case ENTER-> {
                         try {
-//                            LoginController.loginBind();
+                            //LoginController.loginBind();
                             studytimerapp.switchToTTS();
                         } catch (Exception e) {
                             e.printStackTrace();
