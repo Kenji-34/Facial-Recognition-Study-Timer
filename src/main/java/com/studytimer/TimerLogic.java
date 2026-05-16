@@ -3,6 +3,7 @@ package com.studytimer;
 /**
  * Contains pure timer logic extracted from TimerController.
  * Separated so it can be unit tested without JavaFX dependencies.
+ * Just for tests
  */
 public class TimerLogic {
 
