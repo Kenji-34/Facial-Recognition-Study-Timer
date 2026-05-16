@@ -380,7 +380,7 @@ public class TimerController {
             sessionStarted = false;
             updateTimerLabel();
             statusLabel.setText("Countdown Set: " + String.format("%02d:%02d", countdownHours, countdownMinutes));
-            statusLabel.setTextFill(Color.BLUE);
+            statusLabel.setTextFill(Color.YELLOW);
         } else {
             countdownMode = false;
             elapsedSeconds = 0;
