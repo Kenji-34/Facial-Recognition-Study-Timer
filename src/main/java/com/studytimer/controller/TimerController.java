@@ -355,11 +355,13 @@ public class TimerController {
             elapsedSeconds = totalSeconds;
             sessionEnded = false;
             manualOverride = false;
-            sessionStarted = false; // still need to press Start
             updateTimerLabel();
-            if (statusLabel != null) statusLabel.setText("Countdown Set: " +
-                    String.format("%02d:%02d", countdownHours, countdownMinutes) + " — Press Start");
-            if (statusLabel != null) statusLabel.setTextFill(Color.YELLOW);
+            if (!isRunning) {
+                sessionStarted = false;
+                if (statusLabel != null) statusLabel.setText("Countdown Set: " +
+                        String.format("%02d:%02d", countdownHours, countdownMinutes) + " — Press Start");
+                if (statusLabel != null) statusLabel.setTextFill(Color.YELLOW);
+            }
         } else {
             countdownMode = false;
             elapsedSeconds = 0;
