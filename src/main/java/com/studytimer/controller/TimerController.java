@@ -35,7 +35,6 @@ public class TimerController {
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
     @FXML private Button minutesDownButton;
-    @FXML private javafx.scene.layout.StackPane rootPane;
 
     private int countdownHours = 0;
     private int countdownMinutes = 0;
@@ -90,28 +89,6 @@ public class TimerController {
 
         startCamera();
         applyTextSizes();
-
-        Platform.runLater(() -> {
-            double scaleX = rootPane.getScene().getWidth() / 1920.0;
-            double scaleY = rootPane.getScene().getHeight() / 1080.0;
-            double scale = Math.min(scaleX, scaleY);
-            rootPane.setScaleX(scale);
-            rootPane.setScaleY(scale);
-
-            rootPane.getScene().widthProperty().addListener((obs, oldVal, newVal) -> {
-                double sx = newVal.doubleValue() / 1920.0;
-                double sy = rootPane.getScene().getHeight() / 1080.0;
-                rootPane.setScaleX(Math.min(sx, sy));
-                rootPane.setScaleY(Math.min(sx, sy));
-            });
-
-            rootPane.getScene().heightProperty().addListener((obs, oldVal, newVal) -> {
-                double sx = rootPane.getScene().getWidth() / 1920.0;
-                double sy = newVal.doubleValue() / 1080.0;
-                rootPane.setScaleX(Math.min(sx, sy));
-                rootPane.setScaleY(Math.min(sx, sy));
-            });
-        });
     }
 
     private void startCamera() {
@@ -357,7 +334,7 @@ public class TimerController {
     @FXML
     public void onHoursUp() {
         if (isRunning && !countdownMode) return;
-        if (isRunning && sessionStarted) {
+        if (isRunning && countdownMode) {
             elapsedSeconds += 3600;
             updateTimerLabel();
         } else {
@@ -369,8 +346,8 @@ public class TimerController {
     @FXML
     public void onHoursDown() {
         if (isRunning && !countdownMode) return;
-        if (isRunning && sessionStarted) {
-            elapsedSeconds  = Math.max(0, elapsedSeconds - 3600);
+        if (isRunning && countdownMode) {
+            elapsedSeconds = Math.max(0, elapsedSeconds - 3600);
             updateTimerLabel();
         } else {
             if (countdownHours > 0) {
@@ -385,7 +362,7 @@ public class TimerController {
     @FXML
     public void onMinutesUp() {
         if (isRunning && !countdownMode) return;
-        if (isRunning && sessionStarted) {
+        if (isRunning && countdownMode) {
             elapsedSeconds += 60;
             updateTimerLabel();
         } else {
@@ -401,7 +378,7 @@ public class TimerController {
     @FXML
     public void onMinutesDown() {
         if (isRunning && !countdownMode) return;
-        if (isRunning && sessionStarted) {
+        if (isRunning && countdownMode) {
             elapsedSeconds = Math.max(0, elapsedSeconds - 60);
             updateTimerLabel();
         } else {
@@ -481,7 +458,6 @@ public class TimerController {
         onEndSession();
     }
 
-
     @FXML
     public void onLogout() {
         try {
@@ -492,11 +468,11 @@ public class TimerController {
             sessionStarted = false;
             countdownHours = 0;
             countdownMinutes = 0;
-
+            stopCamera();
+            if (sessionTimer != null) sessionTimer.stop();
             studytimerapp.switchScene("login-user.fxml");
         } catch (Exception e) {
             System.out.println("Could not log out: " + e.getMessage());
         }
     }
 }
-

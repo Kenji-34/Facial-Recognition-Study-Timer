@@ -5,6 +5,7 @@ import com.studytimer.session.StudySessionDAO;
 import com.studytimer.user.UserDAO;
 import com.studytimer.user.UserSettingsDAO;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -65,6 +66,31 @@ public class studytimerapp extends Application {
             region.prefHeightProperty().bind(scene.heightProperty());
         }
 
+        // Auto scale all scenes
+        final Parent finalRoot = root;
+        final Scene finalScene = scene;
+        Platform.runLater(() -> {
+            double scaleX = finalScene.getWidth() / 1920.0;
+            double scaleY = finalScene.getHeight() / 1080.0;
+            double scale = Math.min(scaleX, scaleY);
+            finalRoot.setScaleX(scale);
+            finalRoot.setScaleY(scale);
+
+            finalScene.widthProperty().addListener((obs, oldVal, newVal) -> {
+                double sx = newVal.doubleValue() / 1920.0;
+                double sy = finalScene.getHeight() / 1080.0;
+                finalRoot.setScaleX(Math.min(sx, sy));
+                finalRoot.setScaleY(Math.min(sx, sy));
+            });
+
+            finalScene.heightProperty().addListener((obs, oldVal, newVal) -> {
+                double sx = finalScene.getWidth() / 1920.0;
+                double sy = newVal.doubleValue() / 1080.0;
+                finalRoot.setScaleX(Math.min(sx, sy));
+                finalRoot.setScaleY(Math.min(sx, sy));
+            });
+        });
+
         scene.setOnKeyPressed(null);
 
         if (controller instanceof TimerController keyController) {
@@ -101,7 +127,7 @@ public class studytimerapp extends Application {
             });
         }
 
-        scene.setFill(javafx.scene.paint.Color.web("#050816"));
+        scene.setFill(javafx.scene.paint.Color.web("#0A0E1F"));
         scene.getRoot().requestFocus();
     }
 
