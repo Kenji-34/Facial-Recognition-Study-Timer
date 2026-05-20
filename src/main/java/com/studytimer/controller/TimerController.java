@@ -115,6 +115,9 @@ public class TimerController {
     }
 
     private void startCamera() {
+        // Stop any existing camera session first to prevent errors on re-login
+        stopCamera();
+
         for (int i = 0; i <= 2; i++) {
             try {
                 grabber = new OpenCVFrameGrabber(i);
@@ -150,6 +153,8 @@ public class TimerController {
         detectionThread = new Thread(() -> {
             while (!Thread.currentThread().isInterrupted()) {
                 try {
+                    if (grabber == null) break;
+
                     Frame frame = grabber.grab();
                     if (frame == null) continue;
 
@@ -189,7 +194,12 @@ public class TimerController {
                     Thread.currentThread().interrupt();
                     break;
                 } catch (Exception e) {
+                    if (Thread.currentThread().isInterrupted()) break;
                     System.out.println("Detection error: " + e.getMessage());
+                    try { Thread.sleep(100); } catch (InterruptedException ie) {
+                        Thread.currentThread().interrupt();
+                        break;
+                    }
                 }
             }
         });
@@ -199,9 +209,15 @@ public class TimerController {
     }
 
     private void stopCamera() {
-        if (detectionThread != null) detectionThread.interrupt();
+        if (detectionThread != null) {
+            detectionThread.interrupt();
+            detectionThread = null;
+        }
         try {
-            if (grabber != null) grabber.stop();
+            if (grabber != null) {
+                grabber.stop();
+                grabber = null;
+            }
         } catch (Exception e) {
             System.out.println("Error stopping camera: " + e.getMessage());
         }
@@ -370,7 +386,7 @@ public class TimerController {
     public void onHoursDown() {
         if (isRunning && !countdownMode) return;
         if (isRunning && sessionStarted) {
-            elapsedSeconds  = Math.max(0, elapsedSeconds - 3600);
+            elapsedSeconds = Math.max(0, elapsedSeconds - 3600);
             updateTimerLabel();
         } else {
             if (countdownHours > 0) {
@@ -473,14 +489,8 @@ public class TimerController {
         }
     }
 
-    public void SettingsKey() {
-        onSettings();
-    }
-
-    public void EndKey() {
-        onEndSession();
-    }
-
+    public void SettingsKey() { onSettings(); }
+    public void EndKey() { onEndSession(); }
 
     @FXML
     public void onLogout() {
@@ -492,11 +502,10 @@ public class TimerController {
             sessionStarted = false;
             countdownHours = 0;
             countdownMinutes = 0;
-
+            stopCamera(); // stop camera before logging out
             studytimerapp.switchScene("login-user.fxml");
         } catch (Exception e) {
             System.out.println("Could not log out: " + e.getMessage());
         }
     }
 }
-
