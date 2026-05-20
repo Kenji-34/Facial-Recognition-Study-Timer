@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.effect.Blend?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.effect.Glow?>
 <?import javafx.scene.image.ImageView?>
@@ -13,11 +14,10 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.paint.Color?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<StackPane prefHeight="980.0" prefWidth="1820.0" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #050816 0%, #0A0E1F 50%, #0F0524 100%);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytimer.controller.TimerController">
+<StackPane fx:id="rootPane" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #050816 0%, #0A0E1F 50%, #0F0524 100%);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytimer.controller.TimerController">
 
     <GridPane>
         <padding><Insets bottom="32" left="36" right="36" top="32" /></padding>
@@ -56,12 +56,10 @@
                 <Circle fill="YELLOW" radius="9">
                     <effect><Glow level="0.9" /></effect>
                 </Circle>
-                <Label fx:id="statusLabel" style="-fx-font-size: 60px; -fx-font-weight: 800; -fx-letter-spacing: 6;" text="SESSION STATUS" textFill="YELLOW" />
+                <Label fx:id="statusLabel" style="-fx-font-size: 45px; -fx-font-weight: 800; -fx-letter-spacing: 6;" text="SESSION STATUS" textFill="YELLOW" />
             </HBox>
 
-            <Label fx:id="timerLabel" style="-fx-font-size: 170px; -fx-font-weight: 900; -fx-font-family: 'Consolas';" text="00:00:00" textFill="WHITE">
-                <effect><DropShadow color="#00E5FFCC" radius="50" spread="0.15" /></effect>
-            </Label>
+            <Label fx:id="timerLabel" style="-fx-font-size: 170px; -fx-font-weight: 900; -fx-font-family: 'Consolas';" text="00:00:00" textFill="WHITE" />
 
             <Label style="-fx-font-weight: 700; -fx-letter-spacing: 10;" text=" " textFill="#fafafa">
             <font>
@@ -72,36 +70,40 @@
         <HBox spacing="24" GridPane.columnSpan="2" GridPane.rowIndex="2">
             <GridPane.margin><Insets top="24" /></GridPane.margin>
             <Button fx:id="manualToggleButton" defaultButton="true" maxHeight="Infinity" maxWidth="Infinity" nodeOrientation="LEFT_TO_RIGHT" onAction="#onManualToggle" prefHeight="159.0" prefWidth="710.0" style="-fx-background-color: #0EA5E9; -fx-text-fill: black; -fx-font-weight: 900; -fx-background-radius: 24; -fx-letter-spacing: 2; -fx-font-size: 55;" text="▶   START  /  PAUSE" HBox.hgrow="ALWAYS">
-                <effect><DropShadow height="61.0" radius="30.0" spread="0.2" width="61.0">
-                  <color>
-                     <Color green="0.8999999761581421" blue="1.0" opacity="0.5299999713897705" />
-                  </color></DropShadow></effect>
             <font>
                <Font name="System Bold" size="65.0" />
             </font>
             </Button>
-            <Button fx:id="endSessionButton" defaultButton="true" maxHeight="Infinity" maxWidth="Infinity" nodeOrientation="LEFT_TO_RIGHT" onAction="#onEndSession" prefHeight="159.0" prefWidth="710.0" style="-fx-text-fill: white; -fx-background-color: crimson; -fx-font-weight: 900; -fx-background-radius: 24; -fx-letter-spacing: 2; -fx-font-size: 65;" text="■   END SESSION" HBox.hgrow="ALWAYS">
-                <effect><DropShadow color="#FF174488" radius="30" spread="0.2" /></effect>
+         <Button fx:id="endSessionButton" mnemonicParsing="false" onAction="#onEndSession" prefHeight="160.0" prefWidth="524.0" style="-fx-background-color: crimson; -fx-background-radius: 24;" text="■   END SESSION">
             <font>
-               <Font size="65.0" />
+               <Font name="System Bold" size="47.0" />
             </font>
-            </Button>
+         </Button>
          <ToggleButton mnemonicParsing="false" prefHeight="158.0" prefWidth="293.0" style="-fx-background-radius: 30;" text="AUDIO FEEDBACK" textAlignment="CENTER" wrapText="true">
             <font>
-               <Font name="System Bold" size="40.0" />
+               <Font name="System Bold" size="33.0" />
             </font>
          </ToggleButton>
         </HBox>
 
         <HBox spacing="18" GridPane.columnSpan="2" GridPane.rowIndex="3">
             <GridPane.margin><Insets top="22" /></GridPane.margin>
-            <Button fx:id="hoursUpButton" defaultButton="true" maxHeight="Infinity" maxWidth="Infinity" onAction="#onHoursUp" prefWidth="200.0" style="-fx-background-color: rgba(0,229,255,0.1); -fx-text-fill: orange; -fx-font-size: 32px; -fx-font-weight: 900; -fx-background-radius: 20; -fx-border-color: orange; -fx-border-width: 2; -fx-border-radius: 20; -fx-letter-spacing: 2;" text="HOURS   ▲" wrapText="true" HBox.hgrow="ALWAYS" />
+            <Button fx:id="hoursUpButton" defaultButton="true" maxHeight="Infinity" maxWidth="Infinity" onAction="#onHoursUp" prefWidth="200.0" style="-fx-background-color: rgba(0,229,255,0.1); -fx-text-fill: orange; -fx-font-size: 32px; -fx-font-weight: 900; -fx-background-radius: 20; -fx-border-color: orange; -fx-border-width: 2; -fx-border-radius: 20; -fx-letter-spacing: 2;" text="HOURS   ▲" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS" />
             <Button fx:id="hoursDownButton" maxHeight="Infinity" maxWidth="Infinity" onAction="#onHoursDown" prefWidth="190.0" style="-fx-background-color: rgba(0,229,255,0.1); -fx-text-fill: orange; -fx-font-size: 32px; -fx-font-weight: 900; -fx-background-radius: 20; -fx-border-color: orange; -fx-border-width: 2; -fx-border-radius: 20; -fx-letter-spacing: 2;" text="HOURS  ▼" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS" />
             <Button fx:id="minutesUpButton" maxHeight="Infinity" maxWidth="Infinity" onAction="#onMinutesUp" prefHeight="216.0" prefWidth="200.0" style="-fx-background-color: rgba(168,85,247,0.1); -fx-text-fill: deeppink; -fx-font-size: 32px; -fx-font-weight: 900; -fx-background-radius: 20; -fx-border-color: deeppink; -fx-border-width: 2; -fx-border-radius: 20; -fx-letter-spacing: 2;" text="MINUTES  ▲" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS" />
             <Button fx:id="minutesDownButton" maxHeight="Infinity" maxWidth="Infinity" onAction="#onMinutesDown" prefHeight="216.0" prefWidth="200.0" style="-fx-background-color: rgba(168,85,247,0.1); -fx-text-fill: deeppink; -fx-font-size: 32px; -fx-font-weight: 900; -fx-background-radius: 20; -fx-border-color: deeppink; -fx-border-width: 2; -fx-border-radius: 20; -fx-letter-spacing: 2;" text="MINUTES  ▼" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS" />
-            <Button fx:id="historyButton" maxHeight="Infinity" maxWidth="Infinity" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="📊  HISTORY" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS" />
-            <Button fx:id="settingsButton" maxHeight="Infinity" maxWidth="Infinity" onAction="#onSettings" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="⚙  SETTINGS" textAlignment="CENTER" HBox.hgrow="ALWAYS" />
-            <Button maxHeight="Infinity" maxWidth="Infinity" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="⎋  LOG OUT" HBox.hgrow="ALWAYS" />
+            <Button fx:id="historyButton" maxHeight="Infinity" maxWidth="Infinity" onAction="#onHistory" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="📊  HISTORY" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS">
+            <effect>
+               <Blend />
+            </effect></Button>
+            <Button fx:id="settingsButton" maxHeight="Infinity" maxWidth="Infinity" onAction="#onSettings" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="⚙  SETTINGS" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+            <effect>
+               <Blend />
+            </effect></Button>
+            <Button maxHeight="Infinity" maxWidth="Infinity" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="⎋  LOG OUT" HBox.hgrow="ALWAYS">
+            <effect>
+               <Blend />
+            </effect></Button>
         </HBox>
     </GridPane>
 </StackPane>

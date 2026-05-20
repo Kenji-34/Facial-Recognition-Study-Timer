@@ -5,14 +5,10 @@ import com.studytimer.user.UserDAO;
 import com.studytimer.user.UserSettingsDAO;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-
-// Imports needed for keyboard controls
-
-import java.security.Key;
-import java.sql.Time;
 
 /**
  * Main application entry point for the Study Timer application.
@@ -24,11 +20,12 @@ import java.sql.Time;
  * individual controllers.
  * </p>
  */
-
 public class studytimerapp extends Application {
+
     private static AppState currentUser;
 
     public static AppState getCurrentUser() { return currentUser; }
+
     public static void login(String username) {
         currentUser = new AppState(username);
     }
@@ -46,6 +43,9 @@ public class studytimerapp extends Application {
         UserSettingsDAO userSettingsDAO = new UserSettingsDAO();
         userSettingsDAO.createTable();
 
+        // Start maximized so every screen fills the window consistently
+        primaryStage.setMaximized(true);
+
         switchScene("login-user.fxml");
         stage.setTitle("Study Timer");
         stage.show();
@@ -57,69 +57,82 @@ public class studytimerapp extends Application {
                 studytimerapp.class.getResource("/com/studytimer/" + fxml)
         );
 
-        Scene scene = new Scene(loader.load());
-
-
+        Parent root = loader.load();
         Object controller = loader.getController();
 
-        //Keybinds for Study timer
-        if (controller instanceof TimerController KeyController) {
-            System.out.println("Keyboard handler attached");
+        // ---------------------------------------------------------------
+        // Reuse the existing Scene — only swap the root.
+        // This keeps the window size/maximized state stable across every
+        // scene switch, preventing any cutoff or size reset.
+        // ---------------------------------------------------------------
+        Scene scene = primaryStage.getScene();
+        if (scene == null) {
+            // First load only — create the scene once
+            scene = new Scene(root);
+            primaryStage.setScene(scene);
+        } else {
+            // All subsequent switches — just replace the root
+            scene.setRoot(root);
+        }
+
+        // Bind root size to scene so it always fills the window exactly
+        root.prefWidth(scene.getWidth());
+        root.prefHeight(scene.getHeight());
+        if (root instanceof javafx.scene.layout.Region region) {
+            region.prefWidthProperty().bind(scene.widthProperty());
+            region.prefHeightProperty().bind(scene.heightProperty());
+        }
+
+        // Keybinds for Study Timer
+        scene.setOnKeyPressed(null); // clear previous handler before assigning new one
+
+        if (controller instanceof TimerController keyController) {
+            System.out.println("Keyboard handler attached: Timer");
             scene.setOnKeyPressed((KeyEvent event) -> {
                 switch (event.getCode()) {
-                    case P -> KeyController.SettingsKey();
-                    case SPACE -> KeyController.PausePlayKey();
-                    case ESCAPE -> KeyController.EndKey();
+                    case P -> keyController.SettingsKey();
+                    case SPACE -> keyController.PausePlayKey();
+                    case ESCAPE -> keyController.EndKey();
                 }
             });
         }
 
-        //Keybinds for Settings
         else if (controller instanceof SettingsController settingsController) {
-            System.out.println("Keyboard handler attached");
-            scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
-                settingsController.handleArrowKey(event);
-            });
+            System.out.println("Keyboard handler attached: Settings");
+            scene.addEventFilter(KeyEvent.KEY_PRESSED, settingsController::handleArrowKey);
         }
 
-        else if (controller instanceof logincontroller LoginController){
-            System.out.println("Keyboard handler attached");
+        else if (controller instanceof logincontroller loginController) {
+            System.out.println("Keyboard handler attached: Login");
             scene.setOnKeyPressed((KeyEvent event) -> {
-                switch (event.getCode()) {
-                    case ENTER-> {
-                        try {
-                            LoginController.loginBind();
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
+                if (event.getCode() == javafx.scene.input.KeyCode.ENTER) {
+                    try {
+                        loginController.loginBind();
+                    } catch (Exception e) {
+                        e.printStackTrace();
                     }
                 }
             });
         }
 
-        else if (controller instanceof createusercontroller createUserController){
-            System.out.println("Keyboard handler attached");
+        else if (controller instanceof createusercontroller createUserController) {
+            System.out.println("Keyboard handler attached: Create User");
             scene.setOnKeyPressed((KeyEvent event) -> {
-                switch (event.getCode()) {
-                    case ENTER -> {
-                        createUserController.createUserBind();
-                    }
+                if (event.getCode() == javafx.scene.input.KeyCode.ENTER) {
+                    createUserController.createUserBind();
                 }
             });
         }
 
-        else if (controller instanceof resetpasswordcontroller resetPasswordController){
-            System.out.println("Keyboard handler attached");
+        else if (controller instanceof resetpasswordcontroller resetPasswordController) {
+            System.out.println("Keyboard handler attached: Reset Password");
             scene.setOnKeyPressed((KeyEvent event) -> {
-                switch (event.getCode()) {
-                    case ENTER -> {
-                        resetPasswordController.resetPasswordBind();
-                    }
+                if (event.getCode() == javafx.scene.input.KeyCode.ENTER) {
+                    resetPasswordController.resetPasswordBind();
                 }
             });
         }
 
-        primaryStage.setScene(scene);
         scene.getRoot().requestFocus();
     }
 

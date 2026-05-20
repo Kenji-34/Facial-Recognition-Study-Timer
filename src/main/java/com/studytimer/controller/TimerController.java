@@ -10,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelFormat;
 import javafx.scene.image.WritableImage;
+import javafx.scene.layout.StackPane;
 import javafx.scene.text.Font;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
@@ -21,6 +22,7 @@ import org.bytedeco.opencv.global.opencv_imgproc;
 
 public class TimerController {
 
+    @FXML public Button historyButton;
     @FXML private Label timerLabel;
     @FXML private Label statusLabel;
     @FXML private ImageView cameraView;
@@ -31,6 +33,7 @@ public class TimerController {
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
     @FXML private Button minutesDownButton;
+    @FXML private StackPane rootPane;
 
     private int countdownHours = 0;
     private int countdownMinutes = 0;
@@ -282,6 +285,23 @@ public class TimerController {
             System.out.println("Could not open settings: " + e.getMessage());
         }
     }
+
+    @FXML
+    public void onHistory() {
+        try {
+            // Preserve session state the same way onSettings() does
+            studytimerapp.getCurrentUser().setWasRunning(isRunning);
+            studytimerapp.getCurrentUser().setElapsedSeconds(elapsedSeconds);
+            studytimerapp.getCurrentUser().setSessionWasEnded(sessionEnded);
+            studytimerapp.getCurrentUser().setManualOverride(manualOverride);
+            if (sessionTimer != null) sessionTimer.pause();
+            stopCamera();
+            studytimerapp.switchScene("session-history.fxml");
+        } catch (Exception e) {
+            System.out.println("Could not open session history: " + e.getMessage());
+        }
+    }
+
 
     @FXML
     public void onHoursUp() {

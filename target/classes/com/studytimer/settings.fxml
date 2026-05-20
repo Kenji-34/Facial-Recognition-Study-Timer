@@ -1,44 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-      <AnchorPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytimer.controller.SettingsController" prefHeight="597.0" prefWidth="599.0">
-         <children>
-            <Label layoutX="244.0" layoutY="33.0" text="Settings">
-               <font>
-                  <Font name="Verdana" size="27.0" />
-               </font>
-            </Label>
-            <ChoiceBox fx:id="languageBox" accessibleText="English" layoutX="310.0" layoutY="119.0" prefHeight="34.0" prefWidth="187.0" />
-            <Label layoutX="115.0" layoutY="118.0" text="Language">
-               <font>
-                  <Font size="25.0" />
-               </font>
-            </Label>
-            <Label layoutX="120.0" layoutY="198.0" text="Text Size">
-               <font>
-                  <Font size="25.0" />
-               </font>
-            </Label>
-            <ChoiceBox fx:id="textSizeBox" layoutX="310.0" layoutY="199.0" prefHeight="34.0" prefWidth="187.0" />
-            <Label layoutX="94.0" layoutY="281.0" text="Voice Control">
-               <font>
-                  <Font size="25.0" />
-               </font>
-            </Label>
-            <ChoiceBox fx:id="voiceControlBox" layoutX="310.0" layoutY="281.0" prefHeight="34.0" prefWidth="187.0" />
-            <Label layoutX="77.0" layoutY="373.0" text="Colour Blindness">
-               <font>
-                  <Font size="25.0" />
-               </font>
-            </Label>
-            <ChoiceBox fx:id="colourBlindnessBox" layoutX="310.0" layoutY="374.0" prefHeight="34.0" prefWidth="187.0" />
-            <Button layoutX="36.0" layoutY="31.0" mnemonicParsing="false" onAction="#handleBack" text="Back">
-               <font>
-                  <Font size="17.0" />
-               </font>
-            </Button>
-         </children>
-      </AnchorPane>
+<StackPane fx:id="rootPane"
+           style="-fx-background-color: #0A0E1F;"
+           xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.studytimer.controller.SettingsController">
+
+   <padding><Insets bottom="60" left="80" right="80" top="60" /></padding>
+
+   <GridPane>
+      <columnConstraints>
+         <ColumnConstraints hgrow="ALWAYS" percentWidth="100.0" />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints vgrow="ALWAYS" />
+         <RowConstraints />
+      </rowConstraints>
+
+      <HBox alignment="CENTER_LEFT" spacing="24"
+            style="-fx-background-color: #111827; -fx-background-radius: 18; -fx-border-color: #FFFFFF; -fx-border-width: 3; -fx-border-radius: 18;">
+         <padding><Insets bottom="22" left="32" right="32" top="22" /></padding>
+
+         <Button onAction="#handleBack"
+                 style="-fx-background-color: #1F2937; -fx-text-fill: #FFFFFF; -fx-font-size: 22px; -fx-font-weight: 800; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;"
+                 text="Back">
+            <padding><Insets bottom="12" left="24" right="24" top="12" /></padding>
+         </Button>
+
+         <Label style="-fx-font-size: 44px; -fx-font-weight: 900;" text="SETTINGS" textFill="#FFFFFF" />
+      </HBox>
+
+      <VBox spacing="22"
+            style="-fx-background-color: #111827; -fx-background-radius: 18; -fx-border-color: #FFFFFF; -fx-border-width: 3; -fx-border-radius: 18;"
+            GridPane.rowIndex="1">
+         <GridPane.margin><Insets top="28" /></GridPane.margin>
+         <padding><Insets bottom="40" left="50" right="50" top="40" /></padding>
+
+         <Label style="-fx-font-size: 28px; -fx-font-weight: 900;" text="Accessibility &amp; Preferences" textFill="#FFFFFF" />
+
+         <HBox alignment="CENTER_LEFT" spacing="20"
+               style="-fx-background-color: #1F2937; -fx-background-radius: 12; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 12;">
+            <padding><Insets bottom="22" left="28" right="28" top="22" /></padding>
+            <Label style="-fx-font-size: 26px; -fx-font-weight: 800;" text="Language" textFill="#FFFFFF" />
+            <Region HBox.hgrow="ALWAYS" />
+            <ChoiceBox fx:id="languageBox" prefHeight="54" prefWidth="280"
+                       style="-fx-background-color: #111827; -fx-mark-color: #FFFFFF; -fx-font-size: 20px; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="20"
+               style="-fx-background-color: #1F2937; -fx-background-radius: 12; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 12;">
+            <padding><Insets bottom="22" left="28" right="28" top="22" /></padding>
+            <Label style="-fx-font-size: 26px; -fx-font-weight: 800;" text="Text Size" textFill="#FFFFFF" />
+            <Region HBox.hgrow="ALWAYS" />
+            <ChoiceBox fx:id="textSizeBox" prefHeight="54" prefWidth="280"
+                       style="-fx-background-color: #111827; -fx-mark-color: #FFFFFF; -fx-font-size: 20px; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="20"
+               style="-fx-background-color: #1F2937; -fx-background-radius: 12; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 12;">
+            <padding><Insets bottom="22" left="28" right="28" top="22" /></padding>
+            <Label style="-fx-font-size: 26px; -fx-font-weight: 800;" text="Voice Control" textFill="#FFFFFF" />
+            <Region HBox.hgrow="ALWAYS" />
+            <ChoiceBox fx:id="voiceControlBox" prefHeight="54" prefWidth="280"
+                       style="-fx-background-color: #111827; -fx-mark-color: #FFFFFF; -fx-font-size: 20px; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="20"
+               style="-fx-background-color: #1F2937; -fx-background-radius: 12; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 12;">
+            <padding><Insets bottom="22" left="28" right="28" top="22" /></padding>
+            <Label style="-fx-font-size: 26px; -fx-font-weight: 800;" text="Colour Blindness" textFill="#FFFFFF" />
+            <Region HBox.hgrow="ALWAYS" />
+            <ChoiceBox fx:id="colourBlindnessBox" prefHeight="54" prefWidth="280"
+                       style="-fx-background-color: #111827; -fx-mark-color: #FFFFFF; -fx-font-size: 20px; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;" />
+         </HBox>
+
+      </VBox>
+
+      <HBox alignment="CENTER" GridPane.rowIndex="2">
+         <GridPane.margin><Insets top="28" /></GridPane.margin>
+         <Button maxWidth="Infinity" onAction="#handleBack"
+                 style="-fx-background-color: #FFFFFF; -fx-text-fill: #0A0E1F; -fx-font-size: 26px; -fx-font-weight: 900; -fx-background-radius: 12;"
+                 text="Return to Timer" HBox.hgrow="ALWAYS">
+            <padding><Insets bottom="22" left="14" right="14" top="22" /></padding>
+         </Button>
+      </HBox>
+
+   </GridPane>
+</StackPane>
