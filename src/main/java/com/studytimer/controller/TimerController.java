@@ -305,8 +305,8 @@ public class TimerController {
 
     @FXML
     public void onHoursUp() {
-        if (isRunning || !countdownMode) return;
-        if (isRunning || sessionStarted) {
+        if (isRunning && !countdownMode) return;
+        if (isRunning && sessionStarted) {
             elapsedSeconds += 3600;
             updateTimerLabel();
         } else {
@@ -317,8 +317,8 @@ public class TimerController {
 
     @FXML
     public void onHoursDown() {
-        if (isRunning || !countdownMode) return;
-        if (isRunning || sessionStarted) {
+        if (isRunning && !countdownMode) return;
+        if (isRunning && sessionStarted) {
             elapsedSeconds  = Math.max(0, elapsedSeconds - 3600);
             updateTimerLabel();
         } else {
@@ -333,8 +333,8 @@ public class TimerController {
 
     @FXML
     public void onMinutesUp() {
-        if (isRunning || !countdownMode) return;
-        if (isRunning || sessionStarted) {
+        if (isRunning && !countdownMode) return;
+        if (isRunning && sessionStarted) {
             elapsedSeconds += 60;
             updateTimerLabel();
         } else {
@@ -349,8 +349,8 @@ public class TimerController {
 
     @FXML
     public void onMinutesDown() {
-        if (isRunning || !countdownMode) return;
-        if (isRunning || sessionStarted) {
+        if (isRunning && !countdownMode) return;
+        if (isRunning && sessionStarted) {
             elapsedSeconds = Math.max(0, elapsedSeconds - 60);
             updateTimerLabel();
         } else {
