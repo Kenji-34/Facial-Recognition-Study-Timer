@@ -35,6 +35,7 @@ public class TimerController {
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
     @FXML private Button minutesDownButton;
+    @FXML private javafx.scene.layout.StackPane rootPane;
 
     private int countdownHours = 0;
     private int countdownMinutes = 0;
@@ -89,6 +90,28 @@ public class TimerController {
 
         startCamera();
         applyTextSizes();
+
+        Platform.runLater(() -> {
+            double scaleX = rootPane.getScene().getWidth() / 1920.0;
+            double scaleY = rootPane.getScene().getHeight() / 1080.0;
+            double scale = Math.min(scaleX, scaleY);
+            rootPane.setScaleX(scale);
+            rootPane.setScaleY(scale);
+
+            rootPane.getScene().widthProperty().addListener((obs, oldVal, newVal) -> {
+                double sx = newVal.doubleValue() / 1920.0;
+                double sy = rootPane.getScene().getHeight() / 1080.0;
+                rootPane.setScaleX(Math.min(sx, sy));
+                rootPane.setScaleY(Math.min(sx, sy));
+            });
+
+            rootPane.getScene().heightProperty().addListener((obs, oldVal, newVal) -> {
+                double sx = rootPane.getScene().getWidth() / 1920.0;
+                double sy = newVal.doubleValue() / 1080.0;
+                rootPane.setScaleX(Math.min(sx, sy));
+                rootPane.setScaleY(Math.min(sx, sy));
+            });
+        });
     }
 
     private void startCamera() {

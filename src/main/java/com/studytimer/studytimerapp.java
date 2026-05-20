@@ -101,6 +101,7 @@ public class studytimerapp extends Application {
             });
         }
 
+        scene.setFill(javafx.scene.paint.Color.web("#050816"));
         scene.getRoot().requestFocus();
     }
 
