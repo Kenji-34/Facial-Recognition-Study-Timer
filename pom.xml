@@ -43,6 +43,14 @@
             <version>1.5.10</version>
         </dependency>
 
+        <!-- FreeTTS -->
+        <dependency>
+            <groupId>net.sf.sociaal</groupId>
+            <artifactId>freetts</artifactId>
+            <version>1.2.2</version>
+            <scope>compile</scope>
+        </dependency>
+
         <!-- ✅ JUnit 5 (THIS FIXES YOUR ERROR) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
