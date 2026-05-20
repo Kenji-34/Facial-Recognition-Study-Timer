@@ -35,6 +35,7 @@ public class TimerController {
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
     @FXML private Button minutesDownButton;
+    @FXML private javafx.scene.layout.StackPane rootPane;
 
     private int countdownHours = 0;
     private int countdownMinutes = 0;
@@ -89,9 +90,34 @@ public class TimerController {
 
         startCamera();
         applyTextSizes();
+
+        Platform.runLater(() -> {
+            double scaleX = rootPane.getScene().getWidth() / 1920.0;
+            double scaleY = rootPane.getScene().getHeight() / 1080.0;
+            double scale = Math.min(scaleX, scaleY);
+            rootPane.setScaleX(scale);
+            rootPane.setScaleY(scale);
+
+            rootPane.getScene().widthProperty().addListener((obs, oldVal, newVal) -> {
+                double sx = newVal.doubleValue() / 1920.0;
+                double sy = rootPane.getScene().getHeight() / 1080.0;
+                rootPane.setScaleX(Math.min(sx, sy));
+                rootPane.setScaleY(Math.min(sx, sy));
+            });
+
+            rootPane.getScene().heightProperty().addListener((obs, oldVal, newVal) -> {
+                double sx = rootPane.getScene().getWidth() / 1920.0;
+                double sy = newVal.doubleValue() / 1080.0;
+                rootPane.setScaleX(Math.min(sx, sy));
+                rootPane.setScaleY(Math.min(sx, sy));
+            });
+        });
     }
 
     private void startCamera() {
+        // Stop any existing camera session first to prevent errors on re-login
+        stopCamera();
+
         for (int i = 0; i <= 2; i++) {
             try {
                 grabber = new OpenCVFrameGrabber(i);
@@ -127,6 +153,8 @@ public class TimerController {
         detectionThread = new Thread(() -> {
             while (!Thread.currentThread().isInterrupted()) {
                 try {
+                    if (grabber == null) break;
+
                     Frame frame = grabber.grab();
                     if (frame == null) continue;
 
@@ -166,7 +194,12 @@ public class TimerController {
                     Thread.currentThread().interrupt();
                     break;
                 } catch (Exception e) {
+                    if (Thread.currentThread().isInterrupted()) break;
                     System.out.println("Detection error: " + e.getMessage());
+                    try { Thread.sleep(100); } catch (InterruptedException ie) {
+                        Thread.currentThread().interrupt();
+                        break;
+                    }
                 }
             }
         });
@@ -176,9 +209,15 @@ public class TimerController {
     }
 
     private void stopCamera() {
-        if (detectionThread != null) detectionThread.interrupt();
+        if (detectionThread != null) {
+            detectionThread.interrupt();
+            detectionThread = null;
+        }
         try {
-            if (grabber != null) grabber.stop();
+            if (grabber != null) {
+                grabber.stop();
+                grabber = null;
+            }
         } catch (Exception e) {
             System.out.println("Error stopping camera: " + e.getMessage());
         }
@@ -334,7 +373,7 @@ public class TimerController {
     @FXML
     public void onHoursUp() {
         if (isRunning && !countdownMode) return;
-        if (isRunning && countdownMode) {
+        if (isRunning && sessionStarted) {
             elapsedSeconds += 3600;
             updateTimerLabel();
         } else {
@@ -346,7 +385,7 @@ public class TimerController {
     @FXML
     public void onHoursDown() {
         if (isRunning && !countdownMode) return;
-        if (isRunning && countdownMode) {
+        if (isRunning && sessionStarted) {
             elapsedSeconds = Math.max(0, elapsedSeconds - 3600);
             updateTimerLabel();
         } else {
@@ -362,7 +401,7 @@ public class TimerController {
     @FXML
     public void onMinutesUp() {
         if (isRunning && !countdownMode) return;
-        if (isRunning && countdownMode) {
+        if (isRunning && sessionStarted) {
             elapsedSeconds += 60;
             updateTimerLabel();
         } else {
@@ -378,7 +417,7 @@ public class TimerController {
     @FXML
     public void onMinutesDown() {
         if (isRunning && !countdownMode) return;
-        if (isRunning && countdownMode) {
+        if (isRunning && sessionStarted) {
             elapsedSeconds = Math.max(0, elapsedSeconds - 60);
             updateTimerLabel();
         } else {
@@ -450,13 +489,8 @@ public class TimerController {
         }
     }
 
-    public void SettingsKey() {
-        onSettings();
-    }
-
-    public void EndKey() {
-        onEndSession();
-    }
+    public void SettingsKey() { onSettings(); }
+    public void EndKey() { onEndSession(); }
 
     @FXML
     public void onLogout() {
@@ -468,8 +502,7 @@ public class TimerController {
             sessionStarted = false;
             countdownHours = 0;
             countdownMinutes = 0;
-            stopCamera();
-            if (sessionTimer != null) sessionTimer.stop();
+            stopCamera(); // stop camera before logging out
             studytimerapp.switchScene("login-user.fxml");
         } catch (Exception e) {
             System.out.println("Could not log out: " + e.getMessage());
