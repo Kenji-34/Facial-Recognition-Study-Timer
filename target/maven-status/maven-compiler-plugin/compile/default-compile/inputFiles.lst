@@ -3,6 +3,7 @@ C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\user\User
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\controller\logincontroller.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\controller\SettingsController.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\controller\TimerController.java
+C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\speech\TextToSpeechGui.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\AppState.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\user\UserManager.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\studytimerapp.java
@@ -11,8 +12,8 @@ C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\user\User
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\session\StudySession.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\session\StudySessionDAO.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\user\User.java
-C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\speech\TextToSpeech.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\TimerLogic.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\database\DatabaseConnection.java
+C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\speech\TextToSpeechController.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\controller\createusercontroller.java
 C:\Users\User\IdeaProjects\CAB302-Project\src\main\java\com\studytimer\controller\resetpasswordcontroller.java
