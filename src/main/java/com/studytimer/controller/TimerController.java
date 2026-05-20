@@ -305,42 +305,62 @@ public class TimerController {
 
     @FXML
     public void onHoursUp() {
-        countdownHours = Math.min(23, countdownHours + 1);
-        onSetTimer();
+        if (isRunning || sessionStarted) {
+            elapsedSeconds += 3600;
+            updateTimerLabel();
+        } else {
+            countdownHours = Math.min(23, countdownHours + 1);
+            onSetTimer();
+        }
     }
 
     @FXML
     public void onHoursDown() {
-        if (countdownHours > 0) {
-            countdownHours--;
-        } else if (countdownMinutes > 0) {
-            countdownMinutes = 0;
+        if (isRunning || sessionStarted) {
+            elapsedSeconds  = Math.max(0, elapsedSeconds - 3600);
+            updateTimerLabel();
+        } else {
+            if (countdownHours > 0) {
+                countdownHours--;
+            } else if (countdownMinutes > 0) {
+                countdownMinutes = 0;
+            }
+            onSetTimer();
         }
-        onSetTimer();
     }
 
     @FXML
     public void onMinutesUp() {
-        countdownMinutes++;
-        if (countdownMinutes >= 60) {
-            countdownMinutes = 0;
-            countdownHours = Math.min(23, countdownHours + 1);
+        if (isRunning || sessionStarted) {
+            elapsedSeconds += 60;
+            updateTimerLabel();
+        } else {
+            countdownMinutes++;
+            if (countdownMinutes >= 60) {
+                countdownMinutes = 0;
+                countdownHours = Math.min(23, countdownHours + 1);
+            }
+            onSetTimer();
         }
-        onSetTimer();
     }
 
     @FXML
     public void onMinutesDown() {
-        countdownMinutes--;
-        if (countdownMinutes < 0) {
-            if (countdownHours > 0) {
-                countdownMinutes = 59;
-                countdownHours--;
-            } else {
-                countdownMinutes = 0;
+        if (isRunning || sessionStarted) {
+            elapsedSeconds = Math.max(0, elapsedSeconds - 60);
+            updateTimerLabel();
+        } else {
+            countdownMinutes--;
+            if (countdownMinutes < 0) {
+                if (countdownHours > 0) {
+                    countdownMinutes = 59;
+                    countdownHours--;
+                } else {
+                    countdownMinutes = 0;
+                }
             }
+            onSetTimer();
         }
-        onSetTimer();
     }
 
     /**
