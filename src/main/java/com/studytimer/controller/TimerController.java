@@ -1,6 +1,10 @@
 package com.studytimer.controller;
 
 import com.studytimer.studytimerapp;
+import com.studytimer.session.StudySession;
+import com.studytimer.session.StudySessionDAO;
+import com.studytimer.user.User;
+import com.studytimer.user.UserDAO;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -10,7 +14,6 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelFormat;
 import javafx.scene.image.WritableImage;
-import javafx.scene.layout.StackPane;
 import javafx.scene.text.Font;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
@@ -22,7 +25,6 @@ import org.bytedeco.opencv.global.opencv_imgproc;
 
 public class TimerController {
 
-    @FXML public Button historyButton;
     @FXML private Label timerLabel;
     @FXML private Label statusLabel;
     @FXML private ImageView cameraView;
@@ -33,7 +35,6 @@ public class TimerController {
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
     @FXML private Button minutesDownButton;
-    @FXML private StackPane rootPane;
 
     private int countdownHours = 0;
     private int countdownMinutes = 0;
@@ -44,9 +45,10 @@ public class TimerController {
     private boolean isRunning = false;
     private boolean manualOverride = false;
     private boolean sessionEnded = false;
-
-    // User must press Start before face detection controls the timer
     private boolean sessionStarted = false;
+
+    private int interruptionCount = 0;
+    private int sessionStartSeconds = 0;
 
     private OpenCVFrameGrabber grabber;
     private Thread detectionThread;
@@ -68,6 +70,7 @@ public class TimerController {
                     sessionStarted = false;
                     countdownMode = false;
                     sessionTimer.stop();
+                    saveSessionToDatabase();
                     statusLabel.setText("Time's Up! Take a break!");
                     statusLabel.setTextFill(Color.RED);
                 }
@@ -146,13 +149,12 @@ public class TimerController {
                             data, 0, width * channels
                     );
 
-                    final WritableImage finalImage = writableImage;
-
                     org.bytedeco.opencv.opencv_core.RectVector faces =
                             new org.bytedeco.opencv.opencv_core.RectVector();
                     faceDetector.detectMultiScale(mat, faces);
                     boolean humanDetected = faces.size() > 0;
 
+                    final WritableImage finalImage = writableImage;
                     Platform.runLater(() -> {
                         cameraView.setImage(finalImage);
                         handleDetection(humanDetected);
@@ -182,12 +184,6 @@ public class TimerController {
         }
     }
 
-    /**
-     * Face detection handler.
-     * Only runs after user presses Start.
-     * Pauses timer when face leaves, resumes when face returns.
-     * Does nothing if user has manually paused.
-     */
     private void handleDetection(boolean humanInFrame) {
         if (sessionEnded) return;
         if (!sessionStarted) return;
@@ -206,26 +202,22 @@ public class TimerController {
             if (noDetectionFrameCount >= GRACE_FRAMES && isRunning) {
                 sessionTimer.pause();
                 isRunning = false;
+                interruptionCount++;
                 statusLabel.setText("Session Paused - Away from desk");
                 statusLabel.setTextFill(studytimerapp.getCurrentUser().getOrangeColour());
             }
         }
     }
 
-    /**
-     * Start/Pause button.
-     * First press: starts timer immediately AND enables face detection control.
-     * Second press while running: manually pauses, disables face detection.
-     * Press while manually paused: clears override, re-enables face detection.
-     */
     @FXML
     public void onManualToggle() {
         if (!sessionStarted) {
-            // First press — start timer immediately, enable face detection
             sessionStarted = true;
             sessionEnded = false;
             manualOverride = false;
             isRunning = true;
+            interruptionCount = 0;
+            sessionStartSeconds = elapsedSeconds;
             if (sessionTimer != null) sessionTimer.play();
             if (statusLabel != null) statusLabel.setText("Session Running");
             if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
@@ -233,23 +225,24 @@ public class TimerController {
         }
 
         if (isRunning) {
-            // Running → manually pause
             if (sessionTimer != null) sessionTimer.pause();
             isRunning = false;
             manualOverride = true;
             if (statusLabel != null) statusLabel.setText("Session Paused");
             if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getOrangeColour());
         } else {
-            // Manually paused → clear override, let face detection take back over
             manualOverride = false;
             if (statusLabel != null) statusLabel.setText("Session Running");
             if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
-            // face detection will restart timer when face is detected
         }
     }
 
     @FXML
     public void onEndSession() {
+        if (sessionStarted || elapsedSeconds > 0) {
+            saveSessionToDatabase();
+        }
+
         sessionEnded = true;
         manualOverride = false;
         isRunning = false;
@@ -257,18 +250,55 @@ public class TimerController {
         sessionStarted = false;
         countdownHours = 0;
         countdownMinutes = 0;
+        interruptionCount = 0;
+        sessionStartSeconds = 0;
 
         if (sessionTimer != null) sessionTimer.stop();
         elapsedSeconds = 0;
+
         if (studytimerapp.getCurrentUser() != null) {
             studytimerapp.getCurrentUser().setElapsedSeconds(0);
             studytimerapp.getCurrentUser().setWasRunning(false);
             studytimerapp.getCurrentUser().setSessionWasEnded(true);
             studytimerapp.getCurrentUser().setManualOverride(false);
         }
+
         if (timerLabel != null) updateTimerLabel();
         if (statusLabel != null) statusLabel.setText("Session Ended");
         if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getRedColour());
+    }
+
+    private void saveSessionToDatabase() {
+        int durationSeconds;
+        if (countdownMode) {
+            int originalTotal = (countdownHours * 3600) + (countdownMinutes * 60);
+            durationSeconds = originalTotal - elapsedSeconds;
+        } else {
+            durationSeconds = elapsedSeconds;
+        }
+
+        if (durationSeconds <= 0) return;
+
+        double efficiency = Math.max(0.0, 100.0 - (interruptionCount * 5.0));
+
+        String username = studytimerapp.getCurrentUser().getUsername();
+        UserDAO userDAO = new UserDAO();
+        User user = userDAO.getByName(username);
+        if (user == null) {
+            System.err.println("Cannot save session: user not found.");
+            return;
+        }
+
+        StudySession session = new StudySession(
+                user.getId(),
+                durationSeconds,
+                interruptionCount,
+                efficiency
+        );
+
+        StudySessionDAO dao = new StudySessionDAO();
+        dao.insert(session);
+        System.out.println("Session saved — duration: " + durationSeconds + "s, interruptions: " + interruptionCount + ", efficiency: " + efficiency + "%");
     }
 
     @FXML
@@ -289,7 +319,6 @@ public class TimerController {
     @FXML
     public void onHistory() {
         try {
-            // Preserve session state the same way onSettings() does
             studytimerapp.getCurrentUser().setWasRunning(isRunning);
             studytimerapp.getCurrentUser().setElapsedSeconds(elapsedSeconds);
             studytimerapp.getCurrentUser().setSessionWasEnded(sessionEnded);
@@ -302,76 +331,42 @@ public class TimerController {
         }
     }
 
-
     @FXML
     public void onHoursUp() {
-        if (isRunning && !countdownMode) return;
-        if (isRunning && sessionStarted) {
-            elapsedSeconds += 3600;
-            updateTimerLabel();
-        } else {
-            countdownHours = Math.min(23, countdownHours + 1);
-            onSetTimer();
-        }
+        countdownHours = Math.min(23, countdownHours + 1);
+        onSetTimer();
     }
 
     @FXML
     public void onHoursDown() {
-        if (isRunning && !countdownMode) return;
-        if (isRunning && sessionStarted) {
-            elapsedSeconds  = Math.max(0, elapsedSeconds - 3600);
-            updateTimerLabel();
-        } else {
-            if (countdownHours > 0) {
-                countdownHours--;
-            } else if (countdownMinutes > 0) {
-                countdownMinutes = 0;
-            }
-            onSetTimer();
-        }
+        if (countdownHours > 0) countdownHours--;
+        onSetTimer();
     }
 
     @FXML
     public void onMinutesUp() {
-        if (isRunning && !countdownMode) return;
-        if (isRunning && sessionStarted) {
-            elapsedSeconds += 60;
-            updateTimerLabel();
-        } else {
-            countdownMinutes++;
-            if (countdownMinutes >= 60) {
-                countdownMinutes = 0;
-                countdownHours = Math.min(23, countdownHours + 1);
-            }
-            onSetTimer();
+        countdownMinutes++;
+        if (countdownMinutes >= 60) {
+            countdownMinutes = 0;
+            countdownHours = Math.min(23, countdownHours + 1);
         }
+        onSetTimer();
     }
 
     @FXML
     public void onMinutesDown() {
-        if (isRunning && !countdownMode) return;
-        if (isRunning && sessionStarted) {
-            elapsedSeconds = Math.max(0, elapsedSeconds - 60);
-            updateTimerLabel();
-        } else {
-            countdownMinutes--;
-            if (countdownMinutes < 0) {
-                if (countdownHours > 0) {
-                    countdownMinutes = 59;
-                    countdownHours--;
-                } else {
-                    countdownMinutes = 0;
-                }
+        countdownMinutes--;
+        if (countdownMinutes < 0) {
+            if (countdownHours > 0) {
+                countdownMinutes = 59;
+                countdownHours--;
+            } else {
+                countdownMinutes = 0;
             }
-            onSetTimer();
         }
+        onSetTimer();
     }
 
-    /**
-     * Called when hours/minutes buttons are pressed.
-     * Just updates the display — does NOT start the timer.
-     * User must press Start to begin.
-     */
     public void onSetTimer() {
         int totalSeconds = (countdownHours * 3600) + (countdownMinutes * 60);
         if (totalSeconds > 0) {
@@ -379,13 +374,11 @@ public class TimerController {
             elapsedSeconds = totalSeconds;
             sessionEnded = false;
             manualOverride = false;
+            sessionStarted = false;
             updateTimerLabel();
-            if (!isRunning) {
-                sessionStarted = false;
-                if (statusLabel != null) statusLabel.setText("Countdown Set: " +
-                        String.format("%02d:%02d", countdownHours, countdownMinutes) + " — Press Start");
-                if (statusLabel != null) statusLabel.setTextFill(Color.YELLOW);
-            }
+            if (statusLabel != null) statusLabel.setText("Countdown Set: " +
+                    String.format("%02d:%02d", countdownHours, countdownMinutes) + " — Press Start");
+            if (statusLabel != null) statusLabel.setTextFill(Color.YELLOW);
         } else {
             countdownMode = false;
             elapsedSeconds = 0;
@@ -398,7 +391,7 @@ public class TimerController {
         statusLabel.setFont(Font.font("Arial Bold", studytimerapp.getCurrentUser().getStatusLabelSize()));
         timerLabel.setStyle("-fx-font-size: " + studytimerapp.getCurrentUser().getTimerLabelSize() + "px; -fx-font-weight: bold;");
         manualToggleButton.setFont(Font.font("System Bold", studytimerapp.getCurrentUser().getStartPauseButtonSize()));
-        endSessionButton.setStyle("-fx-text-fill: red; -fx-font-weight: bold; -fx-font-size: " + studytimerapp.getCurrentUser().getEndSessionButtonSize() + "px;");
+        endSessionButton.setStyle("-fx-text-fill: white; -fx-background-color: crimson; -fx-font-weight: bold; -fx-font-size: " + studytimerapp.getCurrentUser().getEndSessionButtonSize() + "px;");
         settingsButton.setStyle("-fx-font-weight: bold; -fx-font-size: " + studytimerapp.getCurrentUser().getSettingsButtonSize() + "px;");
     }
 
@@ -430,12 +423,29 @@ public class TimerController {
     }
 
     public void SettingsKey() {
-        System.out.println("Settings Selected");
         onSettings();
     }
 
     public void EndKey() {
-        System.out.println("Session Ended");
         onEndSession();
     }
+
+
+    @FXML
+    public void onLogout() {
+        try {
+            sessionEnded = true;
+            manualOverride = false;
+            isRunning = false;
+            countdownMode = false;
+            sessionStarted = false;
+            countdownHours = 0;
+            countdownMinutes = 0;
+
+            studytimerapp.switchScene("login-user.fxml");
+        } catch (Exception e) {
+            System.out.println("Could not log out: " + e.getMessage());
+        }
+    }
 }
+
