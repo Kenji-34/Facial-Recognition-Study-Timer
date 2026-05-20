@@ -1,6 +1,9 @@
 package com.studytimer.controller;
 
+import com.studytimer.session.StudySessionDAO;
+import com.studytimer.session.StudySession;
 import com.studytimer.studytimerapp;
+import com.studytimer.user.User;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -300,6 +303,8 @@ public class TimerController {
      */
     @FXML
     public void onEndSession() {
+
+        saveStudySession();
         // Set flags first so detection thread stops interfering
         sessionEnded = true;
         manualOverride = false;
@@ -317,6 +322,34 @@ public class TimerController {
         if (statusLabel != null) statusLabel.setText("Session Ended");
         if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getRedColour());
         // Note: camera keeps running so the live feed stays visible
+    }
+
+    private void saveStudySession() {
+
+        System.out.println("saveStudySession called");
+
+        if (currentUser == null) {
+            System.out.println("No logged in user.");
+            return;
+        }
+
+        int durationMinutes = elapsedSeconds; // testing only
+
+        System.out.println("Elapsed seconds: " + elapsedSeconds);
+
+        if (durationMinutes <= 0) {
+            System.out.println("Session too short.");
+            return;
+        }
+
+        StudySession session = new StudySession(
+                currentUser.getId(),
+                durationMinutes
+        );
+
+        studySessionDAO.insert(session);
+
+        System.out.println("Study session saved: " + durationMinutes);
     }
 
     /**
@@ -400,5 +433,15 @@ public class TimerController {
     public void EndKey() {
         System.out.println("Session Ended");
         onEndSession();
+    }
+
+    private User currentUser;
+
+    private StudySessionDAO studySessionDAO = new StudySessionDAO();
+
+    public void setCurrentUser(User user) {
+        this.currentUser = user;
+
+        studySessionDAO.createTable();
     }
 }

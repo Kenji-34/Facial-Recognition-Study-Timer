@@ -1,6 +1,7 @@
 package com.studytimer;
 
 import com.studytimer.controller.*;
+import com.studytimer.user.User;
 import com.studytimer.user.UserDAO;
 import com.studytimer.user.UserSettingsDAO;
 import javafx.application.Application;
@@ -28,11 +29,23 @@ import java.sql.Time;
 public class studytimerapp extends Application {
     private static AppState currentUser;
 
-    public static AppState getCurrentUser() { return currentUser; }
+    private static User loggedInUser;
+
+    public static AppState getCurrentUser() {
+        return currentUser;
+    }
+
     public static void login(String username) {
         currentUser = new AppState(username);
     }
 
+    public static void setLoggedInUser(User user) {
+        loggedInUser = user;
+    }
+
+    public static User getLoggedInUser() {
+        return loggedInUser;
+    }
     public static Stage primaryStage;
 
     @Override
