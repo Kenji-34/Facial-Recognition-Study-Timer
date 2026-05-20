@@ -305,66 +305,42 @@ public class TimerController {
 
     @FXML
     public void onHoursUp() {
-        if (isRunning || !countdownMode) return;
-        if (isRunning || sessionStarted) {
-            elapsedSeconds += 3600;
-            updateTimerLabel();
-        } else {
-            countdownHours = Math.min(23, countdownHours + 1);
-            onSetTimer();
-        }
+        countdownHours = Math.min(23, countdownHours + 1);
+        onSetTimer();
     }
 
     @FXML
     public void onHoursDown() {
-        if (isRunning || !countdownMode) return;
-        if (isRunning || sessionStarted) {
-            elapsedSeconds  = Math.max(0, elapsedSeconds - 3600);
-            updateTimerLabel();
-        } else {
-            if (countdownHours > 0) {
-                countdownHours--;
-            } else if (countdownMinutes > 0) {
-                countdownMinutes = 0;
-            }
-            onSetTimer();
+        if (countdownHours > 0) {
+            countdownHours--;
+        } else if (countdownMinutes > 0) {
+            countdownMinutes = 0;
         }
+        onSetTimer();
     }
 
     @FXML
     public void onMinutesUp() {
-        if (isRunning || !countdownMode) return;
-        if (isRunning || sessionStarted) {
-            elapsedSeconds += 60;
-            updateTimerLabel();
-        } else {
-            countdownMinutes++;
-            if (countdownMinutes >= 60) {
-                countdownMinutes = 0;
-                countdownHours = Math.min(23, countdownHours + 1);
-            }
-            onSetTimer();
+        countdownMinutes++;
+        if (countdownMinutes >= 60) {
+            countdownMinutes = 0;
+            countdownHours = Math.min(23, countdownHours + 1);
         }
+        onSetTimer();
     }
 
     @FXML
     public void onMinutesDown() {
-        if (isRunning || !countdownMode) return;
-        if (isRunning || sessionStarted) {
-            elapsedSeconds = Math.max(0, elapsedSeconds - 60);
-            updateTimerLabel();
-        } else {
-            countdownMinutes--;
-            if (countdownMinutes < 0) {
-                if (countdownHours > 0) {
-                    countdownMinutes = 59;
-                    countdownHours--;
-                } else {
-                    countdownMinutes = 0;
-                }
+        countdownMinutes--;
+        if (countdownMinutes < 0) {
+            if (countdownHours > 0) {
+                countdownMinutes = 59;
+                countdownHours--;
+            } else {
+                countdownMinutes = 0;
             }
-            onSetTimer();
         }
+        onSetTimer();
     }
 
     /**
@@ -379,13 +355,11 @@ public class TimerController {
             elapsedSeconds = totalSeconds;
             sessionEnded = false;
             manualOverride = false;
+            sessionStarted = false; // still need to press Start
             updateTimerLabel();
-            if (!isRunning) {
-                sessionStarted = false;
-                if (statusLabel != null) statusLabel.setText("Countdown Set: " +
-                        String.format("%02d:%02d", countdownHours, countdownMinutes) + " — Press Start");
-                if (statusLabel != null) statusLabel.setTextFill(Color.YELLOW);
-            }
+            if (statusLabel != null) statusLabel.setText("Countdown Set: " +
+                    String.format("%02d:%02d", countdownHours, countdownMinutes) + " — Press Start");
+            if (statusLabel != null) statusLabel.setTextFill(Color.YELLOW);
         } else {
             countdownMode = false;
             elapsedSeconds = 0;
@@ -437,5 +411,22 @@ public class TimerController {
     public void EndKey() {
         System.out.println("Session Ended");
         onEndSession();
+    }
+
+    @FXML
+    public void onLogout() {
+        try {
+            sessionEnded = true;
+            manualOverride = false;
+            isRunning = false;
+            countdownMode = false;
+            sessionStarted = false;
+            countdownHours = 0;
+            countdownMinutes = 0;
+
+            studytimerapp.switchScene("login-user.fxml");
+        } catch (Exception e) {
+            System.out.println("Could not log out: " + e.getMessage());
+        }
     }
 }
