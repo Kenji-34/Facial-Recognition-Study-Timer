@@ -311,7 +311,11 @@ public class TimerController {
 
     @FXML
     public void onHoursDown() {
-        if (countdownHours > 0) countdownHours--;
+        if (countdownHours > 0) {
+            countdownHours--;
+        } else if (countdownMinutes > 0) {
+            countdownMinutes = 0;
+        }
         onSetTimer();
     }
 
