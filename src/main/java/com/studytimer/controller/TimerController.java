@@ -270,8 +270,9 @@ public class TimerController {
             if (sessionTimer != null) sessionTimer.play();
             if (statusLabel != null) statusLabel.setText("Session Running");
             if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
+            speak("Session Running");
             return;
-        }
+        }   
 
         if (isRunning) {
             if (sessionTimer != null) sessionTimer.pause();
@@ -361,6 +362,7 @@ public class TimerController {
             studytimerapp.getCurrentUser().setSessionWasEnded(sessionEnded);
             studytimerapp.getCurrentUser().setManualOverride(manualOverride);
             if (sessionTimer != null) sessionTimer.pause();
+            speak("settings");
             stopCamera();
             studytimerapp.switchScene("settings.fxml");
         } catch (Exception e) {

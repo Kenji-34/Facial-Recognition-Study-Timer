@@ -40,11 +40,20 @@ public class TextToSpeechController {
     }
 
     public static void speak(String message, String voiceType, String rate, String volume) {
+        System.setProperty("freetts.voices",
+                "com.sun.speech.freetts.en.us.cmu_us_kal.KevinVoiceDirectory");
+
         Voice voice = voiceManager.getVoice(voiceType);
         if (voice == null) {
-            System.err.println("Cannot find voice: kevin16");
-            System.exit(1);
+            System.err.println("Cannot find voice: " + voiceType);
+            return;
         }
+
+            voice.allocate();
+            voice.setRate(Integer.parseInt(rate));
+            voice.setVolume(Integer.parseInt(volume));
+            voice.speak(message);
+            voice.deallocate();
 
         // allocate the resources for the voice
         voice.allocate();
