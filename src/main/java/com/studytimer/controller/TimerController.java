@@ -516,6 +516,7 @@ public class TimerController {
             countdownHours = 0;
             countdownMinutes = 0;
             stopCamera(); // stop camera before logging out
+            speak("Log out");
             studytimerapp.switchScene("login-user.fxml");
         } catch (Exception e) {
             System.out.println("Could not log out: " + e.getMessage());
