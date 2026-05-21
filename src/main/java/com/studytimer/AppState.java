@@ -12,7 +12,9 @@ public class AppState {
     // Settings
     private String language;
     private String textSize;
-    private String voiceControl;
+    private String voice = "kevin16";
+    private String rate = "140";
+    private String volume = "5";
     private String colourBlindness;
 
     // Timer state - keep track when switching scenes
@@ -47,7 +49,9 @@ public class AppState {
         UserSettings settings = settingsDAO.getByUsername(username);
         language = settings.getLanguage();
         textSize = settings.getTextSize();
-        voiceControl = settings.getVoiceControl();
+        voice = settings.getVoiceControl();
+        rate = "140";
+        volume = "5";
         colourBlindness = settings.getColourBlindness();
 
         // Apply loaded settings to colour and text size banks
@@ -57,14 +61,16 @@ public class AppState {
 
     // Saves all current settings to the database
     public void saveSettingsToDatabase() {
-        settingsDAO.save(username, language, textSize, voiceControl, colourBlindness);
+        settingsDAO.save(username, language, textSize, voice, colourBlindness);
     }
 
     public String getUsername() { return username; }
 
     public String getLanguage() { return language; }
     public String getTextSize() { return textSize; }
-    public String getVoiceControl() { return voiceControl; }
+    public String getVoice() { return voice; }
+    public String getRate() { return rate; }
+    public String getVolume() { return volume; }
     public String getColourBlindness() { return colourBlindness; }
 
     // Settings setters - save to database on every change
@@ -76,9 +82,14 @@ public class AppState {
             textSize = value;
             saveSettingsToDatabase();
     }
-    public void setVoiceControl(String value) {
-            voiceControl = value;
-            saveSettingsToDatabase();
+    public void setVoice(String value) {
+        voice = value; saveSettingsToDatabase();
+    }
+    public void setRate(String value) {
+        rate = value; saveSettingsToDatabase();
+    }
+    public void setVolume(String value) {
+        volume = value; saveSettingsToDatabase();
     }
     public void setColourBlindness(String value) {
             colourBlindness = value;
