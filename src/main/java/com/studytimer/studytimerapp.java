@@ -1,3 +1,4 @@
+// SAFE COPY; REMOVE IF IT BECOMES USES
 package com.studytimer;
 
 import com.studytimer.controller.*;
