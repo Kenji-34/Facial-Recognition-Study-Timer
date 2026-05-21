@@ -1,8 +1,0 @@
-com\studytimer\user\UserDAOTest.class
-com\studytimer\AppStateSettingsTest$mockUserSettingsDAO.class
-com\studytimer\controller\TimerControllerTest.class
-com\studytimer\controller\KeyboardBindTest.class
-com\studytimer\settings\LanguageManagerTest.class
-com\studytimer\user\UserManagerTest.class
-com\studytimer\database\DatabaseConnectionTest.class
-com\studytimer\AppStateSettingsTest.class

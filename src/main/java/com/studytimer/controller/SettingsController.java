@@ -1,5 +1,6 @@
 package com.studytimer.controller;
 
+import com.studytimer.speech.TextToSpeechController;
 import com.studytimer.studytimerapp;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
@@ -28,8 +29,10 @@ public class SettingsController {
 
     @FXML private ChoiceBox<String> languageBox;
     @FXML private ChoiceBox<String> textSizeBox;
-    @FXML private ChoiceBox<String> voiceControlBox;
     @FXML private ChoiceBox<String> colourBlindnessBox;
+    @FXML private ChoiceBox<String> voiceBox;
+    @FXML private ChoiceBox<String> rateBox;
+    @FXML private ChoiceBox<String> volumeBox;
 
     private int focusedIndex = 0;
     private ChoiceBox<String>[] controls;
@@ -46,10 +49,15 @@ public class SettingsController {
                 "Medium",
                 "Large"
         );
-        voiceControlBox.getItems().addAll(
-                "On",
-                "Off"
-        );
+
+        voiceBox.getItems().addAll(TextToSpeechController.getVoices());
+        rateBox.getItems().addAll(TextToSpeechController.getSpeedRates());
+        volumeBox.getItems().addAll(TextToSpeechController.getVolumeLevels());
+
+        voiceBox.setValue(voiceBox.getItems().get(0));
+        rateBox.setValue(rateBox.getItems().get(0));
+        volumeBox.setValue(volumeBox.getItems().get(0));
+
         colourBlindnessBox.getItems().addAll(
                 "None",
                 "Deuteranopia",
@@ -59,7 +67,9 @@ public class SettingsController {
         // Load saved settings from current user AppState
         languageBox.getSelectionModel().select(studytimerapp.getCurrentUser().getLanguage());
         textSizeBox.getSelectionModel().select(studytimerapp.getCurrentUser().getTextSize());
-        voiceControlBox.getSelectionModel().select(studytimerapp.getCurrentUser().getVoiceControl());
+        voiceBox.getSelectionModel().select(studytimerapp.getCurrentUser().getVoice());
+        rateBox.getSelectionModel().select(studytimerapp.getCurrentUser().getRate());
+        volumeBox.getSelectionModel().select(studytimerapp.getCurrentUser().getVolume());
         colourBlindnessBox.getSelectionModel().select(studytimerapp.getCurrentUser().getColourBlindness());
 
         //Update current user's AppState and save to database
@@ -74,11 +84,16 @@ public class SettingsController {
                     studytimerapp.getCurrentUser().applyTextSize(newSetting);
                 }
         );
-        voiceControlBox.getSelectionModel().selectedItemProperty().addListener(
-                (observable, oldSetting, newSetting) -> {
-                    studytimerapp.getCurrentUser().setVoiceControl(newSetting);
-                }
-        );
+
+        voiceBox.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> studytimerapp.getCurrentUser().setVoice(newVal));
+
+        rateBox.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> studytimerapp.getCurrentUser().setRate(newVal));
+
+        volumeBox.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> studytimerapp.getCurrentUser().setVolume(newVal));
+
         colourBlindnessBox.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldSetting, newSetting) -> {
                     studytimerapp.getCurrentUser().setColourBlindness(newSetting);
@@ -89,7 +104,9 @@ public class SettingsController {
         controls = new ChoiceBox[] {
                 languageBox,
                 textSizeBox,
-                voiceControlBox,
+                voiceBox,
+                rateBox,
+                volumeBox,
                 colourBlindnessBox
         };
 

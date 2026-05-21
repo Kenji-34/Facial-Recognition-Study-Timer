@@ -56,12 +56,26 @@
             <ChoiceBox fx:id="textSizeBox" prefHeight="54" prefWidth="280" style="-fx-background-color: #111827; -fx-mark-color: #FFFFFF; -fx-font-size: 20px; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;" />
          </HBox>
 
-         <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #1F2937; -fx-background-radius: 12; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 12;">
-            <padding><Insets bottom="22" left="28" right="28" top="22" /></padding>
-            <Label style="-fx-font-size: 26px; -fx-font-weight: 800;" text="Voice Control" textFill="#FFFFFF" />
-            <Region HBox.hgrow="ALWAYS" />
-            <ChoiceBox fx:id="voiceControlBox" prefHeight="54" prefWidth="280" style="-fx-background-color: #111827; -fx-mark-color: #FFFFFF; -fx-font-size: 20px; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;" />
-         </HBox>
+          <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #1F2937; -fx-background-radius: 12; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 12;">
+              <padding><Insets bottom="22" left="28" right="28" top="22" /></padding>
+              <Label style="-fx-font-size: 26px; -fx-font-weight: 800;" text="Voice" textFill="#FFFFFF" />
+              <Region HBox.hgrow="ALWAYS" />
+              <ChoiceBox fx:id="voiceBox" prefHeight="54" prefWidth="280" style="-fx-background-color: #111827; -fx-mark-color: #FFFFFF; -fx-font-size: 20px; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;" />
+          </HBox>
+
+          <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #1F2937; -fx-background-radius: 12; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 12;">
+              <padding><Insets bottom="22" left="28" right="28" top="22" /></padding>
+              <Label style="-fx-font-size: 26px; -fx-font-weight: 800;" text="Rate" textFill="#FFFFFF" />
+              <Region HBox.hgrow="ALWAYS" />
+              <ChoiceBox fx:id="rateBox" prefHeight="54" prefWidth="280" style="-fx-background-color: #111827; -fx-mark-color: #FFFFFF; -fx-font-size: 20px; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;" />
+          </HBox>
+
+          <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #1F2937; -fx-background-radius: 12; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 12;">
+              <padding><Insets bottom="22" left="28" right="28" top="22" /></padding>
+              <Label style="-fx-font-size: 26px; -fx-font-weight: 800;" text="Volume" textFill="#FFFFFF" />
+              <Region HBox.hgrow="ALWAYS" />
+              <ChoiceBox fx:id="volumeBox" prefHeight="54" prefWidth="280" style="-fx-background-color: #111827; -fx-mark-color: #FFFFFF; -fx-font-size: 20px; -fx-background-radius: 10; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 10;" />
+          </HBox>
 
          <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #1F2937; -fx-background-radius: 12; -fx-border-color: #FFFFFF; -fx-border-width: 2; -fx-border-radius: 12;">
             <padding><Insets bottom="22" left="28" right="28" top="22" /></padding>
