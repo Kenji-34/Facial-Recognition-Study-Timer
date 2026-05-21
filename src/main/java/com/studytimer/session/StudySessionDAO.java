@@ -84,9 +84,9 @@ public class StudySessionDAO {
                 rs.getInt("id"),
                 rs.getInt("user_id"),
                 rs.getInt("duration"),
+                rs.getString("timestamp"),
                 rs.getInt("interruptions"),
-                rs.getDouble("efficiency"),
-                rs.getString("timestamp")
+                rs.getDouble("efficiency")
         );
     }
 }

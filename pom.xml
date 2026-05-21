@@ -16,13 +16,6 @@
         <maven.compiler.target>21</maven.compiler.target>
     </properties>
 
-    <repositories>
-        <repository>
-            <id>central</id>
-            <url>https://repo1.maven.org/maven2</url>
-        </repository>
-    </repositories>
-
     <dependencies>
         <!-- JavaFX -->
         <dependency>
@@ -50,6 +43,14 @@
             <version>1.5.10</version>
         </dependency>
 
+        <!-- FreeTTS -->
+        <dependency>
+            <groupId>net.sf.sociaal</groupId>
+            <artifactId>freetts</artifactId>
+            <version>1.2.2</version>
+            <scope>compile</scope>
+        </dependency>
+
         <!-- JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -72,7 +73,7 @@
                 </configuration>
             </plugin>
 
-            <!-- Required for running JUnit 5 tests -->
+            <!-- ✅ Required for running JUnit 5 tests -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
