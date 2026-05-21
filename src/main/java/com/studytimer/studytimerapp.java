@@ -11,6 +11,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
+import com.studytimer.speech.TextToSpeechGui;
 
 /**
  * Main application entry point for the Study Timer application.
@@ -52,6 +53,19 @@ public class studytimerapp extends Application {
         switchScene("login-user.fxml");
         stage.setTitle("Study Timer");
         stage.show();
+    }
+
+    // Testing TTS Page use esc key on timer page to access
+    public static void switchToTTS() throws Exception {
+        TextToSpeechGui ttsGui = new TextToSpeechGui();
+        Scene scene = ttsGui.createScene();
+        scene.getStylesheets().add(
+                studytimerapp.class.getResource("/com/studytimer/speak.png").toExternalForm()
+        );
+        scene.getStylesheets().add(
+                studytimerapp.class.getResource("/com/studytimer/style.css").toExternalForm()
+        );
+        primaryStage.setScene(scene);
     }
 
     public static void switchScene(String fxml) throws Exception {
@@ -118,6 +132,7 @@ public class studytimerapp extends Application {
                 if (event.getCode() == javafx.scene.input.KeyCode.ENTER) {
                     try {
                         loginController.loginBind();
+                        //studytimerapp.switchToTTS(); //uncomment this and comment login bind to test tts
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
