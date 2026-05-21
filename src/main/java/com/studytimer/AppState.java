@@ -35,6 +35,13 @@ public class AppState {
     private double endSessionButtonSize = 30;
     private double settingsButtonSize = 30;
 
+    // Audio Feedback State - Checks if it is turned off/on
+    private boolean audioFeedback = true;
+    // Boolean to check if audio feedback is enabled or disabled
+    public boolean isAudioFeedback() { return audioFeedback; }
+    // Sets audio feedback on/off when toggle button is clicked
+    public void setAudioFeedback(boolean value) { audioFeedback = value; }
+
     // Loads settings on login
     public AppState(String username) {
         this(username, new UserSettingsDAO());
@@ -65,7 +72,6 @@ public class AppState {
     }
 
     public String getUsername() { return username; }
-
     public String getLanguage() { return language; }
     public String getTextSize() { return textSize; }
     public String getVoice() { return voice; }

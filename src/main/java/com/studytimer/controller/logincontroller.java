@@ -1,6 +1,7 @@
 package com.studytimer.controller;
 
 import com.studytimer.encrypt.PasswordEncrypt;
+import com.studytimer.speech.TextToSpeechController;
 import com.studytimer.studytimerapp;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -34,6 +35,12 @@ public class logincontroller {
         if (user != null && PasswordEncrypt.verifyPassword(password, user.getPassword())) {
             loginAccepted = true;
             studytimerapp.login(username);
+            new Thread(() -> TextToSpeechController.speak(
+                    "Welcome " + username,
+                    "kevin16",
+                    "140",
+                    "5"
+            )).start();
             studytimerapp.switchScene("timer.fxml");
         } else {
             loginAccepted = false;
