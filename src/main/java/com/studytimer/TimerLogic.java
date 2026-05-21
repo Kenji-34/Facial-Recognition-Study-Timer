@@ -3,6 +3,7 @@ package com.studytimer;
 /**
  * Contains pure timer logic extracted from TimerController.
  * Separated so it can be unit tested without JavaFX dependencies.
+ * Just for tests
  */
 public class TimerLogic {
 
@@ -10,6 +11,7 @@ public class TimerLogic {
     private boolean isRunning = false;
     private boolean manualOverride = false;
     private boolean sessionEnded = false;
+    private boolean sessionStarted = false; // user must explicitly start before face detection auto-starts
     private static final int GRACE_FRAMES = 90;
     private int noDetectionFrameCount = 0;
 
@@ -17,6 +19,7 @@ public class TimerLogic {
         isRunning = true;
         manualOverride = false;
         sessionEnded = false;
+        sessionStarted = true; // user has explicitly started
     }
 
     public void pause() {
@@ -36,6 +39,7 @@ public class TimerLogic {
         sessionEnded = true;
         manualOverride = false;
         isRunning = false;
+        sessionStarted = false; // reset so next session requires explicit start
         elapsedSeconds = 0;
     }
 
@@ -43,9 +47,17 @@ public class TimerLogic {
         if (isRunning) elapsedSeconds++;
     }
 
+    public void setCountdown(int totalSeconds) {
+        elapsedSeconds = totalSeconds;
+        sessionStarted = true; // setting a countdown counts as starting
+        sessionEnded = false;
+        manualOverride = false;
+    }
+
     public boolean handleDetection(boolean humanInFrame) {
         if (sessionEnded) return isRunning;
         if (manualOverride) return isRunning;
+        if (!sessionStarted) return isRunning; // wait for user to start first
 
         if (humanInFrame) {
             noDetectionFrameCount = 0;
@@ -71,5 +83,6 @@ public class TimerLogic {
     public boolean isRunning() { return isRunning; }
     public boolean isSessionEnded() { return sessionEnded; }
     public boolean isManualOverride() { return manualOverride; }
+    public boolean isSessionStarted() { return sessionStarted; }
     public int getElapsedSeconds() { return elapsedSeconds; }
 }

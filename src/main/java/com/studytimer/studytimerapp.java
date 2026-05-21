@@ -1,20 +1,16 @@
 package com.studytimer;
 
 import com.studytimer.controller.*;
-import com.studytimer.user.User;
+import com.studytimer.session.StudySessionDAO;
 import com.studytimer.user.UserDAO;
 import com.studytimer.user.UserSettingsDAO;
-import com.studytimer.speech.TextToSpeechGui;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-
-// Imports needed for keyboard controls
-
-import java.security.Key;
-import java.sql.Time;
 
 /**
  * Main application entry point for the Study Timer application.
@@ -26,56 +22,36 @@ import java.sql.Time;
  * individual controllers.
  * </p>
  */
-
 public class studytimerapp extends Application {
+
     private static AppState currentUser;
 
-    private static User loggedInUser;
-
-    public static AppState getCurrentUser() {
-        return currentUser;
-    }
+    public static AppState getCurrentUser() { return currentUser; }
 
     public static void login(String username) {
         currentUser = new AppState(username);
     }
 
-    public static void setLoggedInUser(User user) {
-        loggedInUser = user;
-    }
-
-    public static User getLoggedInUser() {
-        return loggedInUser;
-    }
     public static Stage primaryStage;
 
     @Override
     public void start(Stage stage) throws Exception {
         primaryStage = stage;
 
-        // Initialize database
         UserDAO userDAO = new UserDAO();
         userDAO.createTable();
 
         UserSettingsDAO userSettingsDAO = new UserSettingsDAO();
         userSettingsDAO.createTable();
 
+        StudySessionDAO studySessionDAO = new StudySessionDAO();
+        studySessionDAO.createTable();
+
+        primaryStage.setMaximized(true);
+
         switchScene("login-user.fxml");
         stage.setTitle("Study Timer");
         stage.show();
-    }
-
-    // Testing TTS Page use esc key on timer page to access
-    public static void switchToTTS() throws Exception {
-        TextToSpeechGui ttsGui = new TextToSpeechGui();
-        Scene scene = ttsGui.createScene();
-        scene.getStylesheets().add(
-                studytimerapp.class.getResource("/com/studytimer/speak.png").toExternalForm()
-        );
-        scene.getStylesheets().add(
-                studytimerapp.class.getResource("/com/studytimer/style.css").toExternalForm()
-        );
-        primaryStage.setScene(scene);
     }
 
     public static void switchScene(String fxml) throws Exception {
@@ -84,70 +60,84 @@ public class studytimerapp extends Application {
                 studytimerapp.class.getResource("/com/studytimer/" + fxml)
         );
 
-        Scene scene = new Scene(loader.load());
-
-
+        Parent root = loader.load();
         Object controller = loader.getController();
 
-        //Keybinds for Study timer
-        if (controller instanceof TimerController KeyController) {
-            System.out.println("Keyboard handler attached");
+        Scene scene = primaryStage.getScene();
+        if (scene == null) {
+            scene = new Scene(root);
+            primaryStage.setScene(scene);
+        } else {
+            scene.setRoot(root);
+        }
+
+        if (root instanceof javafx.scene.layout.Region region) {
+            region.prefWidthProperty().bind(scene.widthProperty());
+            region.prefHeightProperty().bind(scene.heightProperty());
+        }
+
+        // Auto scale all scenes
+        final Parent finalRoot = root;
+        final Scene finalScene = scene;
+        Platform.runLater(() -> {
+            double scaleX = finalScene.getWidth() / 1920.0;
+            double scaleY = finalScene.getHeight() / 1080.0;
+            double scale = Math.min(scaleX, scaleY);
+            finalRoot.setScaleX(scale);
+            finalRoot.setScaleY(scale);
+
+            finalScene.widthProperty().addListener((obs, oldVal, newVal) -> {
+                double sx = newVal.doubleValue() / 1920.0;
+                double sy = finalScene.getHeight() / 1080.0;
+                finalRoot.setScaleX(Math.min(sx, sy));
+                finalRoot.setScaleY(Math.min(sx, sy));
+            });
+
+            finalScene.heightProperty().addListener((obs, oldVal, newVal) -> {
+                double sx = finalScene.getWidth() / 1920.0;
+                double sy = newVal.doubleValue() / 1080.0;
+                finalRoot.setScaleX(Math.min(sx, sy));
+                finalRoot.setScaleY(Math.min(sx, sy));
+            });
+        });
+
+        scene.setOnKeyPressed(null);
+
+        if (controller instanceof TimerController keyController) {
             scene.setOnKeyPressed((KeyEvent event) -> {
                 switch (event.getCode()) {
-                    case P -> KeyController.SettingsKey();
-                    case SPACE -> KeyController.PausePlayKey();
-                    case ESCAPE -> KeyController.EndKey();
+                    case P -> keyController.SettingsKey();
+                    case SPACE -> keyController.PausePlayKey();
+                    case ESCAPE -> keyController.EndKey();
                 }
             });
-        }
-
-        //Keybinds for Settings
-        else if (controller instanceof SettingsController settingsController) {
-            System.out.println("Keyboard handler attached");
-            scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
-                settingsController.handleArrowKey(event);
-            });
-        }
-
-        else if (controller instanceof logincontroller LoginController){
-            System.out.println("Keyboard handler attached");
+        } else if (controller instanceof SettingsController settingsController) {
+            scene.addEventFilter(KeyEvent.KEY_PRESSED, settingsController::handleArrowKey);
+        } else if (controller instanceof logincontroller loginController) {
             scene.setOnKeyPressed((KeyEvent event) -> {
-                switch (event.getCode()) {
-                    case ENTER-> {
-                        try {
-                            //LoginController.loginBind();
-                            studytimerapp.switchToTTS();
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
+                if (event.getCode() == javafx.scene.input.KeyCode.ENTER) {
+                    try {
+                        loginController.loginBind();
+                    } catch (Exception e) {
+                        e.printStackTrace();
                     }
                 }
             });
-        }
-
-        else if (controller instanceof createusercontroller createUserController){
-            System.out.println("Keyboard handler attached");
+        } else if (controller instanceof createusercontroller createUserController) {
             scene.setOnKeyPressed((KeyEvent event) -> {
-                switch (event.getCode()) {
-                    case ENTER -> {
-                        createUserController.createUserBind();
-                    }
+                if (event.getCode() == javafx.scene.input.KeyCode.ENTER) {
+                    createUserController.createUserBind();
+                }
+            });
+        } else if (controller instanceof resetpasswordcontroller resetPasswordController) {
+            scene.setOnKeyPressed((KeyEvent event) -> {
+                if (event.getCode() == javafx.scene.input.KeyCode.ENTER) {
+                    resetPasswordController.resetPasswordBind();
                 }
             });
         }
 
-        else if (controller instanceof resetpasswordcontroller resetPasswordController){
-            System.out.println("Keyboard handler attached");
-            scene.setOnKeyPressed((KeyEvent event) -> {
-                switch (event.getCode()) {
-                    case ENTER -> {
-                        resetPasswordController.resetPasswordBind();
-                    }
-                }
-            });
-        }
-
-        primaryStage.setScene(scene);
+        scene.setFill(javafx.scene.paint.Color.web("#0A0E1F"));
         scene.getRoot().requestFocus();
     }
 

@@ -51,7 +51,7 @@
             <scope>compile</scope>
         </dependency>
 
-        <!-- ✅ JUnit 5 (THIS FIXES YOUR ERROR) -->
+        <!-- JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

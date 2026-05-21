@@ -86,7 +86,8 @@ public class TimerControllerTest {
 
     @Test
     void faceDetectionStartsTimer() {
-        // Timer should start when face is detected
+        // Timer should start when face is detected after session has been started
+        logic.start(); // user must press start first
         logic.handleDetection(true);
         assertTrue(logic.isRunning());
     }

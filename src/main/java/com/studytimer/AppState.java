@@ -29,7 +29,7 @@ public class AppState {
     // Text size bank
     private double statusLabelSize = 32;
     private double startPauseButtonSize = 26;
-    private double timerLabelSize = 35;
+    private double timerLabelSize = 90;
     private double endSessionButtonSize = 30;
     private double settingsButtonSize = 30;
 
@@ -153,7 +153,7 @@ public class AppState {
             default -> {
                 statusLabelSize = 32;
                 startPauseButtonSize = 26;
-                timerLabelSize = 35;
+                timerLabelSize = 90;
                 endSessionButtonSize = 30;
                 settingsButtonSize = 30;
             }
