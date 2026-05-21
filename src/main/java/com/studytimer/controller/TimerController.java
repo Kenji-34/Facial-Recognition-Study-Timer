@@ -80,7 +80,14 @@ public class TimerController {
                     saveSessionToDatabase();
                     statusLabel.setText("Time's Up! Take a break!");
                     statusLabel.setTextFill(Color.RED);
+                    speak("Time's Up! Take a break!");
                 }
+                // Plays audio at remaining 5min/15min/30min/1hr intervals
+                if (elapsedSeconds == 3600) speak("1 hour remaining");
+                if (elapsedSeconds == 1800) speak("30 minutes remaining");
+                if (elapsedSeconds == 900)  speak("15 minutes remaining");
+                if (elapsedSeconds == 300)  speak("5 minutes remaining");
+
             } else {
                 elapsedSeconds++;
             }
