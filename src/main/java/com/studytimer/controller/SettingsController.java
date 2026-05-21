@@ -67,6 +67,9 @@ public class SettingsController {
         // Load saved settings from current user AppState
         languageBox.getSelectionModel().select(studytimerapp.getCurrentUser().getLanguage());
         textSizeBox.getSelectionModel().select(studytimerapp.getCurrentUser().getTextSize());
+        voiceBox.getSelectionModel().select(studytimerapp.getCurrentUser().getVoice());
+        rateBox.getSelectionModel().select(studytimerapp.getCurrentUser().getRate());
+        volumeBox.getSelectionModel().select(studytimerapp.getCurrentUser().getVolume());
         colourBlindnessBox.getSelectionModel().select(studytimerapp.getCurrentUser().getColourBlindness());
 
         //Update current user's AppState and save to database
@@ -81,6 +84,16 @@ public class SettingsController {
                     studytimerapp.getCurrentUser().applyTextSize(newSetting);
                 }
         );
+
+        voiceBox.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> studytimerapp.getCurrentUser().setVoice(newVal));
+
+        rateBox.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> studytimerapp.getCurrentUser().setRate(newVal));
+
+        volumeBox.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> studytimerapp.getCurrentUser().setVolume(newVal));
+
         colourBlindnessBox.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldSetting, newSetting) -> {
                     studytimerapp.getCurrentUser().setColourBlindness(newSetting);
@@ -91,6 +104,9 @@ public class SettingsController {
         controls = new ChoiceBox[] {
                 languageBox,
                 textSizeBox,
+                voiceBox,
+                rateBox,
+                volumeBox,
                 colourBlindnessBox
         };
 
