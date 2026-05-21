@@ -1,6 +1,7 @@
 package com.studytimer.speech;
 
 import com.studytimer.speech.TextToSpeechController;
+import com.studytimer.studytimerapp;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,7 +20,6 @@ public class TextToSpeechGui {
     private static final int APP_HEIGHT = 475;
 
     private TextArea textArea;
-    private ComboBox<String> voices, rates, volumes;
 
     // build gui for TTS
     public Scene createScene() {
@@ -46,20 +46,14 @@ public class TextToSpeechGui {
 
         box.getChildren().add(textAreaPane);
 
-        GridPane settingsPane = createSettingComponents();
-        box.getChildren().add(settingsPane);
-
         Button speakButton = createImageButton();
-        speakButton.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent actionEvent) {
-                String msg = textArea.getText();
-                String voice = voices.getValue();
-                String rate = rates.getValue();
-                String volume = volumes.getValue();
+        speakButton.setOnAction(event -> {
+            String msg = textArea.getText();
+            String voice = studytimerapp.getCurrentUser().getVoice();
+            String rate = studytimerapp.getCurrentUser().getRate();
+            String volume = studytimerapp.getCurrentUser().getVolume();
 
-                TextToSpeechController.speak(msg, voice, rate, volume);
-            }
+            TextToSpeechController.speak(msg, voice, rate, volume);
         });
 
         StackPane speakButtonPane = new StackPane();
@@ -88,58 +82,5 @@ public class TextToSpeechGui {
         imageView.setFitWidth(50);
         button.setGraphic(imageView);
         return button;
-    }
-
-    private GridPane createSettingComponents(){
-        GridPane gridPane = new GridPane();
-        gridPane.setHgap(10);
-        gridPane.setPadding(new Insets(10, 0, 0, 0));
-
-        Label voiceLabel = new Label("Voice");
-        voiceLabel.getStyleClass().add("setting-label");
-
-        Label rateLabel = new Label("Rate");
-        rateLabel.getStyleClass().add("setting-label");
-
-        Label volumeLabel = new Label("Volume");
-        volumeLabel.getStyleClass().add("setting-label");
-
-        gridPane.add(voiceLabel, 0, 0);
-        gridPane.add(rateLabel, 1, 0);
-        gridPane.add(volumeLabel, 2 , 0);
-
-        // center labels
-        GridPane.setHalignment(voiceLabel, HPos.CENTER);
-        GridPane.setHalignment(rateLabel, HPos.CENTER);
-        GridPane.setHalignment(volumeLabel, HPos.CENTER);
-
-        voices = new ComboBox<>();
-        voices.getItems().addAll(
-                TextToSpeechController.getVoices()
-        );
-        voices.setValue(voices.getItems().get(0));
-        voices.getStyleClass().add("setting-combo-box");
-
-        rates = new ComboBox<>();
-        rates.getItems().addAll(
-                TextToSpeechController.getSpeedRates()
-        );
-        rates.setValue(rates.getItems().get(0));
-        rates.getStyleClass().add("setting-combo-box");
-
-        volumes = new ComboBox<>();
-        volumes.getItems().addAll(
-                TextToSpeechController.getVolumeLevels()
-        );
-        volumes.setValue(volumes.getItems().get(0));
-        volumes.getStyleClass().add("setting-combo-box");
-
-        gridPane.add(voices, 0, 1);
-        gridPane.add(rates, 1, 1);
-        gridPane.add(volumes, 2 , 1);
-
-        gridPane.setAlignment(Pos.CENTER);
-
-        return gridPane;
     }
 }

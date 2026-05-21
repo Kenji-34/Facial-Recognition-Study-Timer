@@ -1,5 +1,6 @@
 package com.studytimer.controller;
 
+import com.studytimer.speech.TextToSpeechController;
 import com.studytimer.studytimerapp;
 import com.studytimer.session.StudySession;
 import com.studytimer.session.StudySessionDAO;
@@ -112,6 +113,13 @@ public class TimerController {
                 rootPane.setScaleY(Math.min(sx, sy));
             });
         });
+    }
+
+    private void speak(String message) {
+        String voice = studytimerapp.getCurrentUser().getVoice();
+        String rate = studytimerapp.getCurrentUser().getRate();
+        String volume = studytimerapp.getCurrentUser().getVolume();
+        new Thread(() -> TextToSpeechController.speak(message, voice, rate, volume)).start();
     }
 
     private void startCamera() {
@@ -235,6 +243,7 @@ public class TimerController {
                 isRunning = true;
                 statusLabel.setText("Session Running");
                 statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
+                speak("Session Running");
             }
         } else {
             noDetectionFrameCount++;
@@ -244,6 +253,7 @@ public class TimerController {
                 interruptionCount++;
                 statusLabel.setText("Session Paused - Away from desk");
                 statusLabel.setTextFill(studytimerapp.getCurrentUser().getOrangeColour());
+                speak("Session Paused");
             }
         }
     }
@@ -269,10 +279,12 @@ public class TimerController {
             manualOverride = true;
             if (statusLabel != null) statusLabel.setText("Session Paused");
             if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getOrangeColour());
+            speak("Session Paused");
         } else {
             manualOverride = false;
             if (statusLabel != null) statusLabel.setText("Session Running");
             if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
+            speak("Session Running");
         }
     }
 
@@ -304,6 +316,7 @@ public class TimerController {
 
         if (timerLabel != null) updateTimerLabel();
         if (statusLabel != null) statusLabel.setText("Session Ended");
+        speak("Session Ended");
         if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getRedColour());
     }
 
