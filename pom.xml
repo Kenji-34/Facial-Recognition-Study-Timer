@@ -73,7 +73,7 @@
                 </configuration>
             </plugin>
 
-            <!-- ✅ Required for running JUnit 5 tests -->
+            <!-- Required for running JUnit 5 tests -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>

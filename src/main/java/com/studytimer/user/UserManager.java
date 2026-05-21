@@ -1,5 +1,7 @@
 package com.studytimer.user;
 
+import com.studytimer.encrypt.PasswordEncrypt;
+
 public class UserManager {
     private UserDAO userDAO;
 
@@ -20,7 +22,7 @@ public class UserManager {
             return false;
         }
 
-        userDAO.insert(new User(name, password));
+        userDAO.insert(new User(name, PasswordEncrypt.hashPassword(password)));
         return true;
     }
 
@@ -31,7 +33,7 @@ public class UserManager {
             return null;
         }
 
-        if (user.getPassword().equals(password)) {
+        if (PasswordEncrypt.verifyPassword(password, user.getPassword())) {
             return user;
         }
 
