@@ -76,7 +76,9 @@
                <Font name="System Bold" size="47.0" />
             </font>
          </Button>
-         <ToggleButton mnemonicParsing="false" prefHeight="158.0" prefWidth="293.0" style="-fx-background-radius: 30;" text="AUDIO FEEDBACK" textAlignment="CENTER" wrapText="true">
+            <ToggleButton fx:id="audioFeedbackButton" mnemonicParsing="false" prefHeight="158.0" prefWidth="293.0"
+                          style="-fx-background-radius: 30;" text="AUDIO FEEDBACK"
+                          textAlignment="CENTER" wrapText="true" onAction="#onAudioFeedback">
             <font>
                <Font name="System Bold" size="33.0" />
             </font>

@@ -10,6 +10,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -31,6 +32,7 @@ public class TimerController {
     @FXML private ImageView cameraView;
     @FXML private Button manualToggleButton;
     @FXML private Button endSessionButton;
+    @FXML private ToggleButton audioFeedbackButton;
     @FXML private Button settingsButton;
     @FXML private Button hoursUpButton;
     @FXML private Button hoursDownButton;
@@ -116,6 +118,7 @@ public class TimerController {
     }
 
     private void speak(String message) {
+        if (!studytimerapp.getCurrentUser().isAudioFeedback()) return;
         String voice = studytimerapp.getCurrentUser().getVoice();
         String rate = studytimerapp.getCurrentUser().getRate();
         String volume = studytimerapp.getCurrentUser().getVolume();
@@ -272,7 +275,7 @@ public class TimerController {
             if (statusLabel != null) statusLabel.setTextFill(studytimerapp.getCurrentUser().getGreenColour());
             speak("Session Running");
             return;
-        }   
+        }
 
         if (isRunning) {
             if (sessionTimer != null) sessionTimer.pause();
@@ -383,6 +386,12 @@ public class TimerController {
         } catch (Exception e) {
             System.out.println("Could not open session history: " + e.getMessage());
         }
+    }
+
+    @FXML
+    public void onAudioFeedback() {
+        boolean enabled = audioFeedbackButton.isSelected();
+        studytimerapp.getCurrentUser().setAudioFeedback(enabled);
     }
 
     @FXML

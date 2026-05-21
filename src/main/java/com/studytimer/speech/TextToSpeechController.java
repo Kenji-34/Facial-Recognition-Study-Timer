@@ -49,6 +49,10 @@ public class TextToSpeechController {
             return;
         }
 
+        if (voice.isLoaded()) {
+            voice.deallocate();
+        }
+
             voice.allocate();
             voice.setRate(Integer.parseInt(rate));
             voice.setVolume(Integer.parseInt(volume));
