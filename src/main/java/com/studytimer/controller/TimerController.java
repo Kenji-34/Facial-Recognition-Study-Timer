@@ -64,6 +64,9 @@ public class TimerController {
         elapsedSeconds = studytimerapp.getCurrentUser().getElapsedSeconds();
         updateTimerLabel();
 
+        // initializes the audio feedback button as blue to match default state
+        audioFeedbackButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");
+
         sessionTimer = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
             if (countdownMode) {
                 elapsedSeconds--;
@@ -392,6 +395,13 @@ public class TimerController {
     public void onAudioFeedback() {
         boolean enabled = audioFeedbackButton.isSelected();
         studytimerapp.getCurrentUser().setAudioFeedback(enabled);
+
+        if (enabled) {
+            audioFeedbackButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");
+        } else {
+            audioFeedbackButton.setStyle("-fx-background-color: crimson; -fx-background-radius: 30;");
+        }
+
     }
 
     @FXML
