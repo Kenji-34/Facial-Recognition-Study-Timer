@@ -1,6 +1,6 @@
 package com.studytimer.user;
 
-
+import com.studytimer.encrypt.PasswordEncrypt;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.sql.Connection;
@@ -25,7 +25,7 @@ public class UserDAOTest {
         assertTrue(result, "Password reset should succeed for existing user");
 
         User updated = userDAO.getByName("resetuser");
-        assertEquals("newpassword", updated.getPassword(), "Password should be updated in database");
+        assertTrue(PasswordEncrypt.verifyPassword("newpassword", updated.getPassword()), "Password should be updated in database");
     }
 
     @Test
