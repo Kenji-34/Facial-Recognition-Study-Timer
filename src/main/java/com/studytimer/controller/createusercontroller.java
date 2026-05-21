@@ -1,5 +1,6 @@
 package com.studytimer.controller;
 
+import com.studytimer.encrypt.PasswordEncrypt;
 import com.studytimer.studytimerapp;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -34,7 +35,7 @@ public class createusercontroller {
             return;
         }
 
-        User newUser = new User(username, password);
+        User newUser = new User(username, PasswordEncrypt.hashPassword(password));
         userDAO.insert(newUser);
 
         // Insert default settings row for the new user

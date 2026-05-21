@@ -1,6 +1,7 @@
 package com.studytimer.user;
 
 import com.studytimer.database.DatabaseConnection;
+import com.studytimer.encrypt.PasswordEncrypt;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -120,7 +121,7 @@ public class UserDAO {
         }
         String sql = "UPDATE users SET password = ? WHERE name = ?";
         try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
-            stmt.setString(1, newPassword);
+            stmt.setString(1, PasswordEncrypt.hashPassword(newPassword));
             stmt.setString(2, name);
             stmt.executeUpdate();
             return true;

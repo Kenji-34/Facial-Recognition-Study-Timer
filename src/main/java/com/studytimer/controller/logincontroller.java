@@ -1,5 +1,6 @@
 package com.studytimer.controller;
 
+import com.studytimer.encrypt.PasswordEncrypt;
 import com.studytimer.studytimerapp;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -30,7 +31,7 @@ public class logincontroller {
 
         User user = userDAO.getByName(username);
 
-        if (user != null && user.getPassword().equals(password)) {
+        if (user != null && PasswordEncrypt.verifyPassword(password, user.getPassword())) {
             loginAccepted = true;
             studytimerapp.login(username);
             studytimerapp.switchScene("timer.fxml");
