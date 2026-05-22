@@ -1,6 +1,7 @@
 package com.studytimer.controller;
 
 import com.studytimer.audio.MusicPlayer;
+import java.net.URL;
 import com.studytimer.speech.TextToSpeechController;
 import com.studytimer.studytimerapp;
 import com.studytimer.session.StudySession;
@@ -446,9 +447,18 @@ public class TimerController {
 
         if (hide) {
             hideUIButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");
+            URL imageUrl = getClass().getResource("/com/studytimer/background/studytimerbackground.jpg");
+            System.out.println("Image URL: " + imageUrl);
+            if (imageUrl != null) {
+                rootPane.setStyle("-fx-background-image: url('" + imageUrl.toExternalForm() + "'); " +
+                        "-fx-background-size: cover; " +
+                        "-fx-background-position: center;");
+            }
         } else {
             hideUIButton.setStyle("-fx-background-color: crimson; -fx-background-radius: 30;");
-        }}
+            rootPane.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #050816 0%, #0A0E1F 50%, #0F0524 100%);");
+        }
+    }
 
 
     @FXML
