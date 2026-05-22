@@ -1,5 +1,7 @@
 package com.studytimer.controller;
 
+import com.studytimer.audio.MusicPlayer;
+import java.net.URL;
 import com.studytimer.speech.TextToSpeechController;
 import com.studytimer.studytimerapp;
 import com.studytimer.session.StudySession;
@@ -34,10 +36,14 @@ public class TimerController {
     @FXML private Button endSessionButton;
     @FXML private ToggleButton audioFeedbackButton;
     @FXML private Button settingsButton;
+    @FXML private ToggleButton musicToggleButton;
+    @FXML private ToggleButton hideUIButton;
+    @FXML private Button historyButton;
     @FXML private Button hoursUpButton;
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
     @FXML private Button minutesDownButton;
+    @FXML private Button logoutButton;
     @FXML private javafx.scene.layout.StackPane rootPane;
 
     private int countdownHours = 0;
@@ -66,6 +72,8 @@ public class TimerController {
 
         // initializes the audio feedback button as blue to match default state
         audioFeedbackButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");
+        // Initializes specific Lo-Fi audio
+        MusicPlayer.load("/com/studytimer/audio/sonican-lo-fi-background-music-loop-calm-study-462843.mp3");
 
         sessionTimer = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
             if (countdownMode) {
@@ -410,6 +418,50 @@ public class TimerController {
         }
 
     }
+
+    @FXML
+    public void onMusicToggle() {
+        if (musicToggleButton.isSelected()) {
+            MusicPlayer.play();
+            musicToggleButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");
+        } else {
+            MusicPlayer.pause();
+            musicToggleButton.setStyle("-fx-background-color: crimson; -fx-background-radius: 30;");
+        }
+    }
+
+    @FXML
+    public void onHideUI() {
+        boolean hide = hideUIButton.isSelected();
+
+        // Hides these buttons when hide button is toggled
+        manualToggleButton.setVisible(!hide);
+        endSessionButton.setVisible(!hide);
+        settingsButton.setVisible(!hide);
+        audioFeedbackButton.setVisible(!hide);
+        musicToggleButton.setVisible(!hide);
+        historyButton.setVisible(!hide);
+        hoursUpButton.setVisible(!hide);
+        hoursDownButton.setVisible(!hide);
+        minutesUpButton.setVisible(!hide);
+        minutesDownButton.setVisible(!hide);
+        logoutButton.setVisible(!hide);
+
+        if (hide) {
+            hideUIButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");
+            URL imageUrl = getClass().getResource("/com/studytimer/background/studytimerbackground.jpg");
+            System.out.println("Image URL: " + imageUrl);
+            if (imageUrl != null) {
+                rootPane.setStyle("-fx-background-image: url('" + imageUrl.toExternalForm() + "'); " +
+                        "-fx-background-size: cover; " +
+                        "-fx-background-position: center;");
+            }
+        } else {
+            hideUIButton.setStyle("-fx-background-color: crimson; -fx-background-radius: 30;");
+            rootPane.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #050816 0%, #0A0E1F 50%, #0F0524 100%);");
+        }
+    }
+
 
     @FXML
     public void onHoursUp() {

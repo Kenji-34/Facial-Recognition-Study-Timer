@@ -71,11 +71,11 @@
                <Font name="System Bold" size="65.0" />
             </font>
             </Button>
-         <Button fx:id="endSessionButton" mnemonicParsing="false" onAction="#onEndSession" prefHeight="160.0" prefWidth="524.0" style="-fx-background-color: crimson; -fx-background-radius: 15;" text="■   END SESSION">
-            <font>
-               <Font name="System Bold" size="47.0" />
-            </font>
-         </Button>
+            <Button fx:id="endSessionButton" mnemonicParsing="false" onAction="#onEndSession" prefHeight="160.0" prefWidth="524.0" style="-fx-background-color: crimson; -fx-background-radius: 15;" text="■   END SESSION">
+                <font>
+                    <Font name="System Bold" size="47.0" />
+                </font>
+            </Button>
             <ToggleButton fx:id="audioFeedbackButton" mnemonicParsing="false" prefHeight="158.0" prefWidth="293.0"
                           style="-fx-background-radius: 30;" text="AUDIO FEEDBACK"
                           textAlignment="CENTER" wrapText="true" onAction="#onAudioFeedback">
@@ -83,6 +83,24 @@
                <Font name="System Bold" size="33.0" />
             </font>
          </ToggleButton>
+            <ToggleButton fx:id="musicToggleButton" mnemonicParsing="false"
+                          prefHeight="158.0" prefWidth="293.0"
+                          style="-fx-background-color: crimson; -fx-background-radius: 30;"
+                          text="🎵 MUSIC" onAction="#onMusicToggle"
+                          textAlignment="CENTER" wrapText="true">
+                <font>
+                    <Font name="System Bold" size="33.0" />
+                </font>
+            </ToggleButton>
+            <ToggleButton fx:id="hideUIButton" mnemonicParsing="false"
+                          prefHeight="158.0" prefWidth="293.0"
+                          style="-fx-background-color: crimson; -fx-background-radius: 30;"
+                          text="👁 HIDE UI" onAction="#onHideUI"
+                          textAlignment="CENTER" wrapText="true">
+                <font>
+                    <Font name="System Bold" size="33.0" />
+                </font>
+            </ToggleButton>
         </HBox>
 
         <HBox spacing="18" GridPane.columnSpan="2" GridPane.rowIndex="3">
@@ -99,7 +117,7 @@
             <effect>
                <Blend />
             </effect></Button>
-            <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onLogout" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="⎋  LOG OUT" HBox.hgrow="ALWAYS">
+            <Button fx:id="logoutButton" maxHeight="Infinity" maxWidth="Infinity" onAction="#onLogout" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="⎋  LOG OUT" HBox.hgrow="ALWAYS">
             <effect>
                <Blend />
             </effect></Button>
