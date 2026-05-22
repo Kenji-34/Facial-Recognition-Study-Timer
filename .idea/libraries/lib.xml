@@ -2,6 +2,8 @@
   <library name="lib">
     <CLASSES>
       <root url="file://$USER_HOME$/Downloads/openjfx-21.0.11_windows-x64_bin-sdk/javafx-sdk-21.0.11/lib" />
+      <root url="jar://$USER_HOME$/Downloads/openjfx-21.0.11_windows-x64_bin-sdk.zip!/" />
+      <root url="jar://$USER_HOME$/Downloads/JavaFX_plugin_1.0.4.zip!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
