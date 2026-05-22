@@ -1,5 +1,6 @@
 package com.studytimer.controller;
 
+import com.studytimer.audio.MusicPlayer;
 import com.studytimer.speech.TextToSpeechController;
 import com.studytimer.studytimerapp;
 import com.studytimer.session.StudySession;
@@ -34,6 +35,7 @@ public class TimerController {
     @FXML private Button endSessionButton;
     @FXML private ToggleButton audioFeedbackButton;
     @FXML private Button settingsButton;
+    @FXML private ToggleButton musicToggleButton;
     @FXML private Button hoursUpButton;
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
@@ -66,6 +68,8 @@ public class TimerController {
 
         // initializes the audio feedback button as blue to match default state
         audioFeedbackButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");
+        // Initializes specific Lo-Fi audio
+        MusicPlayer.load("/com/studytimer/audio/sonican-lo-fi-background-music-loop-calm-study-462843.mp3");
 
         sessionTimer = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
             if (countdownMode) {
@@ -409,6 +413,17 @@ public class TimerController {
             audioFeedbackButton.setStyle("-fx-background-color: crimson; -fx-background-radius: 30;");
         }
 
+    }
+
+    @FXML
+    public void onMusicToggle() {
+        if (musicToggleButton.isSelected()) {
+            MusicPlayer.play();
+            musicToggleButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");
+        } else {
+            MusicPlayer.pause();
+            musicToggleButton.setStyle("-fx-background-color: crimson; -fx-background-radius: 30;");
+        }
     }
 
     @FXML
