@@ -438,6 +438,8 @@ public class TimerController {
         manualToggleButton.setVisible(!hide);
         endSessionButton.setVisible(!hide);
         settingsButton.setVisible(!hide);
+        audioFeedbackButton.setVisible(!hide);
+        musicToggleButton.setVisible(!hide);
         historyButton.setVisible(!hide);
         hoursUpButton.setVisible(!hide);
         hoursDownButton.setVisible(!hide);

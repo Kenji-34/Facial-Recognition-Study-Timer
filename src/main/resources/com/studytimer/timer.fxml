@@ -71,11 +71,11 @@
                <Font name="System Bold" size="65.0" />
             </font>
             </Button>
-         <Button fx:id="endSessionButton" mnemonicParsing="false" onAction="#onEndSession" prefHeight="160.0" prefWidth="524.0" style="-fx-background-color: crimson; -fx-background-radius: 15;" text="■   END SESSION">
-            <font>
-               <Font name="System Bold" size="47.0" />
-            </font>
-         </Button>
+            <Button fx:id="endSessionButton" mnemonicParsing="false" onAction="#onEndSession" prefHeight="160.0" prefWidth="524.0" style="-fx-background-color: crimson; -fx-background-radius: 15;" text="■   END SESSION">
+                <font>
+                    <Font name="System Bold" size="47.0" />
+                </font>
+            </Button>
             <ToggleButton fx:id="audioFeedbackButton" mnemonicParsing="false" prefHeight="158.0" prefWidth="293.0"
                           style="-fx-background-radius: 30;" text="AUDIO FEEDBACK"
                           textAlignment="CENTER" wrapText="true" onAction="#onAudioFeedback">
