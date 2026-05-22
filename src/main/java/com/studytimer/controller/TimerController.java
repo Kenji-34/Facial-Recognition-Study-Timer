@@ -37,10 +37,12 @@ public class TimerController {
     @FXML private Button settingsButton;
     @FXML private ToggleButton musicToggleButton;
     @FXML private ToggleButton hideUIButton;
+    @FXML private Button historyButton;
     @FXML private Button hoursUpButton;
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
     @FXML private Button minutesDownButton;
+    @FXML private Button logoutButton;
     @FXML private javafx.scene.layout.StackPane rootPane;
 
     private int countdownHours = 0;
@@ -435,12 +437,12 @@ public class TimerController {
         manualToggleButton.setVisible(!hide);
         endSessionButton.setVisible(!hide);
         settingsButton.setVisible(!hide);
-        musicToggleButton.setVisible(!hide);
-        audioFeedbackButton.setVisible(!hide);
+        historyButton.setVisible(!hide);
         hoursUpButton.setVisible(!hide);
         hoursDownButton.setVisible(!hide);
         minutesUpButton.setVisible(!hide);
         minutesDownButton.setVisible(!hide);
+        logoutButton.setVisible(!hide);
 
         if (hide) {
             hideUIButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");

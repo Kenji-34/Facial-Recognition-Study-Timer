@@ -117,7 +117,7 @@
             <effect>
                <Blend />
             </effect></Button>
-            <Button maxHeight="Infinity" maxWidth="Infinity" onAction="#onLogout" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="⎋  LOG OUT" HBox.hgrow="ALWAYS">
+            <Button fx:id="logoutButton" maxHeight="Infinity" maxWidth="Infinity" onAction="#onLogout" style="-fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: 800; -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 2; -fx-border-radius: 20;" text="⎋  LOG OUT" HBox.hgrow="ALWAYS">
             <effect>
                <Blend />
             </effect></Button>
