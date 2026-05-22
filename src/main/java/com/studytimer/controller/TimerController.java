@@ -36,6 +36,7 @@ public class TimerController {
     @FXML private ToggleButton audioFeedbackButton;
     @FXML private Button settingsButton;
     @FXML private ToggleButton musicToggleButton;
+    @FXML private ToggleButton hideUIButton;
     @FXML private Button hoursUpButton;
     @FXML private Button hoursDownButton;
     @FXML private Button minutesUpButton;
@@ -425,6 +426,28 @@ public class TimerController {
             musicToggleButton.setStyle("-fx-background-color: crimson; -fx-background-radius: 30;");
         }
     }
+
+    @FXML
+    public void onHideUI() {
+        boolean hide = hideUIButton.isSelected();
+
+        // Hides these buttons when hide button is toggled
+        manualToggleButton.setVisible(!hide);
+        endSessionButton.setVisible(!hide);
+        settingsButton.setVisible(!hide);
+        musicToggleButton.setVisible(!hide);
+        audioFeedbackButton.setVisible(!hide);
+        hoursUpButton.setVisible(!hide);
+        hoursDownButton.setVisible(!hide);
+        minutesUpButton.setVisible(!hide);
+        minutesDownButton.setVisible(!hide);
+
+        if (hide) {
+            hideUIButton.setStyle("-fx-background-color: #0EA5E9; -fx-background-radius: 30;");
+        } else {
+            hideUIButton.setStyle("-fx-background-color: crimson; -fx-background-radius: 30;");
+        }}
+
 
     @FXML
     public void onHoursUp() {
