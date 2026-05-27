@@ -28,7 +28,7 @@
 
       <VBox alignment="CENTER" spacing="14" style="-fx-background-color: #111827; -fx-background-radius: 5; -fx-border-color: #FFFFFF; -fx-border-width: 3; -fx-border-radius: 5;">
          <padding><Insets bottom="36" left="40" right="40" top="36" /></padding>
-         <Label style="-fx-font-size: 56px; -fx-font-weight: 900;" text="STUDY TIMER" textFill="#FFFFFF" />
+         <Label style="-fx-font-size: 56px; -fx-font-weight: 900;" text="STUDY VISION" textFill="#FFFFFF" />
          <Label style="-fx-font-size: 24px; -fx-font-weight: 600;" text="Sign in to continue" textFill="#D1D5DB" />
       </VBox>
 
