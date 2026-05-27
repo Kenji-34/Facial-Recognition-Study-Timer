@@ -9,6 +9,7 @@ import com.studytimer.session.StudySessionDAO;
 import com.studytimer.user.User;
 import com.studytimer.user.UserDAO;
 import javafx.animation.KeyFrame;
+import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -67,6 +68,19 @@ public class TimerController {
 
     @FXML
     public void initialize() {
+        addHoverSpeak(manualToggleButton, "Start or Pause Session");
+        addHoverSpeak(endSessionButton, "End Session");
+        addHoverSpeak(settingsButton, "Settings");
+        addHoverSpeak(historyButton, "Session History");
+        addHoverSpeak(logoutButton, "Log Out");
+        addHoverSpeak(hoursUpButton, "Hours Up");
+        addHoverSpeak(hoursDownButton, "Hours Down");
+        addHoverSpeak(minutesUpButton, "Minutes Up");
+        addHoverSpeak(minutesDownButton, "Minutes Down");
+        addHoverSpeak(audioFeedbackButton, "Audio Feedback");
+        addHoverSpeak(musicToggleButton, "Background Music");
+        addHoverSpeak(hideUIButton, "Hide User Interface");
+
         elapsedSeconds = studytimerapp.getCurrentUser().getElapsedSeconds();
         updateTimerLabel();
 
@@ -428,6 +442,32 @@ public class TimerController {
             MusicPlayer.pause();
             musicToggleButton.setStyle("-fx-background-color: crimson; -fx-background-radius: 30;");
         }
+    }
+
+    private void addHoverSpeak(Button button, String message) {
+        PauseTransition pause = new PauseTransition(Duration.seconds(0.5));
+        pause.setOnFinished(event -> speak(message));
+        button.setOnMouseEntered(event -> {
+            pause.playFromStart();
+            button.setOpacity(0.7);
+        });
+        button.setOnMouseExited(event -> {
+            pause.stop();
+            button.setOpacity(1.0);
+        });
+    }
+
+    private void addHoverSpeak(ToggleButton button, String message) {
+        PauseTransition pause = new PauseTransition(Duration.seconds(0.5));
+        pause.setOnFinished(event -> speak(message));
+        button.setOnMouseEntered(event -> {
+            pause.playFromStart();
+            button.setOpacity(0.7);
+        });
+        button.setOnMouseExited(event -> {
+            pause.stop();
+            button.setOpacity(1.0);
+        });
     }
 
     @FXML
